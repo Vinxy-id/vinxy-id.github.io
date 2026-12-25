@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 
 const SERVICES = [
@@ -34,6 +35,56 @@ const SERVICES = [
   },
 ];
 
+function ServiceRow({ service }: { service: (typeof SERVICES)[number]; key?: string }) {
+  const reduceMotion = useReducedMotion();
+  const rowRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: rowRef, offset: ['start 0.95', 'end 0.15'] });
+  // The number lights up while the row is mid-screen
+  const glow = useTransform(scrollYProgress, [0.25, 0.45, 0.65, 0.85], [0, 1, 1, 0]);
+
+  return (
+    <div
+      ref={rowRef}
+      className="group relative flex items-start gap-5 sm:gap-8 md:gap-12 py-8 sm:py-10 md:py-12 cursor-default transition-all duration-300"
+      style={{ borderTop: '1px solid rgba(26,23,20,0.15)' }}
+    >
+      {/* Massive Number */}
+      <span
+        className="relative font-black leading-none shrink-0 text-paper-ink/30 transition-colors duration-300 group-hover:text-ember select-none"
+        style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}
+      >
+        {service.number}
+        <motion.span
+          aria-hidden="true"
+          style={{ opacity: reduceMotion ? 0 : glow }}
+          className="absolute inset-0 text-ember"
+        >
+          {service.number}
+        </motion.span>
+      </span>
+
+      {/* Title & Description */}
+      <div className="flex flex-col gap-3 sm:gap-4 pt-1 flex-1">
+        <h3
+          className="font-medium uppercase leading-tight transition-transform duration-300 group-hover:translate-x-2 text-paper-ink"
+          style={{ fontSize: 'clamp(1rem, 2.2vw, 2.1rem)' }}
+        >
+          {service.name}
+        </h3>
+        <p
+          className="font-light leading-relaxed max-w-2xl opacity-70 text-paper-ink"
+          style={{ fontSize: 'clamp(0.85rem, 1.6vw, 1.25rem)' }}
+        >
+          {service.description}
+        </p>
+      </div>
+
+      {/* Animated Hover Arrow */}
+      <ArrowUpRight className="hidden sm:block w-8 h-8 md:w-10 md:h-10 shrink-0 self-center text-transparent -translate-x-3 transition-all duration-300 group-hover:text-ember group-hover:translate-x-0" />
+    </div>
+  );
+}
+
 export default function ServicesSection() {
   return (
     <section
@@ -56,38 +107,7 @@ export default function ServicesSection() {
 
       <div className="max-w-5xl mx-auto flex flex-col">
         {SERVICES.map((service) => (
-          <div
-            key={service.number}
-            className="group relative flex items-start gap-5 sm:gap-8 md:gap-12 py-8 sm:py-10 md:py-12 cursor-default transition-all duration-300"
-            style={{ borderTop: '1px solid rgba(26,23,20,0.15)' }}
-          >
-            {/* Massive Number */}
-            <span
-              className="font-black leading-none shrink-0 text-paper-ink/30 transition-colors duration-300 group-hover:text-ember select-none"
-              style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}
-            >
-              {service.number}
-            </span>
-
-            {/* Title & Description */}
-            <div className="flex flex-col gap-3 sm:gap-4 pt-1 flex-1">
-              <h3
-                className="font-medium uppercase leading-tight transition-transform duration-300 group-hover:translate-x-2 text-paper-ink"
-                style={{ fontSize: 'clamp(1rem, 2.2vw, 2.1rem)' }}
-              >
-                {service.name}
-              </h3>
-              <p
-                className="font-light leading-relaxed max-w-2xl opacity-70 text-paper-ink"
-                style={{ fontSize: 'clamp(0.85rem, 1.6vw, 1.25rem)' }}
-              >
-                {service.description}
-              </p>
-            </div>
-
-            {/* Animated Hover Arrow */}
-            <ArrowUpRight className="hidden sm:block w-8 h-8 md:w-10 md:h-10 shrink-0 self-center text-transparent -translate-x-3 transition-all duration-300 group-hover:text-ember group-hover:translate-x-0" />
-          </div>
+          <ServiceRow key={service.number} service={service} />
         ))}
       </div>
     </section>

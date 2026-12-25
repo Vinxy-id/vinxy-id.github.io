@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import {
   ArrowDown,
   Download,
@@ -74,6 +74,14 @@ export default function Hero() {
     };
   }, []);
 
+  // The two halves of the headline part ways as the hero scrolls out of view
+  const reduceMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
+  const codeX = useTransform(scrollYProgress, [0, 0.4], ['0vw', '-5vw']);
+  const filmX = useTransform(scrollYProgress, [0, 0.4], ['0vw', '5vw']);
+  const headlineOpacity = useTransform(scrollYProgress, [0.1, 0.4], [1, 0.5]);
+
   const awardDialogRef = useModal(awardModalOpen, () => setAwardModalOpen(false));
 
   const copyEmail = () => {
@@ -109,6 +117,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
+      ref={heroRef}
       className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 overflow-hidden bg-ink text-mist"
       style={{ overflowX: 'clip' }}
     >
@@ -146,8 +155,18 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="font-black uppercase tracking-tight leading-none text-center text-[12.5vw] sm:text-[11vw] md:text-[11.5vw] lg:text-[12.5vw] select-none"
         >
-          <span className="hero-heading">I code. </span>
-          <span className="heading-ember">I film.</span>
+          <motion.span
+            style={reduceMotion ? undefined : { x: codeX, opacity: headlineOpacity }}
+            className="hero-heading inline-block"
+          >
+            I code.
+          </motion.span>{' '}
+          <motion.span
+            style={reduceMotion ? undefined : { x: filmX, opacity: headlineOpacity }}
+            className="heading-ember inline-block"
+          >
+            I film.
+          </motion.span>
         </motion.h1>
 
         <div className="text-center mt-3 sm:mt-4">
@@ -158,9 +177,9 @@ export default function Hero() {
       </div>
 
       {/* Bottom Editorial Bar (Codecuy Style) */}
-      <div className="relative z-20 flex flex-col md:flex-row justify-between items-center md:items-end px-5 sm:px-8 md:px-12 gap-6 sm:gap-8">
+      <div className="relative z-20 flex flex-col lg:flex-row justify-between items-center lg:items-end px-5 sm:px-8 md:px-12 gap-6 sm:gap-8">
         {/* Left Subhead */}
-        <p className="text-mist/80 font-light uppercase tracking-wide leading-relaxed max-w-[320px] sm:max-w-[340px] text-xs sm:text-sm md:text-base text-center md:text-left">
+        <p className="text-mist/80 font-light uppercase tracking-wide leading-relaxed max-w-[320px] sm:max-w-[340px] text-xs sm:text-sm md:text-base text-center lg:text-left">
           I build web apps and interactive maps, and tell stories through award-winning short films.
         </p>
 
@@ -180,7 +199,7 @@ export default function Hero() {
             }}
             className="ember-btn inline-flex items-center justify-center gap-2 rounded-full text-white font-medium uppercase tracking-widest px-6 py-3.5 sm:px-8 sm:py-3.5 text-xs sm:text-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer shadow-lg shadow-ember/20"
           >
-            <span>Let's work together</span>
+            <span className="whitespace-nowrap">Let's work together</span>
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
 
@@ -241,9 +260,9 @@ export default function Hero() {
               }}
               title={stat.clickable ? 'Click to view verified awards from CV' : undefined}
             >
-              <div className="min-w-0 pr-2">
-                <div className="flex items-center gap-1.5 mb-0.5">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-mist/40 truncate">
+              <div className="min-w-0 pr-2 sm:pr-0 lg:pr-2">
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mb-0.5">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-mist/40">
                     {stat.label}
                   </span>
                   {stat.clickable && (
@@ -252,14 +271,14 @@ export default function Hero() {
                     </span>
                   )}
                 </div>
-                <span className="font-editorial text-xl sm:text-2xl font-black text-mist tracking-tight block truncate">
+                <span className="font-editorial text-xl sm:text-lg md:text-xl lg:text-2xl font-black text-mist tracking-tight block">
                   {stat.value}
                 </span>
-                <span className="text-[11px] sm:text-xs text-mist/60 font-light block truncate">
+                <span className="text-[11px] sm:text-xs text-mist/60 font-light block">
                   {stat.desc}
                 </span>
               </div>
-              <div className="w-10 h-10 shrink-0 rounded-xl bg-ember/10 border border-ember/20 flex items-center justify-center text-ember group-hover:scale-110 transition-transform">
+              <div className="w-10 h-10 shrink-0 rounded-xl bg-ember/10 border border-ember/20 flex sm:hidden lg:flex items-center justify-center text-ember group-hover:scale-110 transition-transform">
                 <Icon className="w-5 h-5" />
               </div>
             </div>

@@ -149,6 +149,19 @@ html, body {
   box-shadow: 0 8px 30px -8px var(--ember-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
+/* Film strip: dark in both themes, with sprocket holes along both edges */
+.film-strip {
+  padding-block: 44px;
+  background: #171412;
+}
+.film-holes {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(232, 226, 213, 0.32) 9px 23px, transparent 23px 32px);
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -205,6 +218,12 @@ html, body {
   display: flex;
   width: max-content;
   animation: marquee-reverse 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee,
+  .animate-marquee-reverse { animation-play-state: paused; }
 }
 
 .pause-hover:hover .animate-marquee,
