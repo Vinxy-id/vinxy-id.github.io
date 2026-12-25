@@ -143,7 +143,7 @@ export const PROJECTS: Project[] = [
     title: 'E-SCM Marmer Tulungagung',
     description: 'Integrated digital supply chain system for marble and onyx workshops in Tulungagung, with ARIMA demand forecasting, a multi-filter catalog, and production work order management.',
     category: 'Enterprise SCM & Cloud',
-    tags: ['Laravel 11', 'PostgreSQL', 'Python ARIMA', 'Live VPS'],
+    tags: ['Laravel 11', 'MySQL', 'Python ARIMA', 'Live VPS'],
     image: './assets/projects/scm-live-hero.webp',
     link: 'https://onyxtulungagung.id',
     vibe: 'Industrial E-Supply Chain',
@@ -153,7 +153,7 @@ export const PROJECTS: Project[] = [
       solution: 'The system runs on Laravel 11, with a Python ARIMA microservice connected over REST for demand forecasting, Kanban tracking for work in progress, and a public e-commerce catalog.',
       challenge: 'Routing was the hardest part: some pages returned 404 and some links led to the wrong place. My teammate and I tracked the problems down and fixed them together.',
       impact: 'The site is live at https://onyxtulungagung.id. The next step is presenting it to two Tulungagung workshops, UD Cahaya Onix and UD Putra Abadi; they are not using it yet.',
-      tech: ['Laravel 11', 'PostgreSQL', 'Python FastAPI', 'ARIMA AI', 'Nginx VPS', 'Tailwind CSS'],
+      tech: ['Laravel 11', 'MySQL', 'Python FastAPI', 'ARIMA AI', 'Nginx VPS', 'Tailwind CSS'],
     }
   },
   {
@@ -195,7 +195,7 @@ export const SKILLS: Skill[] = [
   { name: 'Tailwind CSS', category: 'Frontend', proof: [PROOF.aqualux, PROOF.ecokiln, PROOF.scm] },
   { name: 'Flutter Web & Mobile', category: 'Frontend', proof: [PROOF.pantrix] },
   { name: 'PHP / Laravel', category: 'Backend', proof: [PROOF.scm] },
-  { name: 'PostgreSQL & PostGIS', category: 'Backend', proof: [PROOF.simukti, PROOF.scm] },
+  { name: 'PostgreSQL & PostGIS', category: 'Backend', proof: [PROOF.simukti] },
   { name: 'Java', category: 'Backend', proof: [PROOF.dataStructures, PROOF.algorithms] },
   { name: 'Algorithms & Data Structures', category: 'Logic', proof: [PROOF.dataStructures, PROOF.adhigana] },
   { name: 'Geospatial Web-GIS', category: 'Logic', proof: [PROOF.simukti] },
