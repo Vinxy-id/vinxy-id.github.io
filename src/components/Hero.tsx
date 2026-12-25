@@ -80,10 +80,13 @@ export default function Hero() {
     const schedule = () => {
       timer = window.setTimeout(() => setCanvasReady(true), 300);
     };
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, { once: true });
+    // Also waits for the loader in index.html, so its curtain lifts smoothly
+    const loading = document.documentElement.classList.contains('is-loading');
+    const event = loading ? 'loader:done' : 'load';
+    if (!loading && document.readyState === 'complete') schedule();
+    else window.addEventListener(event, schedule, { once: true });
     return () => {
-      window.removeEventListener('load', schedule);
+      window.removeEventListener(event, schedule);
       window.clearTimeout(timer);
     };
   }, []);
@@ -162,7 +165,7 @@ export default function Hero() {
       </div>
 
       {/* On large screens the portrait stands between the two halves of the headline */}
-      <div className="relative flex-1 flex flex-col justify-between w-full pointer-events-none">
+      <div className="loader-rise relative flex-1 flex flex-col justify-between w-full pointer-events-none">
       {/* Central Screen-Filling Headline */}
       <div className="z-10 my-auto pt-6 pb-6 sm:pt-8 lg:py-8 w-full px-4 sm:px-6">
         <motion.h1
