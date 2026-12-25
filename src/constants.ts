@@ -204,7 +204,7 @@ export const SKILLS: Skill[] = [
 ];
 
 export const RESUME_CONTEXT = `
-Alvin Widiantara (Vinxy-ID) is an Informatics student, web developer, and short filmmaker based in Tulungagung, Indonesia.
+Alvin Widiantara (Vinxy-ID) is an Informatics student, web developer, designer, and short filmmaker based in Tulungagung, Indonesia.
 As editor of the short film Pantese, Alvin won 1st Place at Embun Theater Festival 2024 and 2nd Place at Creative Visual Competition II (UBAYA, 2025).
 Alvin builds web apps and interactive maps, and edits short films.
 

@@ -135,7 +135,7 @@ export default function JourneyTimeline() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-t border-mist/10 pt-8">
           <p className="lg:col-span-8 font-sans text-base sm:text-lg md:text-xl text-mist/80 leading-relaxed font-normal">
-            I’m <strong className="text-mist font-semibold">Alvin Widiantara</strong>, an Informatics student, web developer, and short filmmaker. I work on <strong className="text-mist font-semibold">web apps</strong>, <strong className="text-mist font-semibold">interactive Web-GIS maps</strong>, and <strong className="text-mist font-semibold">short film editing</strong>. I won <strong className="text-ember-ink font-semibold">1st place in the Eco Culture 2026 creative video competition</strong> and placed <strong className="text-ember-ink font-semibold">4th in the BMNC 2026 National Business Case Competition (FEB UNAIR)</strong> with my team, and have won awards for short films.
+            I’m <strong className="text-mist font-semibold">Alvin Widiantara</strong>, an Informatics student, web developer, designer, and short filmmaker. I work on <strong className="text-mist font-semibold">web apps</strong>, <strong className="text-mist font-semibold">interactive Web-GIS maps</strong>, and <strong className="text-mist font-semibold">short film editing</strong>. I won <strong className="text-ember-ink font-semibold">1st place in the Eco Culture 2026 creative video competition</strong> and placed <strong className="text-ember-ink font-semibold">4th in the BMNC 2026 National Business Case Competition (FEB UNAIR)</strong> with my team, and have won awards for short films.
           </p>
 
           <div className="lg:col-span-4 flex flex-col gap-3">
