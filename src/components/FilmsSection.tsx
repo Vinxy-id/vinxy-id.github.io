@@ -3,11 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Play } from 'lucide-react';
+import { Play, Trophy } from 'lucide-react';
 
 interface Film {
   title: string;
   event: string;
+  award?: string;
   role: string;
   poster: string;
   url: string;
@@ -16,24 +17,27 @@ interface Film {
 
 // Roles follow the credits printed on each poster. Netra's poster has none, so it follows the portfolio PDF.
 const FEATURED = {
-  title: 'Kelakon',
-  subtitle: 'Eling lan Nerimo',
-  event: 'RFF 2023',
-  award: 'Best Film, Student Category',
-  role: 'Assistant Camera',
+  title: 'Pantese',
+  subtitle: 'Pantese dadi Uwong',
+  awards: [
+    { rank: '1st Place, Short Film', event: 'Embun Theater Festival 2024' },
+    { rank: '2nd Place, Short Film', event: 'Creative Visual Competition II 2025, UBAYA' },
+  ],
+  role: 'Editor',
   team: 'Anti Cancel, SMAN 1 Kauman',
-  poster: '/assets/films/kelakon.webp',
-  url: 'https://youtu.be/VHaKE2KAmcY',
+  poster: '/assets/films/pantese.webp',
+  url: 'https://drive.google.com/file/d/1OdN1RNIqAqPDEdI8ZyiHpSLisjMORa1i/view',
 };
 
 const FILMS: Film[] = [
   {
-    title: 'Pantese',
-    event: 'Short film',
-    role: 'Editor',
-    poster: '/assets/films/pantese.webp',
-    url: 'https://drive.google.com/file/d/1OdN1RNIqAqPDEdI8ZyiHpSLisjMORa1i/view',
-    platform: 'Google Drive',
+    title: 'Kelakon',
+    event: 'RFF 2023',
+    award: 'Best Film, Student Category',
+    role: 'Assistant Camera',
+    poster: '/assets/films/kelakon.webp',
+    url: 'https://youtu.be/VHaKE2KAmcY',
+    platform: 'YouTube',
   },
   {
     title: 'Pikiran',
@@ -92,17 +96,25 @@ export default function FilmsSection() {
           </a>
 
           <div>
-            <p className="font-mono text-xs sm:text-sm uppercase tracking-widest text-mist/70 mb-3">
-              {FEATURED.event}
-            </p>
             <h3 className="font-black uppercase leading-none text-5xl sm:text-6xl lg:text-7xl">
               {FEATURED.title}
             </h3>
             <p className="mt-3 text-lg sm:text-xl text-mist/70">{FEATURED.subtitle}</p>
 
+            <ul className="mt-8 space-y-4">
+              {FEATURED.awards.map((award) => (
+                <li key={award.event} className="flex gap-3.5">
+                  <Trophy className="w-5 h-5 mt-1 shrink-0 text-ember" aria-hidden="true" />
+                  <div>
+                    <p className="font-bold text-lg sm:text-xl leading-snug">{award.rank}</p>
+                    <p className="text-mist/70">{award.event}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
             <dl className="mt-8 border-t border-mist/15">
               {[
-                ['Award', FEATURED.award],
                 ['My role', FEATURED.role],
                 ['Team', FEATURED.team],
               ].map(([label, value]) => (
@@ -120,7 +132,7 @@ export default function FilmsSection() {
               className="ember-btn mt-8 inline-flex items-center gap-2.5 rounded-full text-white font-medium uppercase tracking-widest px-7 py-3.5 text-xs sm:text-sm transition-transform duration-300 hover:-translate-y-0.5"
             >
               <Play className="w-4 h-4 fill-current" />
-              <span>Watch on YouTube</span>
+              <span>Watch on Google Drive</span>
             </a>
           </div>
         </div>
@@ -159,6 +171,7 @@ export default function FilmsSection() {
                   <p className="text-sm opacity-75">
                     {film.event} &middot; {film.role}
                   </p>
+                  {film.award && <p className="mt-0.5 text-sm font-medium text-[#ff8a4c]">{film.award}</p>}
                 </div>
               </a>
             </li>
