@@ -55,7 +55,7 @@ function getOfflineAnswer(query: string): string {
   }
 
   if (q.includes("who") || q.includes("siapa") || q.includes("about") || q.includes("tentang") || q.includes("alvin")) {
-    return "Alvin Widiantara (Vinxy-ID) is an Informatics student and Creative Technologist based in Tulungagung, Indonesia. He won 2nd Place in Short Film at Creative Visual Competition II and is dedicated to blending deep computational logic with high-fidelity visual aesthetics.";
+    return "Alvin Widiantara (Vinxy-ID) is an Informatics student, web developer, and short filmmaker based in Tulungagung, Indonesia. Alvin builds web apps and interactive maps, and edited Pantese, a short film that won 1st Place at Embun Theater Festival 2024 and 2nd Place at Creative Visual Competition II 2025.";
   }
 
   return "I'm Alvin's virtual collaborator! I can share details on Alvin's featured projects (SI-MUKTI, PANTRIX, AQUALUX, Digital Frontier), his technical stack (React, Flutter, PostGIS, UI/UX), or connect you directly with him. What would you like to know?";

@@ -42,7 +42,7 @@ const MILESTONES: Milestone[] = [
   },
   {
     year: '2025',
-    role: '2nd Place Winner (Juara 2 Film Pendek)',
+    role: '2nd Place, Short Film',
     organization: 'Creative Visual Competition II (UBAYA)',
     location: 'Surabaya / National',
     badge: 'Silver Award',
@@ -52,7 +52,7 @@ const MILESTONES: Milestone[] = [
   },
   {
     year: '2024',
-    role: '1st Place Winner (Juara 1 Film Pendek)',
+    role: '1st Place, Short Film',
     organization: 'Embun Theater Festival & Inhum Dhipotion',
     location: 'East Java, Indonesia',
     badge: 'Gold Award & Best Script',
@@ -105,7 +105,7 @@ export default function JourneyTimeline() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-t border-mist/10 pt-8">
           <p className="lg:col-span-8 font-sans text-base sm:text-lg md:text-xl text-mist/80 leading-relaxed font-normal">
-            I’m <strong className="text-mist font-semibold">Alvin Widiantara</strong>, an Informatics student and Creative Technologist. I specialize in the convergence of <strong className="text-mist font-semibold">computational architecture</strong>, <strong className="text-mist font-semibold">spatial Web-GIS systems</strong>, and <strong className="text-mist font-semibold">strategic business innovation</strong>. I placed <strong className="text-ember font-semibold">4th in the BMNC 2026 National Business Case Competition (FEB UNAIR)</strong> with my team, and have won awards for short films.
+            I’m <strong className="text-mist font-semibold">Alvin Widiantara</strong>, an Informatics student, web developer, and short filmmaker. I work on <strong className="text-mist font-semibold">web apps</strong>, <strong className="text-mist font-semibold">interactive Web-GIS maps</strong>, and <strong className="text-mist font-semibold">short film editing</strong>. I placed <strong className="text-ember font-semibold">4th in the BMNC 2026 National Business Case Competition (FEB UNAIR)</strong> with my team, and have won awards for short films.
           </p>
 
           <div className="lg:col-span-4 flex flex-col gap-3">
