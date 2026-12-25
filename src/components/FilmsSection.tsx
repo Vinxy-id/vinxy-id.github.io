@@ -1,0 +1,170 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { Play } from 'lucide-react';
+
+interface Film {
+  title: string;
+  event: string;
+  role: string;
+  poster: string;
+  url: string;
+  platform: string;
+}
+
+// Roles follow the credits printed on each poster. Netra's poster has none, so it follows the portfolio PDF.
+const FEATURED = {
+  title: 'Kelakon',
+  subtitle: 'Eling lan Nerimo',
+  event: 'RFF 2023',
+  award: 'Best Film, Student Category',
+  role: 'Assistant Camera',
+  team: 'Anti Cancel, SMAN 1 Kauman',
+  poster: '/assets/films/kelakon.webp',
+  url: 'https://youtu.be/VHaKE2KAmcY',
+};
+
+const FILMS: Film[] = [
+  {
+    title: 'Pantese',
+    event: 'Short film',
+    role: 'Editor',
+    poster: '/assets/films/pantese.webp',
+    url: 'https://drive.google.com/file/d/1OdN1RNIqAqPDEdI8ZyiHpSLisjMORa1i/view',
+    platform: 'Google Drive',
+  },
+  {
+    title: 'Pikiran',
+    event: 'FLS2N 2024',
+    role: 'Editor',
+    poster: '/assets/films/pikiran.webp',
+    url: 'https://drive.google.com/file/d/1yyXiEneKFCsuXJ4MxQvKPi7Q0l8lC5e0/view',
+    platform: 'Google Drive',
+  },
+  {
+    title: 'Netra',
+    event: 'FLS2N',
+    role: 'Editor & Cameraman',
+    poster: '/assets/films/netra.webp',
+    url: 'https://drive.google.com/file/d/1wCmnfyTQbEDL7rtcYeC32v9d1etRe5m7/view',
+    platform: 'Google Drive',
+  },
+];
+
+export default function FilmsSection() {
+  return (
+    <section id="films" className="bg-ink text-mist py-20 sm:py-24 md:py-32 relative z-10 scroll-mt-16">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12">
+        <div className="flex items-center gap-3 mb-5">
+          <span className="w-1.5 h-1.5 rounded-full bg-ember" />
+          <span className="text-mist/70 text-xs sm:text-sm font-medium uppercase tracking-[0.3em]">
+            Behind the camera
+          </span>
+        </div>
+        <h2
+          className="hero-heading font-black uppercase leading-none mb-12 sm:mb-16"
+          style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+        >
+          Films
+        </h2>
+
+        {/* Featured film */}
+        <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 md:gap-14 items-center">
+          <a
+            href={FEATURED.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={-1}
+            aria-hidden="true"
+            className="block max-w-sm w-full mx-auto md:mx-0 rounded-2xl overflow-hidden border border-mist/15 hover:border-ember/60 transition-colors"
+          >
+            <img
+              src={FEATURED.poster}
+              alt=""
+              width={800}
+              height={1132}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto"
+            />
+          </a>
+
+          <div>
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-widest text-mist/70 mb-3">
+              {FEATURED.event}
+            </p>
+            <h3 className="font-black uppercase leading-none text-5xl sm:text-6xl lg:text-7xl">
+              {FEATURED.title}
+            </h3>
+            <p className="mt-3 text-lg sm:text-xl text-mist/70">{FEATURED.subtitle}</p>
+
+            <dl className="mt-8 border-t border-mist/15">
+              {[
+                ['Award', FEATURED.award],
+                ['My role', FEATURED.role],
+                ['Team', FEATURED.team],
+              ].map(([label, value]) => (
+                <div key={label} className="flex gap-4 py-3.5 border-b border-mist/15">
+                  <dt className="w-20 shrink-0 text-mist/70">{label}</dt>
+                  <dd className="font-medium">{value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <a
+              href={FEATURED.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ember-btn mt-8 inline-flex items-center gap-2.5 rounded-full text-white font-medium uppercase tracking-widest px-7 py-3.5 text-xs sm:text-sm transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              <span>Watch on YouTube</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Film strip: swipe sideways on phones, three frames side by side from tablet up */}
+      <div className="film-strip mt-16 sm:mt-24 text-[#e8e2d5]">
+        <ul className="no-scrollbar flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 px-5 sm:px-8 sm:scroll-px-8 md:px-12 max-w-7xl mx-auto">
+          {FILMS.map((film) => (
+            <li key={film.title} className="w-[78%] xs:w-[60%] md:w-auto shrink-0 snap-start">
+              <a
+                href={film.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Watch ${film.title} on ${film.platform}`}
+                className="group block"
+              >
+                <div className="relative aspect-video overflow-hidden rounded-md bg-black">
+                  <img
+                    src={film.poster}
+                    alt=""
+                    width={560}
+                    height={315}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-ember text-white flex items-center justify-center">
+                    <Play className="w-4 h-4 fill-current" />
+                  </span>
+                </div>
+                <div className="pt-3 pb-1">
+                  <h3 className="font-bold uppercase text-xl group-hover:text-ember transition-colors">
+                    {film.title}
+                  </h3>
+                  <p className="text-sm opacity-75">
+                    {film.event} &middot; {film.role}
+                  </p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

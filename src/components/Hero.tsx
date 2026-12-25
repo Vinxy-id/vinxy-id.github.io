@@ -158,9 +158,9 @@ export default function Hero() {
       </div>
 
       {/* Bottom Editorial Bar (Codecuy Style) */}
-      <div className="relative z-20 flex flex-col md:flex-row justify-between items-center md:items-end px-5 sm:px-8 md:px-12 gap-6 sm:gap-8">
+      <div className="relative z-20 flex flex-col lg:flex-row justify-between items-center lg:items-end px-5 sm:px-8 md:px-12 gap-6 sm:gap-8">
         {/* Left Subhead */}
-        <p className="text-mist/80 font-light uppercase tracking-wide leading-relaxed max-w-[320px] sm:max-w-[340px] text-xs sm:text-sm md:text-base text-center md:text-left">
+        <p className="text-mist/80 font-light uppercase tracking-wide leading-relaxed max-w-[320px] sm:max-w-[340px] text-xs sm:text-sm md:text-base text-center lg:text-left">
           I build web apps and interactive maps, and tell stories through award-winning short films.
         </p>
 
@@ -180,7 +180,7 @@ export default function Hero() {
             }}
             className="ember-btn inline-flex items-center justify-center gap-2 rounded-full text-white font-medium uppercase tracking-widest px-6 py-3.5 sm:px-8 sm:py-3.5 text-xs sm:text-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer shadow-lg shadow-ember/20"
           >
-            <span>Let's work together</span>
+            <span className="whitespace-nowrap">Let's work together</span>
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
 
@@ -241,9 +241,9 @@ export default function Hero() {
               }}
               title={stat.clickable ? 'Click to view verified awards from CV' : undefined}
             >
-              <div className="min-w-0 pr-2">
-                <div className="flex items-center gap-1.5 mb-0.5">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-mist/40 truncate">
+              <div className="min-w-0 pr-2 sm:pr-0 lg:pr-2">
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mb-0.5">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-mist/40">
                     {stat.label}
                   </span>
                   {stat.clickable && (
@@ -252,14 +252,14 @@ export default function Hero() {
                     </span>
                   )}
                 </div>
-                <span className="font-editorial text-xl sm:text-2xl font-black text-mist tracking-tight block truncate">
+                <span className="font-editorial text-xl sm:text-lg md:text-xl lg:text-2xl font-black text-mist tracking-tight block">
                   {stat.value}
                 </span>
-                <span className="text-[11px] sm:text-xs text-mist/60 font-light block truncate">
+                <span className="text-[11px] sm:text-xs text-mist/60 font-light block">
                   {stat.desc}
                 </span>
               </div>
-              <div className="w-10 h-10 shrink-0 rounded-xl bg-ember/10 border border-ember/20 flex items-center justify-center text-ember group-hover:scale-110 transition-transform">
+              <div className="w-10 h-10 shrink-0 rounded-xl bg-ember/10 border border-ember/20 flex sm:hidden lg:flex items-center justify-center text-ember group-hover:scale-110 transition-transform">
                 <Icon className="w-5 h-5" />
               </div>
             </div>

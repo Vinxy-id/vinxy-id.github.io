@@ -149,6 +149,16 @@ html, body {
   box-shadow: 0 8px 30px -8px var(--ember-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
+/* Film strip: dark in both themes, with sprocket holes along both edges */
+.film-strip {
+  --holes: repeating-linear-gradient(90deg, transparent 0 9px, rgba(232, 226, 213, 0.32) 9px 23px, transparent 23px 32px);
+  padding-block: 44px;
+  background:
+    var(--holes) 0 14px / 100% 14px no-repeat,
+    var(--holes) 0 calc(100% - 14px) / 100% 14px no-repeat,
+    #171412;
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
