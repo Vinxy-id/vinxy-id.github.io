@@ -8,7 +8,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 
 const ABOUT_TEXT =
-  "I'm Alvin Widiantara, an Informatics student, web developer, and short filmmaker. I build web apps, interactive maps, and small games with React, TypeScript, Flutter, and PostGIS, and I edit short films. I work best with teams shipping products that need to feel as good as they look. 4th Place in the BMNC 2026 National Business Case Competition (FEB UNAIR) and 1st Place, Short Film, at Embun Theater Festival 2024.";
+  "I'm Alvin Widiantara, an Informatics student, web developer, designer, and short filmmaker. I build web apps, interactive maps, and small games with React, TypeScript, Flutter, and PostGIS, and I edit short films. I work best with teams shipping products that need to feel as good as they look. 4th Place in the BMNC 2026 National Business Case Competition (FEB UNAIR) and 1st Place, Short Film, at Embun Theater Festival 2024.";
 
 function WordSpan({
   word,
