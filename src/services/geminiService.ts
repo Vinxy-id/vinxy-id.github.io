@@ -3,18 +3,20 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { GoogleGenAI } from "@google/genai";
+import type { GoogleGenAI } from "@google/genai";
 import { RESUME_CONTEXT, PROJECTS, SKILLS } from "../constants";
 import { ChatMessage } from "../types";
 
 let aiInstance: GoogleGenAI | null = null;
 
-export const getGemini = () => {
+export const getGemini = async () => {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return null;
   }
   if (!aiInstance) {
+    // Downloaded only when a key is configured, so offline mode never pays for the SDK
+    const { GoogleGenAI } = await import("@google/genai");
     aiInstance = new GoogleGenAI({ apiKey });
   }
   return aiInstance;
@@ -60,13 +62,6 @@ function getOfflineAnswer(query: string): string {
 }
 
 export const chatWithAssistant = async (history: ChatMessage[], message: string) => {
-  const ai = getGemini();
-
-  if (!ai) {
-    // Provide intelligent offline response
-    return getOfflineAnswer(message);
-  }
-  
   const systemInstruction = `
     You are Alvin Widiantara's Virtual Assistant.
     Your tone is professional, technical, yet creative, confident, and approachable.
@@ -76,6 +71,12 @@ export const chatWithAssistant = async (history: ChatMessage[], message: string)
   `;
 
   try {
+    const ai = await getGemini();
+    if (!ai) {
+      // Provide intelligent offline response
+      return getOfflineAnswer(message);
+    }
+
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
       contents: [
