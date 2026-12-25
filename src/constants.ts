@@ -162,7 +162,7 @@ export const PROJECTS: Project[] = [
     description: 'Dynamic video production, motion graphics, and commercial teasers tailored for digital storytelling.',
     category: 'Creative',
     tags: ['After Effects', 'Premiere Pro', 'Motion Design', 'Color Grading'],
-    image: './assets/adobe.jpeg',
+    image: './assets/adobe.webp',
     vibe: 'Cinematic Rhythm',
     details: {
       problem: 'Digital content needs immediate visual impact within seconds to maintain viewer retention in high-velocity social environments.',
