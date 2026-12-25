@@ -89,13 +89,13 @@ export default function JourneyTimeline() {
     <section id="journey" className="py-28 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto transition-colors duration-300">
       {/* Editorial About Header (Codecuy Style) */}
       <div className="mb-20">
-        <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-mist/50 mb-4">
+        <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-mist/65 mb-4">
           <span className="w-2 h-2 rounded-full bg-ember" />
           <span>About Me · Career & Academic Milestones</span>
         </div>
 
         <h2 ref={headingRef} className="font-editorial text-4xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight text-mist mb-8">
-          <motion.span style={reduceMotion ? undefined : { x: topLineX }} className="text-mist/40 block">
+          <motion.span style={reduceMotion ? undefined : { x: topLineX }} className="text-mist/50 block">
             THE JOURNEY &
           </motion.span>
           <motion.span style={reduceMotion ? undefined : { x: bottomLineX }} className="block">
@@ -105,13 +105,13 @@ export default function JourneyTimeline() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-t border-mist/10 pt-8">
           <p className="lg:col-span-8 font-sans text-base sm:text-lg md:text-xl text-mist/80 leading-relaxed font-normal">
-            I’m <strong className="text-mist font-semibold">Alvin Widiantara</strong>, an Informatics student, web developer, and short filmmaker. I work on <strong className="text-mist font-semibold">web apps</strong>, <strong className="text-mist font-semibold">interactive Web-GIS maps</strong>, and <strong className="text-mist font-semibold">short film editing</strong>. I placed <strong className="text-ember font-semibold">4th in the BMNC 2026 National Business Case Competition (FEB UNAIR)</strong> with my team, and have won awards for short films.
+            I’m <strong className="text-mist font-semibold">Alvin Widiantara</strong>, an Informatics student, web developer, and short filmmaker. I work on <strong className="text-mist font-semibold">web apps</strong>, <strong className="text-mist font-semibold">interactive Web-GIS maps</strong>, and <strong className="text-mist font-semibold">short film editing</strong>. I placed <strong className="text-ember-ink font-semibold">4th in the BMNC 2026 National Business Case Competition (FEB UNAIR)</strong> with my team, and have won awards for short films.
           </p>
 
           <div className="lg:col-span-4 flex flex-col gap-3">
             <div className="p-4 rounded-2xl bg-ink-soft border border-mist/10 flex items-center justify-between">
-              <span className="font-mono text-xs text-mist/50 uppercase tracking-wider">BMNC 2026 Case</span>
-              <span className="font-editorial text-xl font-black text-amber-400">4th Place</span>
+              <span className="font-mono text-xs text-mist/65 uppercase tracking-wider">BMNC 2026 Case</span>
+              <span className="font-editorial text-xl font-black text-gold-ink">4th Place</span>
             </div>
           </div>
         </div>
@@ -137,7 +137,7 @@ export default function JourneyTimeline() {
               <SpotlightCard className="p-8 h-full flex flex-col justify-between bg-ink-soft border border-mist/10 rounded-3xl">
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-4">
-                    <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-ember/10 text-ember border border-ember/25">
+                    <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-ember/10 text-ember-ink border border-ember/25">
                       {item.year}
                     </span>
                     {item.badge && (
@@ -157,7 +157,7 @@ export default function JourneyTimeline() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-xs text-mist/50 font-mono mb-4">
+                  <div className="flex items-center gap-1.5 text-xs text-mist/65 font-mono mb-4">
                     <MapPin className="w-3.5 h-3.5 text-ember" />
                     <span>{item.location}</span>
                   </div>
@@ -168,7 +168,7 @@ export default function JourneyTimeline() {
                 </div>
 
                 <div className="pt-4 border-t border-mist/10">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-mist/40 block mb-2.5 font-bold">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-mist/65 block mb-2.5 font-bold">
                     Competencies Applied:
                   </span>
                   <div className="flex flex-wrap gap-2">

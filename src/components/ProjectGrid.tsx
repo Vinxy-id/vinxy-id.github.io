@@ -40,7 +40,7 @@ function Collapsible({
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="text-mist/50"
+          className="text-mist/65"
         >
           <ChevronDown className="w-4 h-4" />
         </motion.div>
@@ -257,11 +257,11 @@ function StickyProjectCard({
             </span>
             <div className="flex flex-col gap-1 sm:gap-1.5 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-ember font-medium uppercase tracking-[0.15em] sm:tracking-[0.25em] text-[11px] sm:text-sm font-mono truncate">
+                <span className="text-ember-ink font-medium uppercase tracking-[0.15em] sm:tracking-[0.25em] text-[11px] sm:text-sm font-mono truncate">
                   {project.category} &bull; {project.year}
                 </span>
                 {project.isLive && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px] sm:text-[10px] font-mono uppercase tracking-widest whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 text-positive-ink border border-emerald-500/20 text-[9px] sm:text-[10px] font-mono uppercase tracking-widest whitespace-nowrap">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     Live {project.liveLabel || 'Web'}
                   </span>
@@ -415,7 +415,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
       >
         <div className="flex items-center justify-center gap-3 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-ember" />
-          <span className="text-mist/50 text-xs sm:text-sm font-medium uppercase tracking-[0.3em]">
+          <span className="text-mist/65 text-xs sm:text-sm font-medium uppercase tracking-[0.3em]">
             Selected work
           </span>
         </div>
@@ -453,7 +453,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
           </h2>
 
           <div className="xl:text-right">
-            <p className="text-[10px] md:text-[11px] tracking-widest text-mist/40 uppercase mb-4 leading-relaxed font-mono">
+            <p className="text-[10px] md:text-[11px] tracking-widest text-mist/65 uppercase mb-4 leading-relaxed font-mono">
               We don't just ship features<br />we craft experiences worth remembering
             </p>
             <div className="flex flex-wrap xl:justify-end gap-2">
@@ -520,7 +520,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
 
           {/* Right Chapter List */}
           <div className="md:col-span-7 flex flex-col">
-            <div className="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-mist/40 pb-4 border-b border-mist/10 mb-2">
+            <div className="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-mist/65 pb-4 border-b border-mist/10 mb-2">
               <span>Chapter {String(activeChapter + 1).padStart(2, '0')}</span>
               <span>{String(activeChapter + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}</span>
             </div>
@@ -537,7 +537,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                         setAutoAdvance(false);
                       }}
                       className={`group flex w-full items-center justify-between py-5 sm:py-6 text-left transition-colors cursor-pointer ${
-                        isOn ? 'text-mist' : 'text-[#555] hover:text-[#999]'
+                        isOn ? 'text-mist' : 'text-mist/50 hover:text-mist/75'
                       }`}
                     >
                       <span className="text-lg sm:text-xl md:text-[1.6rem] font-medium tracking-tight font-editorial uppercase">
@@ -588,11 +588,11 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
               <div className="flex flex-col gap-6">
                 <div>
                   <div className="flex items-center gap-3 mb-2">
-                    <span className="text-ember font-mono text-xs uppercase tracking-widest">
+                    <span className="text-ember-ink font-mono text-xs uppercase tracking-widest">
                       {selectedProject.category}
                     </span>
                     <span className="text-mist/30">&bull;</span>
-                    <span className="text-mist/50 font-mono text-xs">
+                    <span className="text-mist/65 font-mono text-xs">
                       {selectedProject.vibe}
                     </span>
                   </div>
@@ -647,7 +647,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
 
                 {/* Tech Stack Pills */}
                 <div>
-                  <h5 className="font-mono text-xs uppercase tracking-widest text-mist/50 mb-3">
+                  <h5 className="font-mono text-xs uppercase tracking-widest text-mist/65 mb-3">
                     Technologies Deployed
                   </h5>
                   <div className="flex flex-wrap gap-2">

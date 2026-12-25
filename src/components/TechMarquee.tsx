@@ -49,7 +49,7 @@ function BrandTile({ item }: { item: { name: string; slug: string; isMono: boole
           item.isMono ? 'icon-mono' : ''
         }`}
       />
-      <span className="font-mono text-[9px] sm:text-[10px] md:text-[11px] uppercase tracking-wider text-mist/40 group-hover:text-mist transition-colors">
+      <span className="font-mono text-[9px] sm:text-[10px] md:text-[11px] uppercase tracking-wider text-mist/65 group-hover:text-mist transition-colors">
         {item.name}
       </span>
     </div>
@@ -70,10 +70,10 @@ export default function TechMarquee() {
   return (
     <section ref={sectionRef} className="bg-ink pt-16 sm:pt-28 md:pt-36 pb-8 sm:pb-10 overflow-hidden relative z-0">
       <div className="flex items-center justify-between gap-4 px-5 sm:px-8 md:px-12 mb-6 sm:mb-12">
-        <span className="text-mist/50 text-[10px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.2em] sm:tracking-[0.3em]">
+        <span className="text-mist/65 text-[10px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.2em] sm:tracking-[0.3em]">
           Selected frontend work & tools
         </span>
-        <span className="text-mist/50 text-[10px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.2em] sm:tracking-[0.3em]">
+        <span className="text-mist/65 text-[10px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.2em] sm:tracking-[0.3em]">
           2021 to 2026
         </span>
       </div>

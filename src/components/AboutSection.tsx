@@ -79,7 +79,7 @@ export default function AboutSection() {
               <span className="heading-ember font-black leading-none" style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)' }}>
                 4th
               </span>
-              <span className="mt-1 text-mist/50 text-[11px] sm:text-sm font-medium uppercase tracking-widest text-center">
+              <span className="mt-1 text-mist/65 text-[11px] sm:text-sm font-medium uppercase tracking-widest text-center">
                 Place, BMNC 2026
               </span>
             </div>
@@ -88,7 +88,7 @@ export default function AboutSection() {
               <span className="heading-ember font-black leading-none" style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)' }}>
                 4
               </span>
-              <span className="mt-1 text-mist/50 text-[11px] sm:text-sm font-medium uppercase tracking-widest text-center">
+              <span className="mt-1 text-mist/65 text-[11px] sm:text-sm font-medium uppercase tracking-widest text-center">
                 Competition Honors
               </span>
             </div>
@@ -97,7 +97,7 @@ export default function AboutSection() {
               <span className="heading-ember font-black leading-none" style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)' }}>
                 6+
               </span>
-              <span className="mt-1 text-mist/50 text-[11px] sm:text-sm font-medium uppercase tracking-widest text-center">
+              <span className="mt-1 text-mist/65 text-[11px] sm:text-sm font-medium uppercase tracking-widest text-center">
                 Shipped Systems
               </span>
             </div>
