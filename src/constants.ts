@@ -125,7 +125,7 @@ export const PROJECTS: Project[] = [
     category: 'Technical Game',
     tags: ['JavaScript', 'Logic Puzzles', 'Gamification', 'Freshmen Onboarding'],
     image: './assets/projects/adhigana.webp',
-    link: 'https://github.com/Vinxy-id/adhigana-studi-kasus',
+    link: 'https://adhigana-studi-kasus.vercel.app',
     vibe: 'Algorithmic Escape',
     details: {
       problem: 'Traditional collegiate orientations convey core computational logic through passive slides, resulting in low comprehension and student fatigue.',
@@ -167,23 +167,34 @@ export const PROJECTS: Project[] = [
   }
 ];
 
+const PROOF = {
+  wattpulse: { label: 'WattPulse AI', projectId: 'wattpulse' },
+  ecokiln: { label: 'EcoKiln', projectId: 'ecokiln' },
+  simukti: { label: 'SI-MUKTI', projectId: 'si-mukti' },
+  pantrix: { label: 'PANTRIX', projectId: 'pantrix' },
+  aqualux: { label: 'AQUALUX', projectId: 'aqualux' },
+  adhigana: { label: 'The Logic Escape', projectId: 'adhigana' },
+  scm: { label: 'E-SCM Marmer', projectId: 'web-scm' },
+  motion: { label: 'Motion Visuals', projectId: 'creative-motion' },
+  films: { label: 'Pantese & Pikiran', href: '#films' },
+  dataStructures: { label: 'Data structures repo', href: 'https://github.com/Vinxy-id/StrukturData' },
+  algorithms: { label: 'Algorithms repo', href: 'https://github.com/Vinxy-id/AlgoritmaPemrograman' },
+};
+
 export const SKILLS: Skill[] = [
-  { name: 'UI/UX Design & Prototyping', level: 0.95, category: 'Design' },
-  { name: 'Visual Identity & Branding', level: 0.92, category: 'Design' },
-  { name: 'Motion Design', level: 0.90, category: 'Design' },
-  { name: 'Design Systems', level: 0.92, category: 'Design' },
-  { name: 'React / Next.js', level: 0.92, category: 'Frontend' },
-  { name: 'Flutter Web & Mobile', level: 0.90, category: 'Frontend' },
-  { name: 'TypeScript', level: 0.88, category: 'Frontend' },
-  { name: 'Tailwind CSS', level: 0.95, category: 'Frontend' },
-  { name: 'Java / Informatics', level: 0.85, category: 'Backend' },
-  { name: 'PHP / Laravel', level: 0.82, category: 'Backend' },
-  { name: 'PostgreSQL & PostGIS', level: 0.84, category: 'Backend' },
-  { name: 'Algorithm & Data Structures', level: 0.90, category: 'Logic' },
-  { name: 'Geospatial Web-GIS', level: 0.88, category: 'Logic' },
-  { name: 'Video Editing & Montages', level: 0.92, category: 'Production' },
-  { name: 'Motion Graphics', level: 0.90, category: 'Production' },
-  { name: 'Color Grading & Audio Sync', level: 0.86, category: 'Production' },
+  { name: 'UI/UX Design & Prototyping', category: 'Design', proof: [PROOF.pantrix, PROOF.aqualux] },
+  { name: 'Motion Design', category: 'Design', proof: [PROOF.motion] },
+  { name: 'React / Next.js', category: 'Frontend', proof: [PROOF.wattpulse, PROOF.simukti, PROOF.aqualux] },
+  { name: 'TypeScript', category: 'Frontend', proof: [PROOF.wattpulse, PROOF.simukti, PROOF.aqualux] },
+  { name: 'Tailwind CSS', category: 'Frontend', proof: [PROOF.aqualux, PROOF.ecokiln, PROOF.scm] },
+  { name: 'Flutter Web & Mobile', category: 'Frontend', proof: [PROOF.pantrix] },
+  { name: 'PHP / Laravel', category: 'Backend', proof: [PROOF.scm] },
+  { name: 'PostgreSQL & PostGIS', category: 'Backend', proof: [PROOF.simukti, PROOF.scm] },
+  { name: 'Java', category: 'Backend', proof: [PROOF.dataStructures, PROOF.algorithms] },
+  { name: 'Algorithms & Data Structures', category: 'Logic', proof: [PROOF.dataStructures, PROOF.adhigana] },
+  { name: 'Geospatial Web-GIS', category: 'Logic', proof: [PROOF.simukti] },
+  { name: 'Video Editing', category: 'Production', proof: [PROOF.films, PROOF.motion] },
+  { name: 'Color Grading & Audio Sync', category: 'Production', proof: [PROOF.motion] },
 ];
 
 export const RESUME_CONTEXT = `
