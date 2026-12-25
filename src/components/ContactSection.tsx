@@ -108,7 +108,7 @@ export default function ContactSection() {
 
               <div className="flex items-center gap-2 text-xs text-mist/60 font-mono mb-8">
                 <MapPin className="w-4 h-4 text-ember shrink-0" />
-                <span>Tulungagung, Jawa Timur, Indonesia</span>
+                <span>Tulungagung, East Java, Indonesia</span>
               </div>
 
               {/* Quick Copy Button */}
@@ -175,11 +175,14 @@ export default function ContactSection() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-mist/50 mb-1.5">
+                    <label htmlFor="contact-name" className="block text-xs font-mono uppercase tracking-wider text-mist/50 mb-1.5">
                       Your Name
                     </label>
                     <input
                       type="text"
+                      id="contact-name"
+                      name="name"
+                      autoComplete="name"
                       required
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
@@ -188,11 +191,14 @@ export default function ContactSection() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-mist/50 mb-1.5">
+                    <label htmlFor="contact-email" className="block text-xs font-mono uppercase tracking-wider text-mist/50 mb-1.5">
                       Your Email
                     </label>
                     <input
                       type="email"
+                      id="contact-email"
+                      name="email"
+                      autoComplete="email"
                       required
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
@@ -203,11 +209,13 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-mist/50 mb-1.5">
+                  <label htmlFor="contact-subject" className="block text-xs font-mono uppercase tracking-wider text-mist/50 mb-1.5">
                     Subject / Topic
                   </label>
                   <input
                     type="text"
+                    id="contact-subject"
+                    name="subject"
                     required
                     value={formState.subject}
                     onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
@@ -217,11 +225,13 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-mist/50 mb-1.5">
+                  <label htmlFor="contact-message" className="block text-xs font-mono uppercase tracking-wider text-mist/50 mb-1.5">
                     Project Brief or Message
                   </label>
                   <textarea
                     rows={4}
+                    id="contact-message"
+                    name="message"
                     required
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
