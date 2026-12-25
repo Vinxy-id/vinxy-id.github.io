@@ -51,10 +51,129 @@
       })();
     </script>
 
+    <!-- The hero photo is needed first; the loader waits for it -->
+    <link rel="preload" as="image" type="image/webp" href="./assets/portrait/alvin-photo-960.webp" imagesrcset="./assets/portrait/alvin-photo-480.webp 480w, ./assets/portrait/alvin-photo-960.webp 960w" imagesizes="(min-width: 1024px) 38vw, 320px" fetchpriority="high" />
+
+    <!-- Loader: inline, so it shows before the app's own CSS and JS arrive -->
+    <style>
+      #loader { display: none; }
+      .is-loading #loader {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        position: fixed; inset: 0; z-index: 10000; background: #ff5a1f; color: #0c0c0c;
+        touch-action: none; will-change: transform;
+      }
+      /* Curved lower edge, only visible while the curtain lifts */
+      #loader::after {
+        content: ''; position: absolute; left: -10%; right: -10%; top: calc(100% - 1px); height: 14vh;
+        background: #ff5a1f; border-radius: 0 0 50% 50% / 0 0 100% 100%;
+      }
+      #loader svg { width: min(74vw, 620px); height: auto; overflow: visible; }
+      #loader path {
+        fill: none; stroke: #0c0c0c; stroke-width: 17; stroke-linejoin: miter;
+        stroke-dasharray: 1 2; stroke-dashoffset: 1.02;
+      }
+      #loader .id { stroke: #fff4e6; }
+      #loader .meter { position: absolute; bottom: max(9vh, 48px); width: 132px; text-align: center; }
+      #loader .count { font: 600 15px/1 ui-monospace, SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums; }
+      #loader .track { height: 2px; margin-top: 12px; background: rgba(12, 12, 12, 0.25); }
+      #loader .bar { height: 100%; background: #0c0c0c; transform: scaleX(0); transform-origin: left; }
+      .is-leaving #loader { transform: translateY(-116vh); transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1); }
+      /* The hero rises into place as the curtain lifts */
+      .loader-rise { transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s; }
+      .is-loading:not(.is-leaving) .loader-rise { transform: translateY(9vh) scale(0.92); }
+      @media (prefers-reduced-motion: reduce) {
+        .is-leaving #loader { transform: none; opacity: 0; transition: opacity 0.2s; }
+        .is-loading:not(.is-leaving) .loader-rise { transform: none; }
+      }
+    </style>
+    <script>document.documentElement.classList.add('is-loading');</script>
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5a1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'></polygon><polyline points='2 17 12 22 22 17'></polyline><polyline points='2 12 12 17 22 12'></polyline></svg>" />
   </head>
   <body class="bg-ink text-mist antialiased selection:bg-ember selection:text-white transition-colors duration-300">
+    <div id="loader" role="status" aria-label="Loading">
+      <!-- VINXY ID, drawn stroke by stroke -->
+      <svg viewBox="0 0 560 110" aria-hidden="true">
+        <path pathLength="1" d="M10 10 L42 98 L74 10" />
+        <path pathLength="1" d="M103 5 V105" />
+        <path pathLength="1" d="M136 105 V14 L196 96 V5" />
+        <path pathLength="1" d="M222 6 L286 104" />
+        <path pathLength="1" d="M286 6 L222 104" />
+        <path pathLength="1" d="M306 6 L340 60 V105" />
+        <path pathLength="1" d="M374 6 L340 60" />
+        <path class="id" pathLength="1" d="M431 5 V105" />
+        <path class="id" pathLength="1" d="M467 105 V13.500 H498 Q542 13.500 542 55 Q542 96.500 498 96.500 H467" />
+      </svg>
+      <div class="meter" aria-hidden="true">
+        <div class="count">0%</div>
+        <div class="track"><div class="bar"></div></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var loader = document.getElementById('loader');
+        var strokes = loader.querySelectorAll('path');
+        var count = loader.querySelector('.count');
+        var bar = loader.querySelector('.bar');
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var MIN = calm ? 0 : 1300; // long enough to see the name drawn
+        var EXTRA = 2000; // once the app is up, wait at most this long for photo and fonts
+        var LIMIT = 12000; // never hold the page longer than this
+        var start = performance.now();
+        var mountedAt = 0;
+        var shown = 0;
+        var last = start;
+        var fonts = false;
+
+        function stop(e) { e.preventDefault(); }
+        loader.addEventListener('wheel', stop, { passive: false });
+        loader.addEventListener('touchmove', stop, { passive: false });
+
+        function fontsReady() {
+          var link = document.querySelector('link[href*="fonts.googleapis"][rel="stylesheet"]');
+          if (!fonts && link && link.media === 'all' && document.fonts && document.fonts.status === 'loaded') fonts = true;
+          return fonts;
+        }
+
+        // Share of the page that has really arrived
+        function loaded(now) {
+          var app = document.querySelector('#root > *');
+          if (app && !mountedAt) mountedAt = now;
+          if (now - start > LIMIT || (mountedAt && now - mountedAt > EXTRA)) return 1;
+          var photo = document.querySelector('#hero img');
+          return 0.15 + (app ? 0.45 : 0) + (photo && photo.complete ? 0.25 : 0) + (app && fontsReady() ? 0.15 : 0);
+        }
+
+        function done() {
+          root.classList.remove('is-loading', 'is-leaving');
+          loader.remove();
+          window.dispatchEvent(new Event('loader:done'));
+        }
+
+        function frame(now) {
+          var real = loaded(now);
+          var step = Math.min(now - last, 50);
+          last = now;
+          // While waiting, creep on a little so it never looks stuck
+          var target = real >= 0.999 ? 1 : Math.min(real + 0.1 * (1 - Math.exp(-(now - start) / 3000)), 0.96);
+          shown = calm ? target : Math.min(target, shown + step / MIN);
+          count.textContent = Math.floor(shown * 100 + 0.001) + '%';
+          bar.style.transform = 'scaleX(' + shown + ')';
+          for (var i = 0; i < strokes.length; i++) {
+            var part = Math.max(0, Math.min(1, (shown * 1.08 * (strokes.length + 1) - i) / 2));
+            strokes[i].style.strokeDashoffset = calm || part === 1 ? 0 : 1.02 - part * (2 - part) * 1.02;
+          }
+          if (shown < 0.999) return requestAnimationFrame(frame);
+          setTimeout(function () {
+            root.classList.add('is-leaving');
+            setTimeout(done, calm ? 220 : 1300);
+          }, calm ? 0 : 160);
+        }
+        requestAnimationFrame(frame);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
