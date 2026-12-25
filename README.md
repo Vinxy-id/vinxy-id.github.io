@@ -71,4 +71,4 @@ npm run preview
 - **LinkedIn**: [Alvin Widiantara](https://www.linkedin.com/in/alvin-widiantara-041067360/)
 - **Instagram**: [@vinxy.tsx](https://www.instagram.com/vinxy.tsx/)
 - **TikTok**: [@vinxy070](https://www.tiktok.com/@vinxy070)
-- **CV Download**: [View on Google Drive](https://drive.google.com/file/d/1vb6B6eImfRekznyv7Lk09GXOaYVk4aG0/view?usp=drive_link)
+- **CV Download**: [View PDF](https://vinxy-id.github.io/assets/cv/Alvin_Widiantara_CV.pdf)
