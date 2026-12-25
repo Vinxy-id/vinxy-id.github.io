@@ -41,7 +41,7 @@ Live Website: **[https://vinxy-id.github.io/](https://vinxy-id.github.io/)**
 2. **PANTRIX Smart Assistant**: Gamified kitchen pantry & meal assistant mobile app in Flutter.
 3. **AQUALUX Platform**: Responsive web platform for a swimming academy with interactive program selectors and direct WhatsApp enrollment.
 4. **Digital Frontier: The Logic Escape**: Interactive case-study web minigame designed for freshmen informatics orientation (Adhigana 2026).
-5. **Web SCM Marmer Tulungagung**: End-to-end industrial supply chain and quarrying inventory system in Laravel & PostgreSQL.
+5. **Web SCM Marmer Tulungagung**: Supply chain system for marble and onyx workshops in Laravel & PostgreSQL, made for a lecturer's BIMA research project.
 6. **Cinematic & Motion Visuals**: Commercial video teasers, kinetic typography, and motion graphics.
 
 ---

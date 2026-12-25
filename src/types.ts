@@ -14,7 +14,11 @@ export interface Project {
   vibe: string;
   details: {
     problem: string;
+    /** What Alvin did, for team projects */
+    role?: string;
     solution: string;
+    /** The hardest part and how it was solved */
+    challenge?: string;
     impact: string;
     tech: string[];
   };
