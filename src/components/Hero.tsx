@@ -6,7 +6,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import {
-  ArrowDown,
   Download,
   Copy,
   Check,
@@ -18,6 +17,7 @@ import {
   Award,
 } from 'lucide-react';
 import { useModal } from '../hooks/useModal';
+import HeroPortrait from './HeroPortrait';
 
 // Decorative background: if its chunk fails to load, the page simply goes without it
 const ThreeCanvas = lazy(() =>
@@ -161,13 +161,15 @@ export default function Hero() {
         )}
       </div>
 
-      {/* Central Screen-Filling Headline (Codecuy Signature) */}
-      <div className="relative z-10 overflow-hidden my-auto py-6 sm:py-8 w-full px-4 sm:px-6">
+      {/* On large screens the portrait stands between the two halves of the headline */}
+      <div className="relative flex-1 flex flex-col justify-between w-full pointer-events-none">
+      {/* Central Screen-Filling Headline */}
+      <div className="z-10 my-auto pt-6 pb-6 sm:pt-8 lg:py-8 w-full px-4 sm:px-6">
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="font-black uppercase tracking-tight leading-none text-center text-[12.5vw] sm:text-[11vw] md:text-[11.5vw] lg:text-[12.5vw] select-none"
+          className="font-black uppercase tracking-tight leading-none text-center text-[12.5vw] sm:text-[11vw] md:text-[11.5vw] lg:text-[9.6vw] lg:flex lg:justify-center lg:gap-[21vw] select-none"
         >
           <motion.span
             style={reduceMotion ? undefined : { x: codeX, opacity: headlineOpacity }}
@@ -183,7 +185,12 @@ export default function Hero() {
           </motion.span>
         </motion.h1>
 
-        <div className="text-center mt-3 sm:mt-4">
+        <HeroPortrait
+          loadAlternate={canvasReady}
+          className="relative mx-auto -mt-3 w-[min(78vw,20rem)] lg:absolute lg:mt-0 lg:left-1/2 lg:-translate-x-1/2 lg:-bottom-14 lg:w-[min(38vw,66vh)]"
+        />
+
+        <div className="relative text-center -mt-4 lg:hidden">
           <span className="text-mist/70 font-mono text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.14em] sm:tracking-[0.28em] font-medium inline-block max-w-[95vw]">
             Alvin Widiantara &bull; Informatics Student
           </span>
@@ -191,20 +198,19 @@ export default function Hero() {
       </div>
 
       {/* Bottom Editorial Bar (Codecuy Style) */}
-      <div className="relative z-20 flex flex-col lg:flex-row justify-between items-center lg:items-end px-5 sm:px-8 md:px-12 gap-6 sm:gap-8">
+      <div className="relative z-20 flex flex-col lg:flex-row justify-between items-center lg:items-end px-5 sm:px-8 md:px-12 gap-6 sm:gap-8 *:pointer-events-auto">
         {/* Left Subhead */}
-        <p className="text-mist/80 font-light uppercase tracking-wide leading-relaxed max-w-[320px] sm:max-w-[340px] text-xs sm:text-sm md:text-base text-center lg:text-left">
-          I build web apps and interactive maps, and tell stories through award-winning short films.
-        </p>
-
-        {/* Center Scroll Indicator */}
-        <div className="hidden lg:flex flex-col items-center gap-2 text-mist/65 self-end mb-2">
-          <span className="text-[0.65rem] uppercase tracking-[0.3em]">Scroll</span>
-          <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
+        <div className="max-w-[320px] sm:max-w-[340px] lg:max-w-[24vw] text-center lg:text-left">
+          <span className="hidden lg:block mb-3 text-mist/70 font-mono text-xs uppercase tracking-[0.14em] font-medium">
+            Alvin Widiantara &bull; Informatics Student
+          </span>
+          <p className="text-mist/80 font-light uppercase tracking-wide leading-relaxed text-xs sm:text-sm md:text-base lg:text-sm xl:text-base">
+            I build web apps and interactive maps, and tell stories through award-winning short films.
+          </p>
         </div>
 
         {/* Right Action Buttons with Clean Responsive Flex */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+        <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-stretch gap-2.5 sm:gap-3 w-full sm:w-auto">
           <a
             href="#contact"
             onClick={(e) => {
@@ -222,7 +228,7 @@ export default function Hero() {
               href="https://vinxy-id.github.io/assets/cv/Alvin_Widiantara_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-full border border-mist/20 hover:border-mist/50 bg-ink-soft text-mist font-medium uppercase tracking-widest px-5 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm transition-colors cursor-pointer text-center"
+              className="flex-1 sm:flex-initial lg:flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-mist/20 hover:border-mist/50 bg-ink-soft text-mist font-medium uppercase tracking-widest px-5 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm transition-colors cursor-pointer text-center"
             >
               <Download className="w-3.5 h-3.5 text-ember" />
               <span>CV</span>
@@ -230,7 +236,7 @@ export default function Hero() {
 
             <button
               onClick={copyEmail}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-full border border-mist/20 hover:border-mist/50 bg-ink-soft text-mist font-medium uppercase tracking-widest px-5 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm transition-colors cursor-pointer text-center"
+              className="flex-1 sm:flex-initial lg:flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-mist/20 hover:border-mist/50 bg-ink-soft text-mist font-medium uppercase tracking-widest px-5 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm transition-colors cursor-pointer text-center"
               title="Copy Email Address"
             >
               {copied ? (
@@ -247,6 +253,8 @@ export default function Hero() {
             </button>
           </div>
         </div>
+      </div>
+
       </div>
 
       {/* Bottom Bento Metric Cards */}

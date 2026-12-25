@@ -240,3 +240,11 @@ html, body {
 .pause-hover:hover .animate-marquee-reverse {
   animation-play-state: paused;
 }
+
+/* Hero portrait */
+.hero-portrait-glow {
+  position: absolute;
+  inset: 6% 6% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ember-glow), transparent);
+}
