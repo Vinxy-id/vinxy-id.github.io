@@ -5,10 +5,13 @@
 
 import { motion } from 'motion/react';
 import { SKILLS } from '../constants';
-import { Cpu, Terminal, Palette, Code, Film } from 'lucide-react';
+import { Cpu, Terminal, Palette, Code, Film, ArrowUpRight } from 'lucide-react';
 import SpotlightCard from './SpotlightCard';
 
-export default function SkillGalaxy() {
+const CHIP =
+  'inline-flex items-center gap-1 rounded-full border border-mist/15 bg-ink/70 px-3 py-1.5 text-xs text-mist/80 hover:border-ember/60 hover:text-mist transition-colors cursor-pointer';
+
+export default function SkillGalaxy({ onOpenProject }: { onOpenProject: (id: string) => void }) {
   const categories = Array.from(new Set(SKILLS.map((s) => s.category)));
 
   const categoryIcons: Record<string, typeof Cpu> = {
@@ -32,7 +35,7 @@ export default function SkillGalaxy() {
           </h2>
         </div>
         <p className="text-mist/60 max-w-md font-sans text-xs sm:text-sm leading-relaxed">
-          Structured mapping of software engineering competencies, spatial frameworks, and creative design tools.
+          Every skill here links to the work where I used it.
         </p>
       </div>
 
@@ -65,31 +68,41 @@ export default function SkillGalaxy() {
                     </span>
                   </div>
 
-                  <div className="space-y-4">
+                  <ul className="space-y-5">
                     {skillsInCategory.map((skill) => (
-                      <div key={skill.name}>
-                        <div className="flex justify-between items-center text-xs mb-1.5 font-mono">
-                          <span className="text-mist/90 font-medium">{skill.name}</span>
-                          <span className="text-ember font-semibold">{Math.round(skill.level * 100)}%</span>
+                      <li key={skill.name}>
+                        <p className="text-mist font-medium mb-2">{skill.name}</p>
+                        <div className="flex flex-wrap gap-2">
+                          {skill.proof.map(({ label, projectId, href }) =>
+                            projectId ? (
+                              <button key={label} type="button" onClick={() => onOpenProject(projectId)} className={CHIP}>
+                                {label}
+                              </button>
+                            ) : (
+                              <a
+                                key={label}
+                                href={href}
+                                {...(href?.startsWith('#')
+                                  ? {
+                                      onClick: (e: { preventDefault: () => void }) => {
+                                        e.preventDefault();
+                                        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+                                      },
+                                    }
+                                  : { target: '_blank', rel: 'noopener noreferrer' })}
+                                className={CHIP}
+                              >
+                                {label}
+                                <ArrowUpRight className="w-3 h-3 text-ember" aria-hidden="true" />
+                              </a>
+                            )
+                          )}
                         </div>
-                        <div className="h-1.5 w-full bg-mist/10 rounded-full overflow-hidden border border-mist/10">
-                          <motion.div
-                            className="h-full bg-gradient-to-r from-ember to-amber-400 rounded-full"
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${skill.level * 100}%` }}
-                            transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                            viewport={{ once: false }}
-                          />
-                        </div>
-                      </div>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-mist/10 flex items-center justify-between text-[11px] font-mono text-mist/50">
-                  <span>Domain verified</span>
-                  <span className="text-ember font-bold">Active</span>
-                </div>
               </SpotlightCard>
             </motion.div>
           );

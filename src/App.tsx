@@ -5,6 +5,8 @@
 
 import { useState, useEffect, type MouseEvent } from 'react';
 import { Menu, X } from 'lucide-react';
+import { PROJECTS } from './constants';
+import { Project } from './types';
 import Hero from './components/Hero';
 import TechMarquee from './components/TechMarquee';
 import AboutSection from './components/AboutSection';
@@ -30,6 +32,7 @@ export default function App() {
 
   const [activeSection, setActiveSection] = useState('hero');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [caseStudy, setCaseStudy] = useState<Project | null>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -195,7 +198,7 @@ export default function App() {
         <ServicesSection />
 
         {/* 5. Projects Section (Codecuy Sticky Stacking Cards + Interactive Chapter Switcher) */}
-        <ProjectGrid />
+        <ProjectGrid selectedProject={caseStudy} onSelectProject={setCaseStudy} />
 
         {/* 6. Short Films (featured poster + film strip) */}
         <FilmsSection />
@@ -207,7 +210,7 @@ export default function App() {
 
         {/* 8. Competency Architecture / Logical Matrix */}
         <SectionReveal>
-          <SkillGalaxy />
+          <SkillGalaxy onOpenProject={(id) => setCaseStudy(PROJECTS.find((p) => p.id === id) ?? null)} />
         </SectionReveal>
 
         {/* 9. Let's Connect / Collaboration */}
