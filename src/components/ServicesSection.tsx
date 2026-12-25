@@ -93,7 +93,7 @@ export default function ServicesSection() {
     >
       <div className="flex items-center justify-center gap-3 mb-6">
         <span className="w-1.5 h-1.5 rounded-full bg-ember" />
-        <span className="text-paper-ink/50 text-xs sm:text-sm font-medium uppercase tracking-[0.3em]">
+        <span className="text-paper-ink/70 text-xs sm:text-sm font-medium uppercase tracking-[0.3em]">
           What I do
         </span>
       </div>
