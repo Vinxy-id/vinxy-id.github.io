@@ -10,6 +10,11 @@ interface ThreeCanvasProps {
   className?: string;
 }
 
+// The waves are soft and slow, so a lower resolution and 30 fps look the same
+// and leave the browser free for the animations in front of them
+const MAX_PIXEL_RATIO = 1.25;
+const FRAME_MS = 1000 / 30;
+
 // Vertex shader running directly on GPU micro-cores
 const vertexShader = `
   uniform float uTime;
@@ -95,11 +100,11 @@ export default function ThreeCanvas({ className = '' }: ThreeCanvasProps) {
     // 2. Hardware-Accelerated Renderer
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
-      antialias: true,
+      antialias: false, // the beads are already smoothed in the shader
       powerPreference: 'high-performance',
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
@@ -146,7 +151,7 @@ export default function ThreeCanvas({ className = '' }: ThreeCanvasProps) {
       uColorMid: { value: midColor },
       uColorTrough: { value: troughColor },
       uOpacity: { value: isDark ? 0.88 : 0.95 },
-      uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) },
+      uPixelRatio: { value: Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO) },
       uPointSize: { value: isMobile ? 32.0 : 28.0 },
     };
 
@@ -222,7 +227,7 @@ export default function ThreeCanvas({ className = '' }: ThreeCanvasProps) {
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
         rendererRef.current.setSize(width, height);
-        uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio, 2);
+        uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO);
       }, 100);
     };
 
@@ -239,14 +244,17 @@ export default function ThreeCanvas({ className = '' }: ThreeCanvasProps) {
     );
     observer.observe(container);
 
-    // 9. Ultra-Fast 60-120fps Animation Loop
-    // Notice: ZERO JavaScript math calculations inside! The GPU computes all 2,000+ points in parallel!
+    // 9. Animation loop, capped at 30 fps; the GPU computes all points
     const clock = new THREE.Clock();
 
-    const animate = () => {
+    let lastFrame = 0;
+
+    const animate = (now: number) => {
       animFrameRef.current = requestAnimationFrame(animate);
 
       if (!isVisibleRef.current || document.hidden) return;
+      if (now - lastFrame < FRAME_MS - 2) return;
+      lastFrame = now;
 
       const delta = clock.getDelta();
       const time = clock.getElapsedTime();
@@ -255,8 +263,8 @@ export default function ThreeCanvas({ className = '' }: ThreeCanvasProps) {
       uniforms.uTime.value = time;
 
       // Gentle parallax rotation
-      masterGroup.rotation.y += (targetRotY - masterGroup.rotation.y) * 0.04;
-      masterGroup.rotation.x += (targetRotX - masterGroup.rotation.x) * 0.04;
+      masterGroup.rotation.y += (targetRotY - masterGroup.rotation.y) * 0.08;
+      masterGroup.rotation.x += (targetRotX - masterGroup.rotation.x) * 0.08;
       starPoints.rotation.y += delta * 0.02;
 
       renderer.render(scene, camera);
