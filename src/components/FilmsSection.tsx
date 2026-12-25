@@ -35,7 +35,7 @@ const FILMS: Film[] = [
   {
     title: 'Kelakon',
     event: 'RFF 2023',
-    award: 'Nominee, Best Student Film & Best Student Poster',
+    award: 'Winner, Best Student Film & Best Student Poster',
     role: 'Assistant Camera',
     poster: '/assets/films/kelakon.webp',
     url: 'https://youtu.be/VHaKE2KAmcY',
