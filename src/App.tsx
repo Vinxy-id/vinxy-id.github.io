@@ -130,7 +130,7 @@ export default function App() {
           {/* Center Pill Badge */}
           <div className="hidden xl:inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ink-soft border border-mist/15 text-[11px] font-mono uppercase tracking-widest text-mist/80 transition-colors">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Web Developer &bull; Short Filmmaker</span>
+            <span>Web Developer &bull; Designer &bull; Filmmaker</span>
           </div>
 
           {/* Right Navigation & Integrated Theme Switcher */}

@@ -270,8 +270,8 @@ export default function FilmsSection() {
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-ember text-white flex items-center justify-center">
-                    <Play className="w-5 h-5 fill-current" />
+                  <span className="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-ember text-white flex items-center justify-center">
+                    <Play className="w-4 h-4 fill-current" />
                   </span>
                 </div>
                 <h4 className="mt-3 font-bold uppercase text-lg leading-tight group-hover:text-ember-ink transition-colors">
