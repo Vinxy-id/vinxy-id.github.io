@@ -86,7 +86,7 @@ export default function AboutSection() {
 
             <div className="flex flex-col items-center">
               <span className="heading-ember font-black leading-none" style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)' }}>
-                4
+                6
               </span>
               <span className="mt-1 text-mist/65 text-[11px] sm:text-sm font-medium uppercase tracking-widest text-center">
                 Competition Honors
