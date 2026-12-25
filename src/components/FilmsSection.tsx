@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Play, Trophy } from 'lucide-react';
 
 interface Film {
@@ -57,7 +59,29 @@ const FILMS: Film[] = [
   },
 ];
 
+const VIEWFINDER_CORNERS = [
+  'top-0 left-0 border-t-2 border-l-2',
+  'top-0 right-0 border-t-2 border-r-2',
+  'bottom-0 left-0 border-b-2 border-l-2',
+  'bottom-0 right-0 border-b-2 border-r-2',
+];
+
 export default function FilmsSection() {
+  const reduceMotion = useReducedMotion();
+  const posterRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+
+  // Poster grows into place while the viewfinder closes in on it
+  const { scrollYProgress: posterProgress } = useScroll({ target: posterRef, offset: ['start end', 'center center'] });
+  const posterScale = useTransform(posterProgress, [0, 1], [0.8, 1]);
+  const finderScale = useTransform(posterProgress, [0, 1], [1.15, 1]);
+  const finderOpacity = useTransform(posterProgress, [0.4, 1], [0, 1]);
+
+  // Frames slide in and settle once the strip is mid-screen; the sprocket holes keep running
+  const { scrollYProgress: stripProgress } = useScroll({ target: stripRef, offset: ['start end', 'end start'] });
+  const framesX = useTransform(stripProgress, [0, 0.45], ['45vw', '0vw']);
+  const holesX = useTransform(stripProgress, [0, 1], ['0%', '-50%']);
+
   return (
     <section id="films" className="bg-ink text-mist py-20 sm:py-24 md:py-32 relative z-10 scroll-mt-16">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12">
@@ -76,24 +100,36 @@ export default function FilmsSection() {
 
         {/* Featured film */}
         <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 md:gap-14 items-center">
-          <a
-            href={FEATURED.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={-1}
-            aria-hidden="true"
-            className="block max-w-sm w-full mx-auto md:mx-0 rounded-2xl overflow-hidden border border-mist/15 hover:border-ember/60 transition-colors"
-          >
-            <img
-              src={FEATURED.poster}
-              alt=""
-              width={800}
-              height={1132}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-auto"
-            />
-          </a>
+          <div ref={posterRef} className="relative max-w-sm w-full mx-auto md:mx-0">
+            <motion.div
+              aria-hidden="true"
+              style={reduceMotion ? undefined : { scale: finderScale, opacity: finderOpacity }}
+              className="absolute -inset-3 pointer-events-none"
+            >
+              {VIEWFINDER_CORNERS.map((corner) => (
+                <span key={corner} className={`absolute w-7 h-7 border-ember ${corner}`} />
+              ))}
+            </motion.div>
+            <motion.a
+              style={reduceMotion ? undefined : { scale: posterScale }}
+              href={FEATURED.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={-1}
+              aria-hidden="true"
+              className="block w-full rounded-2xl overflow-hidden border border-mist/15 hover:border-ember/60 transition-colors"
+            >
+              <img
+                src={FEATURED.poster}
+                alt=""
+                width={800}
+                height={1132}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto"
+              />
+            </motion.a>
+          </div>
 
           <div>
             <h3 className="font-black uppercase leading-none text-5xl sm:text-6xl lg:text-7xl">
@@ -139,8 +175,10 @@ export default function FilmsSection() {
       </div>
 
       {/* Film strip: swipe sideways on phones, three frames side by side from tablet up */}
-      <div className="film-strip mt-16 sm:mt-24 text-[#e8e2d5]">
-        <ul className="no-scrollbar flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 px-5 sm:px-8 sm:scroll-px-8 md:px-12 max-w-7xl mx-auto">
+      <div ref={stripRef} className="film-strip relative overflow-hidden mt-16 sm:mt-24 text-[#e8e2d5]">
+        <motion.div aria-hidden="true" style={reduceMotion ? undefined : { x: holesX }} className="film-holes top-3.5" />
+        <motion.div aria-hidden="true" style={reduceMotion ? undefined : { x: holesX }} className="film-holes bottom-3.5" />
+        <motion.ul style={reduceMotion ? undefined : { x: framesX }} className="no-scrollbar flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 px-5 sm:px-8 sm:scroll-px-8 md:px-12 max-w-7xl mx-auto">
           {FILMS.map((film) => (
             <li key={film.title} className="w-[78%] xs:w-[60%] md:w-auto shrink-0 snap-start">
               <a
@@ -176,7 +214,7 @@ export default function FilmsSection() {
               </a>
             </li>
           ))}
-        </ul>
+        </motion.ul>
       </div>
     </section>
   );

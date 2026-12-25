@@ -151,12 +151,15 @@ html, body {
 
 /* Film strip: dark in both themes, with sprocket holes along both edges */
 .film-strip {
-  --holes: repeating-linear-gradient(90deg, transparent 0 9px, rgba(232, 226, 213, 0.32) 9px 23px, transparent 23px 32px);
   padding-block: 44px;
-  background:
-    var(--holes) 0 14px / 100% 14px no-repeat,
-    var(--holes) 0 calc(100% - 14px) / 100% 14px no-repeat,
-    #171412;
+  background: #171412;
+}
+.film-holes {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(232, 226, 213, 0.32) 9px 23px, transparent 23px 32px);
 }
 
 .no-scrollbar {
