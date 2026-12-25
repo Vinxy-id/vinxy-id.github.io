@@ -18,6 +18,7 @@ import {
   Award,
 } from 'lucide-react';
 import ThreeCanvas from './ThreeCanvas';
+import { useModal } from '../hooks/useModal';
 
 const AWARDS_LIST = [
   {
@@ -53,6 +54,7 @@ const AWARDS_LIST = [
 export default function Hero() {
   const [copied, setCopied] = useState(false);
   const [awardModalOpen, setAwardModalOpen] = useState(false);
+  const awardDialogRef = useModal(awardModalOpen, () => setAwardModalOpen(false));
 
   const copyEmail = () => {
     navigator.clipboard.writeText('alvinwdntr@gmail.com');
@@ -198,6 +200,14 @@ export default function Hero() {
               className={`p-4 sm:p-5 rounded-2xl bg-ink-soft border border-mist/10 flex items-center justify-between group hover:border-ember/40 transition-colors duration-300 ${
                 stat.clickable ? 'cursor-pointer active:scale-[0.98]' : ''
               }`}
+              role={stat.clickable ? 'button' : undefined}
+              tabIndex={stat.clickable ? 0 : undefined}
+              onKeyDown={(e) => {
+                if (stat.clickable && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault();
+                  setAwardModalOpen(true);
+                }
+              }}
               title={stat.clickable ? 'Click to view verified awards from CV' : undefined}
             >
               <div className="min-w-0 pr-2">
@@ -229,13 +239,22 @@ export default function Hero() {
       {/* Verified Awards Modal */}
       <AnimatePresence>
         {awardModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md">
+          <div
+            className="fixed inset-0 z-[950] flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md"
+            onClick={() => setAwardModalOpen(false)}
+          >
             <motion.div
+              ref={awardDialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="awards-modal-title"
+              tabIndex={-1}
+              onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               transition={{ duration: 0.25 }}
-              className="relative w-full max-w-lg rounded-3xl bg-ink-soft border border-mist/20 p-5 sm:p-8 shadow-2xl text-mist"
+              className="relative w-full max-w-lg outline-none rounded-3xl bg-ink-soft border border-mist/20 p-5 sm:p-8 shadow-2xl text-mist"
             >
               <div className="flex items-center justify-between pb-4 border-b border-mist/10">
                 <div className="flex items-center gap-2.5">
@@ -243,7 +262,7 @@ export default function Hero() {
                     <Trophy className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-editorial text-lg sm:text-xl font-bold uppercase tracking-tight text-mist">
+                    <h3 id="awards-modal-title" className="font-editorial text-lg sm:text-xl font-bold uppercase tracking-tight text-mist">
                       Honors & Awards
                     </h3>
                     <p className="font-mono text-[10px] sm:text-[11px] text-mist/50 uppercase tracking-wider">

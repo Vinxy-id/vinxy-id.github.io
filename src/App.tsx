@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type MouseEvent } from 'react';
+import { Menu, X } from 'lucide-react';
 import Hero from './components/Hero';
 import TechMarquee from './components/TechMarquee';
 import AboutSection from './components/AboutSection';
@@ -27,6 +28,16 @@ export default function App() {
   });
 
   const [activeSection, setActiveSection] = useState('hero');
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
 
   useEffect(() => {
     // Prevent browser from restoring scroll position to bottom on page reload
@@ -62,8 +73,9 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
+    setMenuOpen(false);
     const targetId = href.replace('#', '');
     const el = document.getElementById(targetId);
     if (el) {
@@ -71,8 +83,9 @@ export default function App() {
     }
   };
 
-  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
+    setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -109,7 +122,7 @@ export default function App() {
         </a>
 
         {/* Center Pill Badge */}
-        <div className="hidden lg:inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ink-soft border border-mist/15 text-[11px] font-mono uppercase tracking-widest text-mist/80 transition-colors">
+        <div className="hidden xl:inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ink-soft border border-mist/15 text-[11px] font-mono uppercase tracking-widest text-mist/80 transition-colors">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           <span>Frontend Developer &bull; Creative Technologist</span>
         </div>
@@ -131,7 +144,41 @@ export default function App() {
 
           {/* Editorial Capsule Theme Switcher */}
           <ThemeToggle />
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="md:hidden w-10 h-10 rounded-full border border-mist/20 bg-ink-soft flex items-center justify-center text-mist hover:border-ember/60 transition-colors cursor-pointer"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+          >
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
+
+        {/* Mobile Navigation Panel */}
+        {menuOpen && (
+          <nav
+            id="mobile-menu"
+            aria-label="Mobile"
+            className="md:hidden absolute top-full inset-x-0 max-h-[calc(100dvh-5rem)] overflow-y-auto bg-ink border-b border-mist/10 px-5 sm:px-8 pb-4 shadow-2xl"
+          >
+            {navLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
+                className={`block py-4 border-b border-mist/10 last:border-b-0 font-mono text-sm uppercase tracking-widest transition-colors ${
+                  activeSection === item.href.slice(1) ? 'text-ember' : 'text-mist/80 hover:text-mist'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       {/* 1. Hero Section (Codecuy Signature Headline & 3D Canvas) */}
@@ -165,7 +212,7 @@ export default function App() {
       </SectionReveal>
 
       {/* Editorial Footer */}
-      <footer className="py-20 px-6 md:px-12 text-center border-t border-mist/10 bg-[#08080a] relative z-30">
+      <footer className="py-20 px-6 md:px-12 text-center border-t border-mist/10 bg-[var(--footer-bg)] relative z-30">
         <div className="max-w-7xl mx-auto flex flex-col items-center">
           <div className="w-14 h-14 rounded-2xl bg-ink-soft flex items-center justify-center mb-6 border border-mist/15 shadow-md">
             <span className="font-editorial font-black text-2xl text-ember">A</span>
