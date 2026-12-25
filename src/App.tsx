@@ -13,6 +13,7 @@ import AboutSection from './components/AboutSection';
 import ServicesSection from './components/ServicesSection';
 import ProjectGrid from './components/ProjectGrid';
 import FilmsSection from './components/FilmsSection';
+import DesignSection from './components/DesignSection';
 import JourneyTimeline from './components/JourneyTimeline';
 import SkillGalaxy from './components/SkillGalaxy';
 import ContactSection from './components/ContactSection';
@@ -68,7 +69,7 @@ export default function App() {
     };
 
     const observer = new IntersectionObserver(handleIntersect, observerOptions);
-    const sections = ['hero', 'about', 'services', 'projects', 'films', 'journey', 'skills', 'contact'];
+    const sections = ['hero', 'about', 'services', 'projects', 'films', 'design', 'journey', 'skills', 'contact'];
     sections.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
@@ -98,6 +99,7 @@ export default function App() {
     { href: '#services', label: 'Services' },
     { href: '#projects', label: 'Work' },
     { href: '#films', label: 'Films' },
+    { href: '#design', label: 'Design' },
     { href: '#journey', label: 'Journey' },
     { href: '#contact', label: 'Contact' },
   ];
@@ -202,6 +204,9 @@ export default function App() {
 
         {/* 6. Short Films (featured poster + film strip) */}
         <FilmsSection />
+
+        {/* Graphic design: event identity, posters, social media */}
+        <DesignSection />
 
         {/* 7. Career & Academic Journey */}
         <SectionReveal>
