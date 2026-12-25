@@ -55,8 +55,8 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       type="button"
       className="relative flex items-center gap-1.5 px-2 py-1 sm:px-2.5 sm:py-1 rounded-full border border-mist/20 bg-ink-soft/80 backdrop-blur-md text-mist hover:border-ember/60 transition-all duration-300 group cursor-pointer shadow-sm hover:shadow-[0_0_16px_rgba(255,90,31,0.22)] select-none"
-      title={`Aktifkan mode ${theme === 'dark' ? 'Terang (Light)' : 'Gelap (Dark)'}`}
-      aria-label={`Toggle Theme. Mode aktif: ${theme}`}
+      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      aria-label={`Toggle theme. Current mode: ${theme}`}
     >
       {/* Sliding Capsule Toggle with Vector Sun / Moon */}
       <div className="relative flex items-center bg-black/20 dark:bg-black/30 rounded-full p-0.5 border border-mist/10">
