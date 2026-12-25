@@ -20,7 +20,6 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         output: {
           manualChunks: {
-            'three-vendor': ['three'],
             'motion-vendor': ['motion'],
             'react-vendor': ['react', 'react-dom'],
           },
