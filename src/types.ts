@@ -12,6 +12,8 @@ export interface Project {
   image: string;
   /** Short silent loop shown in place of the image */
   video?: string;
+  /** Silent loops shown in the case study instead of the single picture; the featured ones are larger */
+  clips?: { name: string; title: string; event: string; featured?: boolean }[];
   link?: string;
   vibe: string;
   details: {
