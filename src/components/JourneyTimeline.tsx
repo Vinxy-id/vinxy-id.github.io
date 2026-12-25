@@ -93,10 +93,6 @@ export default function JourneyTimeline() {
 
           <div className="lg:col-span-4 flex flex-col gap-3">
             <div className="p-4 rounded-2xl bg-ink-soft border border-mist/10 flex items-center justify-between">
-              <span className="font-mono text-xs text-mist/50 uppercase tracking-wider">Lighthouse Score</span>
-              <span className="font-editorial text-xl font-black text-ember">98+ Speed</span>
-            </div>
-            <div className="p-4 rounded-2xl bg-ink-soft border border-mist/10 flex items-center justify-between">
               <span className="font-mono text-xs text-mist/50 uppercase tracking-wider">BMNC 2026 Case</span>
               <span className="font-editorial text-xl font-black text-amber-400">Top 4 Finalist</span>
             </div>

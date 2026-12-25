@@ -39,7 +39,7 @@ function getOfflineAnswer(query: string): string {
   }
 
   if (q.includes("aqualux") || q.includes("renang") || q.includes("swim") || q.includes("landing")) {
-    return "AQUALUX is a high-performance modern web platform and booking system for a premier swimming academy. Built with React 19, TypeScript, and Tailwind CSS, it achieved a 98+ Lighthouse performance score and boosted conversions by 60%.";
+    return "AQUALUX is a responsive web platform for a swimming academy, built with React 19, TypeScript, and Tailwind CSS. Visitors can compare programs interactively and enroll directly through WhatsApp.";
   }
 
   if (q.includes("adhigana") || q.includes("game") || q.includes("minigame") || q.includes("logic")) {

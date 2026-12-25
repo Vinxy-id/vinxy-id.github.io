@@ -25,7 +25,7 @@ const SERVICES = [
   {
     number: '04',
     name: 'Cross-Platform Mobile (Flutter)',
-    description: 'Engineering native mobile experiences with sub-60ms interaction response times, gamified inventories, and offline-first SQLite architectures.',
+    description: 'Engineering native mobile experiences with responsive interactions, gamified inventories, and offline-first SQLite architectures.',
   },
   {
     number: '05',
