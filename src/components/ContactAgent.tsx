@@ -107,9 +107,9 @@ export default function ContactAgent() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-            className="fixed bottom-24 right-4 md:right-8 w-[calc(100vw-32px)] md:w-[440px] h-[580px] z-[100] shadow-2xl"
+            className="fixed bottom-24 right-4 md:right-8 w-[calc(100vw-32px)] md:w-[440px] h-[580px] max-h-[calc(100dvh-12rem)] z-[100] shadow-2xl"
           >
-            <div className="w-full h-full glass-panel border border-brand-primary/30 rounded-3xl flex flex-col overflow-hidden bg-theme-surface/95 backdrop-blur-3xl shadow-2xl">
+            <div className="w-full h-full border border-brand-primary/30 rounded-3xl flex flex-col overflow-hidden bg-theme-surface/95 backdrop-blur-3xl shadow-2xl">
               {/* Header */}
               <div className="p-5 border-b border-theme-border bg-theme-bg/30 flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -132,6 +132,7 @@ export default function ContactAgent() {
                 <button
                   onClick={() => setIsOpen(false)}
                   className="w-8 h-8 rounded-full flex items-center justify-center text-theme-muted hover:text-theme-text transition-colors cursor-pointer"
+                  aria-label="Close assistant"
                 >
                   <X className="w-4 h-4" />
                 </button>

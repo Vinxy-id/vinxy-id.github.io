@@ -7,6 +7,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate, type MotionValue } from 'motion/react';
 import { PROJECTS } from '../constants';
 import { Project } from '../types';
+import { useModal } from '../hooks/useModal';
 import { X, ExternalLink, Code2, Layout, Zap, ChevronDown, Cpu, ArrowUpRight } from 'lucide-react';
 
 function Collapsible({
@@ -383,6 +384,7 @@ function StickyProjectCard({
 
 export default function ProjectGrid() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const projectDialogRef = useModal(selectedProject !== null, () => setSelectedProject(null));
   const [openSection, setOpenSection] = useState<string | null>('problem');
 
   // Chapter Switcher State
@@ -539,22 +541,28 @@ export default function ProjectGrid() {
       <AnimatePresence>
         {selectedProject && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
+            className="fixed inset-0 z-[950] flex items-center justify-center p-4 md:p-8"
             style={{ backgroundColor: 'rgba(0, 0, 0, 0.85)', backdropFilter: 'blur(12px)' }}
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
+              ref={projectDialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+              tabIndex={-1}
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: 'spring', duration: 0.5, bounce: 0.1 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-ink-soft border border-mist/20 p-6 md:p-10 shadow-2xl text-mist"
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto overscroll-contain outline-none rounded-3xl bg-ink-soft border border-mist/20 p-6 md:p-10 shadow-2xl text-mist"
             >
               {/* Modal Close Button */}
               <button
                 onClick={() => setSelectedProject(null)}
                 className="absolute top-6 right-6 p-2 rounded-full bg-mist/5 border border-mist/10 text-mist/70 hover:text-ember hover:bg-mist/10 transition-colors cursor-pointer"
+                aria-label="Close case study"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -570,7 +578,7 @@ export default function ProjectGrid() {
                       {selectedProject.vibe}
                     </span>
                   </div>
-                  <h3 className="font-editorial text-3xl md:text-4xl font-bold uppercase text-mist tracking-tight">
+                  <h3 id="project-modal-title" className="pr-12 font-editorial text-3xl md:text-4xl font-bold uppercase text-mist tracking-tight">
                     {selectedProject.title}
                   </h3>
                   <p className="text-mist/70 mt-2 text-sm md:text-base leading-relaxed">
