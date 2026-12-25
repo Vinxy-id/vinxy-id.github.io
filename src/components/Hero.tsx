@@ -26,7 +26,7 @@ const ThreeCanvas = lazy(() =>
 
 const AWARDS_LIST = [
   {
-    rank: 'Top 4 Finalist',
+    rank: '4th Place',
     title: 'National Business Case BMNC 2026',
     organizer: 'FEB Universitas Airlangga x BMN Institute',
     year: '2026',
@@ -93,7 +93,7 @@ export default function Hero() {
   const stats = [
     {
       label: 'Award Recognition',
-      value: 'Top 4 Finalist',
+      value: '4th Place',
       desc: 'National Business Case · FEB UNAIR',
       icon: Trophy,
       clickable: true,
