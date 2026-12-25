@@ -22,7 +22,8 @@ export interface Project {
 
 export interface Skill {
   name: string;
-  level: number; // 0 to 1
+  /** Where the skill was used: a project id opens its case study, an href opens a page or section */
+  proof: { label: string; projectId?: string; href?: string }[];
   category: 'Design' | 'Frontend' | 'Backend' | 'Logic' | 'Production';
 }
 
