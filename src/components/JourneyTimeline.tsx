@@ -22,6 +22,16 @@ interface Milestone {
 const MILESTONES: Milestone[] = [
   {
     year: '2026',
+    role: '1st Place, Creative Video',
+    organization: 'Eco Culture 2026 (UIN SATU Tulungagung)',
+    location: 'Tulungagung, Indonesia',
+    badge: '1st Place',
+    description: 'Won 1st place in a team of three with "Pincuk Mawon", a short video about choosing traditional leaf wrapping over plastic at a local market.',
+    highlights: ['Visual Storytelling', 'Short Video Production', 'Teamwork'],
+    icon: Award,
+  },
+  {
+    year: '2026',
     role: '4th Place',
     organization: 'National Business Case BMNC (FEB UNAIR)',
     location: 'Surabaya, Indonesia',
@@ -29,6 +39,16 @@ const MILESTONES: Milestone[] = [
     description: 'Formulated corporate scalability and nationwide franchise roadmap for GBT Laras Imbang (75-year automotive specialist), engineering a Hub & Spoke replication model, EV-ready diagnostic centers, and Malaysia JV entry strategy.',
     highlights: ['Two-Tier Hub & Spoke Model', 'EV Precision Infrastructure', 'Financial Feasibility & BEP', 'Global Market Entry Strategy'],
     icon: Award,
+  },
+  {
+    year: '2026',
+    role: 'Semifinalist, STACK Hackathon',
+    organization: 'Google Developer Group on Campus ITB',
+    location: 'Indonesia',
+    badge: 'Hackathon',
+    description: 'Reached the semifinals with Team Mepet Deadline in Case 1, Smarter Campus and Learning, with PeerStack, a peer-mentoring concept for introductory programming courses.',
+    highlights: ['Peer-Mentoring Concept', 'EdTech', 'Teamwork'],
+    icon: Code2,
   },
   {
     year: '2026',
@@ -59,6 +79,16 @@ const MILESTONES: Milestone[] = [
     description: 'Awarded 1st Place in Short Film at Embun Festival UBhi 2024. Also earned dual honors for Best Actor and Best Script at Inhum Dhipotion Showcase for dramatic screenwriting and technical audiovisual production.',
     highlights: ['1st Place Short Film Production', 'Best Actor & Best Script Award', 'Audiovisual Color Grading', 'Film Editing'],
     icon: Award,
+  },
+  {
+    year: 'Oct 2026 — Present',
+    role: 'Vice Chair',
+    organization: 'UKM MC Mahaswara, Universitas Bhinneka PGRI',
+    location: 'East Java, Indonesia',
+    badge: 'Student Organization',
+    description: "Serving on the executive board of the university's Master of Ceremonies student organization for the 2026/2027 term.",
+    highlights: ['Leadership', 'Public Speaking', 'Student Organization'],
+    icon: Sparkles,
   },
   {
     year: '2025 — Present',
@@ -105,7 +135,7 @@ export default function JourneyTimeline() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-t border-mist/10 pt-8">
           <p className="lg:col-span-8 font-sans text-base sm:text-lg md:text-xl text-mist/80 leading-relaxed font-normal">
-            I’m <strong className="text-mist font-semibold">Alvin Widiantara</strong>, an Informatics student, web developer, and short filmmaker. I work on <strong className="text-mist font-semibold">web apps</strong>, <strong className="text-mist font-semibold">interactive Web-GIS maps</strong>, and <strong className="text-mist font-semibold">short film editing</strong>. I placed <strong className="text-ember-ink font-semibold">4th in the BMNC 2026 National Business Case Competition (FEB UNAIR)</strong> with my team, and have won awards for short films.
+            I’m <strong className="text-mist font-semibold">Alvin Widiantara</strong>, an Informatics student, web developer, and short filmmaker. I work on <strong className="text-mist font-semibold">web apps</strong>, <strong className="text-mist font-semibold">interactive Web-GIS maps</strong>, and <strong className="text-mist font-semibold">short film editing</strong>. I won <strong className="text-ember-ink font-semibold">1st place in the Eco Culture 2026 creative video competition</strong> and placed <strong className="text-ember-ink font-semibold">4th in the BMNC 2026 National Business Case Competition (FEB UNAIR)</strong> with my team, and have won awards for short films.
           </p>
 
           <div className="lg:col-span-4 flex flex-col gap-3">
