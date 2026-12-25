@@ -57,16 +57,16 @@ export const PROJECTS: Project[] = [
   {
     id: 'pantrix',
     title: 'PANTRIX Smart Kitchen Assistant',
-    description: 'Winner (Juara 2) Creative Visual Competition II. Gamified kitchen inventory management and procedural recipe assistant with expiry alert pipelines.',
-    category: 'Winner CVC II & Mobile UX',
-    tags: ['Flutter', 'Mobile UX', 'Gamification', 'Winner CVC II'],
+    description: 'Gamified kitchen inventory management and procedural recipe assistant with expiry alert pipelines.',
+    category: 'Gamified Mobile UX',
+    tags: ['Flutter', 'Mobile UX', 'Gamification', 'Live Web Demo'],
     image: './assets/projects/pantrix-live-hero.webp',
     link: 'https://vinxy-id.github.io/Pantrix/',
     vibe: 'Gamified Utility',
     details: {
       problem: 'Household food waste accounts for substantial financial loss, while standard grocery and meal tracking apps suffer from tedious manual data entry, clinical interfaces, and quick user drop-off.',
       solution: 'Engineered a high-fidelity interaction system featuring dynamic pantry gamification, expiry alert pipelines, and smart recipe generation with a live interactive web app.',
-      impact: 'Won 2nd Place (Juara 2) in Creative Visual Competition II for innovative UI/UX architecture and fluid interaction design.',
+      impact: 'Released as a live interactive web demo covering pantry tracking, expiry alerts, and recipe suggestions.',
       tech: ['Flutter', 'Dart', 'HTML5/CSS3', 'Figma', 'Mobile UX Design'],
     }
   },
@@ -188,12 +188,12 @@ export const SKILLS: Skill[] = [
 
 export const RESUME_CONTEXT = `
 Alvin Widiantara (Vinxy-ID) is an Informatics student, Creative Technologist, and UI/UX Architect based in Tulungagung, Indonesia.
-He is the Winner of Creative Visual Competition II.
+He won 2nd Place (Juara 2) in the Short Film category at Creative Visual Competition II (UBAYA, 2025).
 His superpower is the intersection of high-fidelity aesthetic sensation and deep technical engineering logic.
 
 Key Featured Projects:
 1. SI-MUKTI Rantai Pasok: Multi-stakeholder supply chain platform combining Web-GIS geospatial mapping, AI volumetric analysis, and smart contracts for traditional industries (LKTIN UNIMED 2026).
-2. PANTRIX Smart Assistant: Gamified pantry & meal planning assistant app with sub-60ms interaction speed, built in Flutter. Won 1st Place in Creative Visual Competition II.
+2. PANTRIX Smart Assistant: Gamified pantry & meal planning assistant app with sub-60ms interaction speed, built in Flutter.
 3. AQUALUX Platform: Premier swimming academy web app with responsive booking flows, modern design, and 98+ Lighthouse SEO.
 4. Digital Frontier: The Logic Escape: Interactive puzzle minigame designed for new informatics students' orientation (Adhigana 2026).
 5. Web SCM Marmer Tulungagung: Full-scale supply chain management system with real-time inventory tracking for marble quarrying.
