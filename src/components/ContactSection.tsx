@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import React, { useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Mail, Github, Linkedin, ArrowUpRight, Instagram, MapPin, Copy, Check, Send, Sparkles } from 'lucide-react';
 import SpotlightCard from './SpotlightCard';
 
@@ -12,6 +12,12 @@ export default function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+
+  // Heading grows to full size as the last section arrives
+  const reduceMotion = useReducedMotion();
+  const headingRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: headingRef, offset: ['start end', 'center 0.55'] });
+  const headingScale = useTransform(scrollYProgress, [0, 1], [0.55, 1]);
 
   const copyEmail = () => {
     navigator.clipboard.writeText('alvinwdntr@gmail.com');
@@ -65,14 +71,17 @@ export default function ContactSection() {
     >
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-mist/10 pb-8">
-          <div>
+          <div ref={headingRef}>
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-mist/50 mb-3">
               <Sparkles className="w-3.5 h-3.5 text-ember" />
               <span>[ 05 ] Initiate Collaboration</span>
             </div>
-            <h2 className="font-editorial text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight text-mist">
+            <motion.h2
+              style={reduceMotion ? undefined : { scale: headingScale }}
+              className="font-editorial text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight text-mist origin-bottom-left"
+            >
               Let's Connect.
-            </h2>
+            </motion.h2>
           </div>
           <p className="text-mist/60 max-w-md font-sans text-xs sm:text-sm leading-relaxed">
             Open for full-stack engineering, high-fidelity UI/UX architectures, or collaborative research. Let's build something extraordinary together.
