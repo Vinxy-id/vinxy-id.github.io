@@ -175,13 +175,11 @@ function ProjectImage({
   alt,
   className = '',
   style,
-  isPriority = false,
 }: {
   src: string;
   alt: string;
   className?: string;
   style?: React.CSSProperties;
-  isPriority?: boolean;
 }) {
   const [loaded, setLoaded] = useState(false);
 
@@ -196,9 +194,8 @@ function ProjectImage({
       <img
         src={src}
         alt={alt}
-        loading={isPriority ? 'eager' : 'lazy'}
+        loading="lazy"
         decoding="async"
-        fetchPriority={isPriority ? 'high' : 'low'}
         onLoad={() => setLoaded(true)}
         className={`${className} transition-opacity duration-300 ${
           loaded ? 'opacity-100' : 'opacity-0'
@@ -343,7 +340,6 @@ function StickyProjectCard({
                 <ProjectImage
                   src={project.col1[0]}
                   alt={project.name}
-                  isPriority={index === 0}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover/mockup:scale-[1.03]"
                   style={{ height: 'clamp(130px, 14vw, 200px)' }}
                 />
@@ -352,7 +348,6 @@ function StickyProjectCard({
                 <ProjectImage
                   src={project.col1[1]}
                   alt={project.name}
-                  isPriority={index === 0}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover/mockup:scale-[1.03]"
                   style={{ height: 'clamp(140px, 17vw, 250px)' }}
                 />
@@ -364,7 +359,6 @@ function StickyProjectCard({
               <ProjectImage
                 src={project.col2}
                 alt={project.name}
-                isPriority={index === 0}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover/mockup:scale-[1.02]"
                 style={{ maxHeight: '460px', minHeight: 'clamp(200px, 32vw, 460px)' }}
               />
