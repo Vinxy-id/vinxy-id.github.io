@@ -10,6 +10,8 @@ export interface Project {
   category: string;
   tags: string[];
   image: string;
+  /** Short silent loop shown in place of the image */
+  video?: string;
   link?: string;
   vibe: string;
   details: {

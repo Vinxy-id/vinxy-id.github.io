@@ -78,7 +78,7 @@ export const PROJECTS: Project[] = [
     description: 'Asynchronous code-review and structured peer-mentoring platform resolving off-class debugging deadlocks for engineering students.',
     category: 'Hackathon & DevTools',
     tags: ['React', 'WebRTC', 'Monaco Editor', 'STACK 2026 GDGOC ITB'],
-    image: './assets/projects/peerstack-preview.webp',
+    image: './assets/projects/peerstack-landing.webp',
     link: 'https://github.com/Vinxy-id',
     vibe: 'Collaborative Developer EdTech',
     details: {
@@ -128,7 +128,7 @@ export const PROJECTS: Project[] = [
     description: 'Interactive case-study web minigame designed for freshmen orientation featuring algorithmic problem-solving.',
     category: 'Technical Game',
     tags: ['JavaScript', 'Logic Puzzles', 'Gamification', 'Freshmen Onboarding'],
-    image: './assets/projects/adhigana.webp',
+    image: './assets/projects/digital-frontier-portal.webp',
     link: 'https://adhigana-studi-kasus.vercel.app',
     vibe: 'Algorithmic Escape',
     details: {
@@ -162,7 +162,8 @@ export const PROJECTS: Project[] = [
     description: 'Dynamic video production, motion graphics, and commercial teasers tailored for digital storytelling.',
     category: 'Creative',
     tags: ['After Effects', 'Premiere Pro', 'Motion Design', 'Color Grading'],
-    image: './assets/adobe.webp',
+    image: './assets/projects/motion-bumper.webp',
+    video: './assets/projects/motion-bumper.mp4',
     vibe: 'Cinematic Rhythm',
     details: {
       problem: 'Digital content needs immediate visual impact within seconds to maintain viewer retention in high-velocity social environments.',

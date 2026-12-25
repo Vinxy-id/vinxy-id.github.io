@@ -4,11 +4,32 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate, type MotionValue } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate, useReducedMotion, type MotionValue } from 'motion/react';
 import { PROJECTS } from '../constants';
 import { Project } from '../types';
 import { useModal } from '../hooks/useModal';
 import { X, ExternalLink, Code2, Layout, Zap, ChevronDown, Cpu, ArrowUpRight, User, Wrench } from 'lucide-react';
+
+/** Project picture; projects with a video play it as a silent loop, like a GIF */
+function ProjectMedia({ project, className }: { project: Project; className: string }) {
+  const reducedMotion = useReducedMotion();
+
+  if (project.video && !reducedMotion) {
+    return (
+      <video
+        src={project.video}
+        poster={project.image}
+        aria-label={`${project.title}, animated preview`}
+        autoPlay
+        loop
+        muted
+        playsInline
+        className={className}
+      />
+    );
+  }
+  return <img src={project.image} alt={project.title} loading="lazy" decoding="async" className={className} />;
+}
 
 function Collapsible({
   title,
@@ -483,20 +504,22 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
           {/* Left Large Photo with Blur Fade Transition */}
           <div className="md:col-span-5 relative aspect-[4/3] rounded-3xl overflow-hidden bg-black/60 border border-mist/15 shadow-2xl">
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={PROJECTS[activeChapter].id}
-                src={PROJECTS[activeChapter].image}
-                alt={PROJECTS[activeChapter].title}
-                loading="lazy"
-                decoding="async"
                 initial={{ opacity: 0, scale: 1.03 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 1.03 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full h-full object-cover"
-              />
+                className="w-full h-full"
+              >
+                {/* The loop keeps its full width, so its titles are not cut off */}
+                <ProjectMedia
+                  project={PROJECTS[activeChapter]}
+                  className={`w-full h-full object-top ${PROJECTS[activeChapter].video ? 'object-contain' : 'object-cover'}`}
+                />
+              </motion.div>
             </AnimatePresence>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 via-35% to-transparent to-65% pointer-events-none" />
             <div className="absolute bottom-6 left-6 right-6">
               <span className="text-ember font-mono text-[10px] uppercase tracking-widest block mb-1">
                 {PROJECTS[activeChapter].category}
@@ -606,13 +629,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
 
                 {/* Hero Image */}
                 <div className="rounded-2xl overflow-hidden border border-mist/15 bg-black/40 aspect-video max-h-[380px]">
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
+                  <ProjectMedia project={selectedProject} className="w-full h-full object-cover object-top" />
                 </div>
 
                 {/* Structured Breakdown Accordions */}
