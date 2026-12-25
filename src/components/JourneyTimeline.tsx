@@ -42,7 +42,7 @@ const MILESTONES: Milestone[] = [
   },
   {
     year: '2025',
-    role: '2nd Place Winner (Juara 2 Film Pendek)',
+    role: '2nd Place, Short Film',
     organization: 'Creative Visual Competition II (UBAYA)',
     location: 'Surabaya / National',
     badge: 'Silver Award',
@@ -52,21 +52,21 @@ const MILESTONES: Milestone[] = [
   },
   {
     year: '2024',
-    role: '1st Place Winner (Juara 1 Film Pendek)',
+    role: '1st Place, Short Film',
     organization: 'Embun Theater Festival & Inhum Dhipotion',
     location: 'East Java, Indonesia',
     badge: 'Gold Award & Best Script',
     description: 'Awarded 1st Place in Short Film at Embun Festival UBhi 2024. Also earned dual honors for Best Actor and Best Script at Inhum Dhipotion Showcase for dramatic screenwriting and technical audiovisual production.',
-    highlights: ['1st Place Short Film Production', 'Best Actor & Best Script Award', 'Audiovisual Color Grading', 'Narrative Directing'],
+    highlights: ['1st Place Short Film Production', 'Best Actor & Best Script Award', 'Audiovisual Color Grading', 'Film Editing'],
     icon: Award,
   },
   {
     year: '2024 — Present',
-    role: 'Undergraduate Informatics Student & Asdos',
+    role: 'Undergraduate Informatics Student & Teaching Assistant',
     organization: 'Computer Science & Software Systems Research',
     location: 'East Java, Indonesia',
     badge: 'Academics & Research',
-    description: 'Focusing on core computing foundations: algorithms, geospatial information systems (GIS), and distributed systems. Served as Student Assistant (Asdos) on E-SCM Research developing Laravel 11 and FastAPI microservices.',
+    description: 'Focusing on core computing foundations: algorithms, geospatial information systems (GIS), and distributed systems. Served as a student assistant on E-SCM research, developing Laravel 11 and FastAPI microservices.',
     highlights: ['Algorithm & Data Structures', 'Relational & Spatial Databases', 'FastAPI & Statsmodels Microservices', 'Midtrans Payment Integration'],
     icon: GraduationCap,
   },
@@ -105,7 +105,7 @@ export default function JourneyTimeline() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-t border-mist/10 pt-8">
           <p className="lg:col-span-8 font-sans text-base sm:text-lg md:text-xl text-mist/80 leading-relaxed font-normal">
-            I’m <strong className="text-mist font-semibold">Alvin Widiantara</strong>, an Informatics Engineering student and Creative Technologist. I specialize in the convergence of <strong className="text-mist font-semibold">computational architecture</strong>, <strong className="text-mist font-semibold">spatial Web-GIS systems</strong>, and <strong className="text-mist font-semibold">strategic business innovation</strong>. Recognized as <strong className="text-ember font-semibold">Top 4 Finalist in National Business Case BMNC (FEB UNAIR)</strong> alongside multiple film and audiovisual directing awards.
+            I’m <strong className="text-mist font-semibold">Alvin Widiantara</strong>, an Informatics Engineering student, web developer, and short filmmaker. I work on <strong className="text-mist font-semibold">web apps</strong>, <strong className="text-mist font-semibold">interactive Web-GIS maps</strong>, and <strong className="text-mist font-semibold">short film editing</strong>. Recognized as <strong className="text-ember font-semibold">Top 4 Finalist in National Business Case BMNC (FEB UNAIR)</strong> alongside several short film awards.
           </p>
 
           <div className="lg:col-span-4 flex flex-col gap-3">
