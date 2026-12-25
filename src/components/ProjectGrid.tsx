@@ -612,7 +612,7 @@ export default function ProjectGrid() {
                   </Collapsible>
 
                   <Collapsible
-                    title="Real-World Impact & Metrics"
+                    title="Project Outcome"
                     icon={<Cpu className="w-4 h-4" />}
                     isOpen={openSection === 'impact'}
                     onToggle={() => setOpenSection(openSection === 'impact' ? null : 'impact')}
