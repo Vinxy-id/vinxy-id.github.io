@@ -241,7 +241,7 @@ export default function App() {
                 { name: 'Instagram', url: 'https://www.instagram.com/vinxy.tsx/' },
                 { name: 'TikTok', url: 'https://www.tiktok.com/@vinxy070' },
                 { name: 'Email', url: 'mailto:alvinwdntr@gmail.com' },
-                { name: 'CV Document', url: 'https://drive.google.com/file/d/1vb6B6eImfRekznyv7Lk09GXOaYVk4aG0/view?usp=drive_link' },
+                { name: 'CV Document', url: 'https://vinxy-id.github.io/assets/cv/Alvin_Widiantara_CV.pdf' },
               ].map((link) => (
                 <a
                   key={link.name}

@@ -107,8 +107,8 @@ export default function Hero() {
   const stats = [
     {
       label: 'Award Recognition',
-      value: '4th Place',
-      desc: 'National Business Case · FEB UNAIR',
+      value: '1st Place',
+      desc: 'Creative Video · Eco Culture 2026',
       icon: Trophy,
       clickable: true,
     },
@@ -219,7 +219,7 @@ export default function Hero() {
 
           <div className="flex items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <a
-              href="https://drive.google.com/file/d/1vb6B6eImfRekznyv7Lk09GXOaYVk4aG0/view?usp=drive_link"
+              href="https://vinxy-id.github.io/assets/cv/Alvin_Widiantara_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-full border border-mist/20 hover:border-mist/50 bg-ink-soft text-mist font-medium uppercase tracking-widest px-5 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm transition-colors cursor-pointer text-center"
@@ -281,7 +281,7 @@ export default function Hero() {
                   </span>
                   {stat.clickable && (
                     <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-ember/15 text-ember-ink whitespace-nowrap">
-                      View all (4)
+                      View all ({AWARDS_LIST.length})
                     </span>
                   )}
                 </div>
