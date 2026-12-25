@@ -9,17 +9,19 @@ export const PROJECTS: Project[] = [
   {
     id: 'wattpulse',
     title: 'WattPulse AI',
-    description: 'Indonesian B2B SaaS platform for automatic industrial electricity tariff audits, Permen ESDM No. 28/2016 compliance, multimodal Gemini 3.8 Flash bill OCR, and 24h peak-load shifting simulation.',
+    description: 'Hackathon prototype that helps small Indonesian factories and workshops understand their PLN electricity bill, spot penalties, and see what shifting load away from peak hours could save.',
     category: 'Energy AI & SaaS',
-    tags: ['Next.js 15', 'Gemini 3.8 Flash', 'B2B SaaS', 'Permen ESDM 28/2016'],
+    tags: ['Next.js 14', 'Gemini API', 'Hackathon', 'Permen ESDM 28/2016'],
     image: './assets/projects/wattpulse-dashboard.webp',
     link: 'https://wattpulse-ai.vercel.app',
     vibe: 'Industrial Decarbonization',
     details: {
       problem: 'Indonesian heavy manufacturing, cold storage, and metal workshops face kVARh penalty surcharges and higher WBP peak-hour electricity tariffs without automated schedule optimization.',
-      solution: 'Engineered WattPulse AI with Gemini 3.8 Flash multimodal OCR bill ingestion, 24-hour load shifting simulation, and automated capacitor bank ROI payback modeling.',
-      impact: 'Live on Vercel; users can scan a bill, simulate shifting load away from peak hours, and check tariffs against Permen ESDM No. 28/2016.',
-      tech: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Gemini 3.8 Flash', 'Chart.js', 'Vercel'],
+      role: 'Built by a three-person team for SENO Hackathon ITS 2026. I worked mainly on the front end, the proposal, and the business idea.',
+      solution: 'A Next.js dashboard with a load-shifting simulator and a capacitor payback calculator, plus a FastAPI back end written to read bill photos with the Gemini API.',
+      challenge: 'Three things were hard for me: making the dashboard and charts easy to read, connecting the interface to the back end and the AI results, and working out the business model for the proposal.',
+      impact: 'The demo is live on Vercel and runs on three sample business profiles, so visitors can explore the dashboard and simulator. Reading a real bill is not connected in the live version yet.',
+      tech: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Recharts', 'FastAPI', 'Gemini API', 'Vercel'],
     }
   },
   {
