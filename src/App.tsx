@@ -13,6 +13,7 @@ import AboutSection from './components/AboutSection';
 import ServicesSection from './components/ServicesSection';
 import ProjectGrid from './components/ProjectGrid';
 import FilmsSection from './components/FilmsSection';
+import MotionSection from './components/MotionSection';
 import DesignSection from './components/DesignSection';
 import JourneyTimeline from './components/JourneyTimeline';
 import CertificatesSection from './components/CertificatesSection';
@@ -70,7 +71,7 @@ export default function App() {
     };
 
     const observer = new IntersectionObserver(handleIntersect, observerOptions);
-    const sections = ['hero', 'about', 'services', 'projects', 'films', 'design', 'journey', 'certificates', 'skills', 'contact'];
+    const sections = ['hero', 'about', 'services', 'projects', 'films', 'motion', 'design', 'journey', 'certificates', 'skills', 'contact'];
     sections.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
@@ -205,6 +206,9 @@ export default function App() {
 
         {/* 6. Short Films (featured poster + film strip) */}
         <FilmsSection />
+
+        {/* Event bumpers on one big screen */}
+        <MotionSection />
 
         {/* Graphic design: event identity, posters, social media */}
         <DesignSection />
