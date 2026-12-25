@@ -155,32 +155,6 @@ export const PROJECTS: Project[] = [
       impact: 'The site is live at https://onyxtulungagung.id. The next step is presenting it to two Tulungagung workshops, UD Cahaya Onix and UD Putra Abadi; they are not using it yet.',
       tech: ['Laravel 11', 'MySQL', 'Python FastAPI', 'ARIMA AI', 'Nginx VPS', 'Tailwind CSS'],
     }
-  },
-  {
-    id: 'creative-motion',
-    title: 'Cinematic & Motion Visuals',
-    description: 'Dynamic video production, motion graphics, and commercial teasers tailored for digital storytelling.',
-    category: 'Creative',
-    tags: ['After Effects', 'Premiere Pro', 'Motion Design', 'Color Grading'],
-    image: './assets/projects/motion-bumper.webp',
-    video: './assets/projects/motion-bumper.mp4',
-    clips: [
-      { name: 'jurnalistik', title: 'Pelatihan Jurnalistik 16', event: 'Journalism training', featured: true },
-      { name: 'ukm-mc', title: 'Workshop dan Diklat', event: 'UKM MC Mahaswara', featured: true },
-      { name: 'mc-countdown', title: 'Stage Countdown', event: 'UKM MC Mahaswara' },
-      { name: 'mc-inaugurasi', title: 'Inagurasi Abirama 27', event: 'UKM MC Mahaswara' },
-      { name: 'teater-embun', title: 'Orientasi Keanggotaan', event: 'UKM Teater Embun' },
-      { name: 'teater-talkshow', title: 'Talkshow', event: 'UKM Teater Embun' },
-      { name: 'aicademy', title: 'AIcademy Goes to Campus', event: 'Universitas Bhinneka PGRI' },
-      { name: 'infortrix', title: 'Workshop Competition', event: 'Informatics student event' },
-    ],
-    vibe: 'Cinematic Rhythm',
-    details: {
-      problem: 'Digital content needs immediate visual impact within seconds to maintain viewer retention in high-velocity social environments.',
-      solution: 'Produced fast-paced video edits with synced sound design, custom kinetic typography, and calibrated LUTs for commercial and community campaigns.',
-      impact: 'Produced for creative and academic events, covering editing, sound sync, kinetic typography, and color grading.',
-      tech: ['Adobe Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Illustrator'],
-    }
   }
 ];
 
@@ -192,7 +166,7 @@ const PROOF = {
   aqualux: { label: 'AQUALUX', projectId: 'aqualux' },
   adhigana: { label: 'The Logic Escape', projectId: 'adhigana' },
   scm: { label: 'E-SCM Marmer', projectId: 'web-scm' },
-  motion: { label: 'Motion Visuals', projectId: 'creative-motion' },
+  motion: { label: 'Event bumpers', href: '#motion' },
   films: { label: 'Pantese & Pikiran', href: '#films' },
   dataStructures: { label: 'Data structures repo', href: 'https://github.com/Vinxy-id/StrukturData' },
   algorithms: { label: 'Algorithms repo', href: 'https://github.com/Vinxy-id/AlgoritmaPemrograman' },
@@ -211,7 +185,7 @@ export const SKILLS: Skill[] = [
   { name: 'Algorithms & Data Structures', category: 'Logic', proof: [PROOF.dataStructures, PROOF.adhigana] },
   { name: 'Geospatial Web-GIS', category: 'Logic', proof: [PROOF.simukti] },
   { name: 'Video Editing', category: 'Production', proof: [PROOF.films, PROOF.motion] },
-  { name: 'Color Grading & Audio Sync', category: 'Production', proof: [PROOF.motion] },
+  { name: 'Color Grading & Audio Sync', category: 'Production', proof: [PROOF.films] },
 ];
 
 export const RESUME_CONTEXT = `
@@ -225,7 +199,7 @@ Key Featured Projects:
 3. AQUALUX: Client website for a swimming course in Malang. Alvin handled it alone, from talking with the client to design, coding, and launch. Visitors compare programs and sign up through WhatsApp.
 4. Digital Frontier: The Logic Escape: Interactive puzzle minigame designed for new informatics students' orientation (Adhigana 2026).
 5. Web SCM Marmer Tulungagung: Supply chain system for marble and onyx workshops, made for a lecturer's BIMA research project. Alvin worked mainly on the front end with a teammate on the back end. The site is live, but the workshops are not using it yet.
-6. Cinematic & Motion Visuals: Commercial teasers, short-form reels, and brand identity showreels.
+6. Event motion graphics: Animated opening bumpers and stage screens for campus events, such as Pelatihan Jurnalistik 16 and the UKM MC Mahaswara workshop.
 
 Skills:
 - Design: UI/UX, Design Systems, Figma, Wireframing, Motion Design
