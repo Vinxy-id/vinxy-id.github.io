@@ -8,7 +8,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 
 const ABOUT_TEXT =
-  "I'm Alvin Widiantara, an Informatics Engineering student and Creative Technologist who crafts fast, accessible interfaces, geospatial architectures, and gamified digital systems with React, TypeScript, Flutter, and PostGIS. I work best with teams shipping products that need to feel as good as they look. Top 4 Finalist in National Business Case BMNC (FEB UNAIR) and 1st Place Winner in Embun Festival.";
+  "I'm Alvin Widiantara, an Informatics student and Creative Technologist who crafts fast, accessible interfaces, geospatial architectures, and gamified digital systems with React, TypeScript, Flutter, and PostGIS. I work best with teams shipping products that need to feel as good as they look. 4th Place in the BMNC 2026 National Business Case Competition (FEB UNAIR) and 1st Place, Short Film, at Embun Theater Festival 2024.";
 
 function WordSpan({
   word,
@@ -77,10 +77,10 @@ export default function AboutSection() {
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-6 sm:gap-x-16">
             <div className="flex flex-col items-center">
               <span className="heading-ember font-black leading-none" style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)' }}>
-                Top 4
+                4th
               </span>
               <span className="mt-1 text-mist/50 text-[11px] sm:text-sm font-medium uppercase tracking-widest text-center">
-                Business Case FEB UNAIR
+                Place, BMNC 2026
               </span>
             </div>
 
