@@ -39,7 +39,7 @@ function getOfflineAnswer(query: string): string {
   }
 
   if (q.includes("aqualux") || q.includes("renang") || q.includes("swim") || q.includes("landing")) {
-    return "AQUALUX is a responsive web platform for a swimming academy, built with React 19, TypeScript, and Tailwind CSS. Visitors can compare programs interactively and enroll directly through WhatsApp.";
+    return "AQUALUX is a client website for a swimming course in Malang, built with React 19, TypeScript, and Tailwind CSS. Alvin handled it alone, from talking with the client to design, coding, and launch. Visitors can compare programs and sign up through WhatsApp.";
   }
 
   if (q.includes("adhigana") || q.includes("game") || q.includes("minigame") || q.includes("logic")) {

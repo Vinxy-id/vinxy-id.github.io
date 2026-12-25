@@ -104,8 +104,8 @@ const STICKY_PROJECTS = [
     number: '03',
     id: 'aqualux',
     name: 'AQUALUX Swimming Platform',
-    category: 'Production Web',
-    year: '2025',
+    category: 'Client Website',
+    year: '2026',
     tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Live on Vercel'],
     col1: [
       './assets/projects/aqualux-live-programs.webp',
