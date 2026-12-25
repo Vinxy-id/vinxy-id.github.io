@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
     vibe: 'Geospatial & Traceability',
     details: {
       problem: 'In the Kebumen & Tulungagung traditional tile and marble industries, supply chain transactions were opaque, quality control lacked digital certification, and logistics tracking was entirely manual.',
-      solution: 'Architected an integrated platform combining Leaflet Web-GIS spatial monitoring, volumetric AI raw-material analysis, and blockchain-inspired smart contract certification with QR traceability.',
+      solution: 'Prototyped in a four-person team: a platform concept combining Leaflet Web-GIS spatial monitoring, volumetric AI raw-material analysis, and blockchain-inspired smart contract certification with QR traceability.',
       impact: 'Created for LKTIN UNIMED 2026; the live platform brings the supply chain map, material analysis, and QR traceability into one place.',
       tech: ['React 19', 'Leaflet Web-GIS', 'PostgreSQL PostGIS', 'Python AI', 'Tailwind CSS'],
     }
