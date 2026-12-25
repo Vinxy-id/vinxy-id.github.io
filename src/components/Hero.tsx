@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowDown,
@@ -17,8 +17,12 @@ import {
   X,
   Award,
 } from 'lucide-react';
-import ThreeCanvas from './ThreeCanvas';
 import { useModal } from '../hooks/useModal';
+
+// Decorative background: if its chunk fails to load, the page simply goes without it
+const ThreeCanvas = lazy(() =>
+  import('./ThreeCanvas').catch(() => ({ default: () => null }))
+);
 
 const AWARDS_LIST = [
   {
@@ -54,6 +58,22 @@ const AWARDS_LIST = [
 export default function Hero() {
   const [copied, setCopied] = useState(false);
   const [awardModalOpen, setAwardModalOpen] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
+
+  // Hold the 3D background back until the page has loaded, so the headline appears first
+  useEffect(() => {
+    let timer: number | undefined;
+    const schedule = () => {
+      timer = window.setTimeout(() => setCanvasReady(true), 300);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+    return () => {
+      window.removeEventListener('load', schedule);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   const awardDialogRef = useModal(awardModalOpen, () => setAwardModalOpen(false));
 
   const copyEmail = () => {
@@ -104,7 +124,18 @@ export default function Hero() {
 
       {/* Interactive Full-Bleed 3D Cyber Wavefield */}
       <div className="absolute inset-0 w-full h-full z-0 overflow-hidden opacity-55 hover:opacity-85 transition-opacity duration-700 pointer-events-auto">
-        <ThreeCanvas className="w-full h-full" />
+        {canvasReady && (
+          <Suspense fallback={null}>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8 }}
+              className="w-full h-full"
+            >
+              <ThreeCanvas className="w-full h-full" />
+            </motion.div>
+          </Suspense>
+        )}
       </div>
 
       {/* Central Screen-Filling Headline (Codecuy Signature) */}
