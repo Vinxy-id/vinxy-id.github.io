@@ -39,8 +39,7 @@ function ServiceRow({ service }: { service: (typeof SERVICES)[number]; key?: str
   const reduceMotion = useReducedMotion();
   const rowRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: rowRef, offset: ['start 0.95', 'end 0.15'] });
-  // The divider draws itself, then the number lights up while the row is mid-screen
-  const lineScale = useTransform(scrollYProgress, [0, 0.4], [0, 1]);
+  // The number lights up while the row is mid-screen
   const glow = useTransform(scrollYProgress, [0.25, 0.45, 0.65, 0.85], [0, 1, 1, 0]);
 
   return (
@@ -49,12 +48,6 @@ function ServiceRow({ service }: { service: (typeof SERVICES)[number]; key?: str
       className="group relative flex items-start gap-5 sm:gap-8 md:gap-12 py-8 sm:py-10 md:py-12 cursor-default transition-all duration-300"
       style={{ borderTop: '1px solid rgba(26,23,20,0.15)' }}
     >
-      <motion.span
-        aria-hidden="true"
-        style={reduceMotion ? { scaleX: 0 } : { scaleX: lineScale }}
-        className="absolute -top-px left-0 w-full h-0.5 bg-ember origin-left"
-      />
-
       {/* Massive Number */}
       <span
         className="relative font-black leading-none shrink-0 text-paper-ink/30 transition-colors duration-300 group-hover:text-ember select-none"

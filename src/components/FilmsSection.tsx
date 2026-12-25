@@ -73,14 +73,14 @@ export default function FilmsSection() {
 
   // Poster grows into place while the viewfinder closes in on it
   const { scrollYProgress: posterProgress } = useScroll({ target: posterRef, offset: ['start end', 'center center'] });
-  const posterScale = useTransform(posterProgress, [0, 1], [0.8, 1]);
-  const finderScale = useTransform(posterProgress, [0, 1], [1.15, 1]);
+  const posterScale = useTransform(posterProgress, [0, 1], [0.93, 1]);
+  const finderScale = useTransform(posterProgress, [0, 1], [1.05, 1]);
   const finderOpacity = useTransform(posterProgress, [0.4, 1], [0, 1]);
 
   // Frames slide in and settle once the strip is mid-screen; the sprocket holes keep running
   const { scrollYProgress: stripProgress } = useScroll({ target: stripRef, offset: ['start end', 'end start'] });
-  const framesX = useTransform(stripProgress, [0, 0.45], ['45vw', '0vw']);
-  const holesX = useTransform(stripProgress, [0, 1], ['0%', '-50%']);
+  const framesX = useTransform(stripProgress, [0, 0.45], ['12vw', '0vw']);
+  const holesX = useTransform(stripProgress, [0, 1], ['0%', '-12%']);
 
   return (
     <section id="films" className="bg-ink text-mist py-20 sm:py-24 md:py-32 relative z-10 scroll-mt-16">

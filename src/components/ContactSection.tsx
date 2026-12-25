@@ -17,7 +17,7 @@ export default function ContactSection() {
   const reduceMotion = useReducedMotion();
   const headingRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: headingRef, offset: ['start end', 'center 0.55'] });
-  const headingScale = useTransform(scrollYProgress, [0, 1], [0.55, 1]);
+  const headingScale = useTransform(scrollYProgress, [0, 1], [0.88, 1]);
 
   const copyEmail = () => {
     navigator.clipboard.writeText('alvinwdntr@gmail.com');
