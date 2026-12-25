@@ -154,7 +154,7 @@ export default function ContactSection() {
                     </div>
                     <div>
                       <div className="text-sm font-editorial font-bold text-mist uppercase">{social.name}</div>
-                      <div className="text-[11px] font-mono text-mist/65 truncate">{social.handle}</div>
+                      <div className="text-[11px] font-mono text-mist/65 [overflow-wrap:anywhere]">{social.handle}</div>
                     </div>
                   </a>
                 );
