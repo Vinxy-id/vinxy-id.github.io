@@ -31,7 +31,7 @@ function getOfflineAnswer(query: string): string {
   }
 
   if (q.includes("cvc") || q.includes("award") || q.includes("lomba") || q.includes("competition") || q.includes("winner") || q.includes("juara")) {
-    return "Alvin's awards: 4th Place at National Business Case BMNC 2026 (FEB UNAIR), 2nd Place Short Film at Creative Visual Competition II 2025 (UBAYA), 1st Place Short Film at Embun Theater Festival 2024, and Best Actor & Best Script at Inhum Dhipotion Showcase 2024.";
+    return "Alvin's awards: 1st Place Creative Video at Eco Culture 2026 (UIN SATU Tulungagung), 4th Place at National Business Case BMNC 2026 (FEB UNAIR), Semifinalist at STACK Hackathon 2026 (GDGoC ITB), 2nd Place Short Film at Creative Visual Competition II 2025 (UBAYA), 1st Place Short Film at Embun Theater Festival 2024, and Best Actor & Best Script at Inhum Dhipotion Showcase 2024.";
   }
 
   if (q.includes("pantrix")) {

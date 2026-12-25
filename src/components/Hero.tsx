@@ -26,11 +26,25 @@ const ThreeCanvas = lazy(() =>
 
 const AWARDS_LIST = [
   {
+    rank: '1st Place Winner',
+    title: 'Eco Culture 2026, Creative Video',
+    organizer: 'UIN Sayyid Ali Rahmatullah Tulungagung',
+    year: '2026',
+    tag: 'Creative Video',
+  },
+  {
     rank: '4th Place',
     title: 'National Business Case BMNC 2026',
     organizer: 'FEB Universitas Airlangga x BMN Institute',
     year: '2026',
     tag: 'Strategic Case & EV Study',
+  },
+  {
+    rank: 'Semifinalist',
+    title: 'STACK Hackathon 2026',
+    organizer: 'Google Developer Group on Campus ITB',
+    year: '2026',
+    tag: 'Hackathon',
   },
   {
     rank: '1st Place Winner',
@@ -360,7 +374,7 @@ export default function Hero() {
 
               <div className="mt-5 pt-3.5 border-t border-mist/10 flex justify-between items-center text-xs">
                 <span className="text-mist/65 font-mono text-[10px] sm:text-[11px]">
-                  Total 4 competitive honors
+                  Total {AWARDS_LIST.length} competitive honors
                 </span>
                 <button
                   onClick={() => setAwardModalOpen(false)}
