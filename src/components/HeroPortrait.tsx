@@ -3,10 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react';
+import { useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import { Sparkles } from 'lucide-react';
 
 const SIZES = '(min-width: 1024px) 38vw, 320px';
+const REVEAL_MS = 480;
 const srcSet = (name: string) =>
   `./assets/portrait/alvin-${name}-480.webp 480w, ./assets/portrait/alvin-${name}-960.webp 960w`;
 
@@ -22,45 +23,66 @@ interface HeroPortraitProps {
  */
 export default function HeroPortrait({ className = '', loadAlternate }: HeroPortraitProps) {
   const frameRef = useRef<HTMLDivElement>(null);
+  const photoRef = useRef<HTMLImageElement>(null);
+  const alternateRef = useRef<HTMLImageElement>(null);
   const pointerType = useRef('');
   const [active, setActive] = useState(false);
   const [touched, setTouched] = useState(false);
-  const [origin, setOrigin] = useState({ x: 55, y: 30 });
 
-  const revealFrom = (clientX: number, clientY: number) => {
+  // Runs straight on the two images, so React and the rest of the page do no work per frame
+  const play = (on: boolean, clientX?: number, clientY?: number) => {
+    setTouched(true);
+    setActive(on);
     const box = frameRef.current?.getBoundingClientRect();
-    if (!box) return;
-    setOrigin({
-      x: ((clientX - box.left) / box.width) * 100,
-      y: ((clientY - box.top) / box.height) * 100,
-    });
+    const photo = photoRef.current;
+    const alternate = alternateRef.current;
+    if (!box || !photo || !alternate) return;
+
+    // Kept inside the picture, so a fast exit does not drag the circle far away
+    const percent = (value: number) => Math.min(100, Math.max(0, value * 100));
+    const x = clientX === undefined ? 55 : percent((clientX - box.left) / box.width);
+    const y = clientY === undefined ? 30 : percent((clientY - box.top) / box.height);
+    const at = `at ${x.toFixed(1)}% ${y.toFixed(1)}%`;
+    const current = getComputedStyle(alternate).clipPath;
+    const hidden = current === 'none' || current.startsWith('circle(0');
+    const photoOpacity = Number(getComputedStyle(photo).opacity);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timing: KeyframeAnimationOptions = {
+      duration: reduced ? 0 : REVEAL_MS,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      fill: 'forwards',
+    };
+
+    for (const image of [photo, alternate]) image.getAnimations().forEach((a) => a.cancel());
+    alternate.animate(
+      { clipPath: [hidden ? `circle(0% ${at})` : current, `circle(${on ? 130 : 0}% ${at})`] },
+      timing
+    );
+    // The outlines differ slightly, so the photo fades away underneath
+    photo.animate({ opacity: [photoOpacity, on ? 0 : 1] }, { ...timing, duration: reduced ? 0 : REVEAL_MS / 2 });
   };
 
   const handleHover = (e: PointerEvent, entering: boolean) => {
     if (e.pointerType !== 'mouse') return;
-    revealFrom(e.clientX, e.clientY);
-    setTouched(true);
-    setActive(entering);
+    play(entering, e.clientX, e.clientY);
   };
 
   const handleClick = (e: MouseEvent) => {
     const fromKeyboard = e.detail === 0;
     if (!fromKeyboard && pointerType.current === 'mouse') return;
-    if (!fromKeyboard) revealFrom(e.clientX, e.clientY);
-    setTouched(true);
-    setActive((on) => !on);
+    if (fromKeyboard) play(!active);
+    else play(!active, e.clientX, e.clientY);
   };
 
   return (
     <div
       ref={frameRef}
-      data-active={active}
-      className={`hero-portrait pointer-events-none aspect-square ${className}`}
-      style={{ '--px': `${origin.x}%`, '--py': `${origin.y}%` } as CSSProperties}
+      className={`pointer-events-none aspect-square ${className}`}
     >
       <div className="hero-portrait-glow" aria-hidden="true" />
-      <div className="hero-portrait-fade absolute inset-0">
+      <div className="absolute inset-0">
         <img
+          ref={photoRef}
           src="./assets/portrait/alvin-photo-960.webp"
           srcSet={srcSet('photo')}
           sizes={SIZES}
@@ -69,10 +91,12 @@ export default function HeroPortrait({ className = '', loadAlternate }: HeroPort
           alt="Alvin Widiantara, arms crossed, in a white T-shirt"
           fetchPriority="high"
           draggable={false}
-          className="hero-portrait-photo absolute inset-0 w-full h-full"
+          className="absolute inset-0 w-full h-full will-change-[opacity]"
         />
-        {(loadAlternate || touched) && (
+        {loadAlternate && (
           <img
+            ref={alternateRef}
+            decoding="sync"
             src="./assets/portrait/alvin-3d-960.webp"
             srcSet={srcSet('3d')}
             sizes={SIZES}
@@ -80,7 +104,7 @@ export default function HeroPortrait({ className = '', loadAlternate }: HeroPort
             height={960}
             alt=""
             draggable={false}
-            className="hero-portrait-3d absolute inset-0 w-full h-full"
+            className="absolute inset-0 w-full h-full [clip-path:circle(0%)] will-change-[clip-path]"
           />
         )}
       </div>

@@ -241,36 +241,10 @@ html, body {
   animation-play-state: paused;
 }
 
-/* Hero portrait: a circle grows from the touched point and swaps the photo for the 3D version.
-   The two masks are exact opposites, so neither outline shows behind the other. */
-@property --reveal {
-  syntax: '<percentage>';
-  inherits: true;
-  initial-value: -2%;
-}
-.hero-portrait {
-  --reveal: -2%;
-  transition: --reveal 0.75s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.hero-portrait[data-active='true'] { --reveal: 101%; }
-.hero-portrait-photo {
-  -webkit-mask-image: radial-gradient(circle at var(--px) var(--py), transparent var(--reveal), #000 calc(var(--reveal) + 1%));
-  mask-image: radial-gradient(circle at var(--px) var(--py), transparent var(--reveal), #000 calc(var(--reveal) + 1%));
-}
-.hero-portrait-3d {
-  -webkit-mask-image: radial-gradient(circle at var(--px) var(--py), #000 var(--reveal), transparent calc(var(--reveal) + 1%));
-  mask-image: radial-gradient(circle at var(--px) var(--py), #000 var(--reveal), transparent calc(var(--reveal) + 1%));
-}
-.hero-portrait-fade {
-  -webkit-mask-image: linear-gradient(#000 82%, transparent 99%);
-  mask-image: linear-gradient(#000 82%, transparent 99%);
-}
+/* Hero portrait */
 .hero-portrait-glow {
   position: absolute;
   inset: 6% 6% 0;
   border-radius: 50%;
   background: radial-gradient(closest-side, var(--ember-glow), transparent);
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-portrait { transition: none; }
 }
