@@ -59,6 +59,36 @@ const FILMS: Film[] = [
   },
 ];
 
+const EVENT_VIDEOS = [
+  {
+    title: 'PKKMB Gen ABDI 2026',
+    role: 'Cameraman & Editor',
+    poster: '/assets/events/pkkmb-gen-abdi.webp',
+    url: 'https://www.instagram.com/p/Dc-F0YdJcgZ/',
+    platform: 'Instagram',
+  },
+  {
+    title: 'PKKMB 2026 Opening',
+    role: 'Cameraman & Editor',
+    poster: '/assets/events/pkkmb-opening.webp',
+    url: 'https://www.instagram.com/p/DcxPJxCJe4m/',
+    platform: 'Instagram',
+  },
+  {
+    title: 'UMKM Gathering 2026',
+    role: 'Videographer & Editor',
+    poster: '/assets/events/umkm-gathering.webp',
+    url: 'https://drive.google.com/file/d/1hSVfEoluwnp1vEILqloHErpLTc12LWVk/view',
+    platform: 'Google Drive',
+  },
+];
+
+const EVENT_PHOTOS = [
+  { src: '/assets/events/milad-stage.webp', alt: 'Audience facing the stage at the Muhammadiyah anniversary gathering', span: 'col-span-2' },
+  { src: '/assets/events/milad-speaker.webp', alt: 'Speaker holding a microphone at the gathering', span: 'col-span-2' },
+  { src: '/assets/events/milad-volunteer.webp', alt: 'Volunteer preparing bowls of food for guests', span: 'col-span-2 md:col-span-1' },
+];
+
 const VIEWFINDER_CORNERS = [
   'top-0 left-0 border-t-2 border-l-2',
   'top-0 right-0 border-t-2 border-r-2',
@@ -215,6 +245,59 @@ export default function FilmsSection() {
             </li>
           ))}
         </motion.ul>
+      </div>
+
+      {/* Event coverage: recap videos, then photos */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 mt-16 sm:mt-24">
+        <h3 className="font-black uppercase leading-none text-4xl sm:text-5xl lg:text-6xl">Event coverage</h3>
+        <ul className="mt-8 sm:mt-10 grid sm:grid-cols-3 gap-8 sm:gap-5">
+          {EVENT_VIDEOS.map((video) => (
+            <li key={video.title}>
+              <a
+                href={video.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Watch ${video.title} on ${video.platform}`}
+                className="group block"
+              >
+                <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
+                  <img
+                    src={video.poster}
+                    alt=""
+                    width={1200}
+                    height={674}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                  <span className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-ember text-white flex items-center justify-center">
+                    <Play className="w-5 h-5 fill-current" />
+                  </span>
+                </div>
+                <h4 className="mt-3 font-bold uppercase text-lg leading-tight group-hover:text-ember-ink transition-colors">
+                  {video.title}
+                </h4>
+                <p className="mt-0.5 text-mist/70">{video.role}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-12 grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4">
+          {EVENT_PHOTOS.map((photo) => (
+            <img
+              key={photo.src}
+              src={photo.src}
+              alt={photo.alt}
+              loading="lazy"
+              decoding="async"
+              className={`${photo.span} w-full h-56 sm:h-72 object-cover rounded-2xl`}
+            />
+          ))}
+        </div>
+        <p className="mt-4 text-mist/70">
+          Event photography: Muhammadiyah 114th anniversary gathering, Tulungagung, 6 December 2026.
+        </p>
       </div>
     </section>
   );
