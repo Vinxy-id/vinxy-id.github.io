@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { motion } from 'motion/react';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Award, GraduationCap, Code2, Sparkles, Calendar, MapPin, ArrowUpRight } from 'lucide-react';
 import SpotlightCard from './SpotlightCard';
 
@@ -72,6 +73,18 @@ const MILESTONES: Milestone[] = [
 ];
 
 export default function JourneyTimeline() {
+  const reduceMotion = useReducedMotion();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  // Heading lines slide in from opposite sides and lock together
+  const { scrollYProgress: headingProgress } = useScroll({ target: headingRef, offset: ['start end', 'center center'] });
+  const topLineX = useTransform(headingProgress, [0, 0.9], ['-25vw', '0vw']);
+  const bottomLineX = useTransform(headingProgress, [0, 0.9], ['25vw', '0vw']);
+
+  // The line between the milestone cards draws itself as they are read
+  const { scrollYProgress: lineProgress } = useScroll({ target: gridRef, offset: ['start 0.7', 'end 0.6'] });
+
   return (
     <section id="journey" className="py-28 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto transition-colors duration-300">
       {/* Editorial About Header (Codecuy Style) */}
@@ -81,9 +94,13 @@ export default function JourneyTimeline() {
           <span>About Me · Career & Academic Milestones</span>
         </div>
 
-        <h2 className="font-editorial text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight text-mist mb-8">
-          <span className="text-mist/40 block">THE JOURNEY &</span>
-          <span>COMPUTATIONAL ROOTS.</span>
+        <h2 ref={headingRef} className="font-editorial text-4xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight text-mist mb-8">
+          <motion.span style={reduceMotion ? undefined : { x: topLineX }} className="text-mist/40 block">
+            THE JOURNEY &
+          </motion.span>
+          <motion.span style={reduceMotion ? undefined : { x: bottomLineX }} className="block">
+            COMPUTATIONAL ROOTS.
+          </motion.span>
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-t border-mist/10 pt-8">
@@ -101,7 +118,12 @@ export default function JourneyTimeline() {
       </div>
 
       {/* Milestones Bento Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+      <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+        <motion.div
+          aria-hidden="true"
+          style={reduceMotion ? undefined : { scaleY: lineProgress }}
+          className="hidden md:block absolute left-1/2 -ml-px inset-y-0 w-0.5 rounded-full bg-ember origin-top"
+        />
         {MILESTONES.map((item, idx) => {
           const Icon = item.icon;
           return (

@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import {
   ArrowDown,
   Download,
@@ -74,6 +74,14 @@ export default function Hero() {
     };
   }, []);
 
+  // The two halves of the headline part ways as the hero scrolls out of view
+  const reduceMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
+  const codeX = useTransform(scrollYProgress, [0, 0.4], ['0vw', '-22vw']);
+  const filmX = useTransform(scrollYProgress, [0, 0.4], ['0vw', '22vw']);
+  const headlineOpacity = useTransform(scrollYProgress, [0.1, 0.4], [1, 0.15]);
+
   const awardDialogRef = useModal(awardModalOpen, () => setAwardModalOpen(false));
 
   const copyEmail = () => {
@@ -109,6 +117,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
+      ref={heroRef}
       className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 overflow-hidden bg-ink text-mist"
       style={{ overflowX: 'clip' }}
     >
@@ -146,8 +155,18 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="font-black uppercase tracking-tight leading-none text-center text-[12.5vw] sm:text-[11vw] md:text-[11.5vw] lg:text-[12.5vw] select-none"
         >
-          <span className="hero-heading">I code. </span>
-          <span className="heading-ember">I film.</span>
+          <motion.span
+            style={reduceMotion ? undefined : { x: codeX, opacity: headlineOpacity }}
+            className="hero-heading inline-block"
+          >
+            I code.
+          </motion.span>{' '}
+          <motion.span
+            style={reduceMotion ? undefined : { x: filmX, opacity: headlineOpacity }}
+            className="heading-ember inline-block"
+          >
+            I film.
+          </motion.span>
         </motion.h1>
 
         <div className="text-center mt-3 sm:mt-4">
