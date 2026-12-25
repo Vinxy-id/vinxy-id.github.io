@@ -143,7 +143,7 @@ export default function App() {
                   key={item.label}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className="font-medium text-xs uppercase tracking-widest text-mist/60 hover:text-mist transition-colors font-mono cursor-pointer"
+                  className="py-3 font-medium text-xs uppercase tracking-widest text-mist/60 hover:text-mist transition-colors font-mono cursor-pointer"
                 >
                   {item.label}
                 </a>

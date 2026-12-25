@@ -235,19 +235,20 @@ function StickyProjectCard({
     return 1 - 0.2 * localP;
   });
 
+  // Cards only stack where the screen is tall enough to show a whole one
   return (
-    <div className="relative md:sticky md:top-24 lg:top-28 h-auto md:h-[85vh] flex justify-center mb-8 md:mb-0">
+    <div className="relative [@media(min-height:600px)]:md:sticky [@media(min-height:600px)]:md:top-24 [@media(min-height:600px)]:md:h-[85vh] [@media(min-height:600px)]:md:mb-0 h-auto flex justify-center mb-8">
       <motion.div
         style={{
           scale,
           filter: useMotionTemplate`brightness(${brightness})`,
-          top: `${index * 22}px`,
+          top: `${index * 10}px`,
           transformOrigin: 'top center',
         }}
         className={`relative w-full max-w-6xl ${round} border border-mist/15 p-4 sm:p-7 md:p-8 shadow-[var(--card-shadow)] bg-ink-soft transition-colors duration-300`}
       >
         {/* Header row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-5">
           <div className="flex items-start sm:items-center gap-3 sm:gap-6 md:gap-8">
             <span
               className="text-mist/25 font-black leading-none select-none font-editorial shrink-0"
@@ -257,7 +258,7 @@ function StickyProjectCard({
             </span>
             <div className="flex flex-col gap-1 sm:gap-1.5 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-ember-ink font-medium uppercase tracking-[0.15em] sm:tracking-[0.25em] text-[11px] sm:text-sm font-mono truncate">
+                <span className="text-ember-ink font-medium uppercase tracking-[0.08em] sm:tracking-[0.25em] text-[11px] sm:text-sm font-mono">
                   {project.category} &bull; {project.year}
                 </span>
                 {project.isLive && (
@@ -286,13 +287,13 @@ function StickyProjectCard({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 w-full sm:w-auto mt-1 sm:mt-0">
+          <div className="flex items-center gap-2.5 w-full lg:w-auto shrink-0 whitespace-nowrap mt-1 lg:mt-0">
             {project.liveUrl && project.isLive && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 rounded-full bg-ember text-white font-medium uppercase tracking-widest px-4 py-2 sm:px-5 sm:py-2.5 text-xs transition-transform duration-200 hover:scale-105 shadow-md shadow-ember/25 text-center"
+                className="flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 rounded-full bg-ember text-white font-medium uppercase tracking-wider xs:tracking-widest px-3 xs:px-4 py-2 sm:px-5 sm:py-2.5 text-xs transition-transform duration-200 hover:scale-105 shadow-md shadow-ember/25 text-center"
               >
                 <span>Live {project.liveLabel || 'Web'}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -300,7 +301,7 @@ function StickyProjectCard({
             )}
             <button
               onClick={() => onSelect(project.projectRef)}
-              className="flex-1 sm:flex-initial justify-center group inline-flex items-center gap-2 rounded-full border border-mist/30 text-mist font-medium uppercase tracking-widest px-4 py-2 sm:px-7 sm:py-2.5 text-xs sm:text-sm transition-all duration-300 hover:border-ember hover:text-ember hover:bg-ember/10 cursor-pointer text-center"
+              className="flex-1 sm:flex-initial justify-center group inline-flex items-center gap-2 rounded-full border border-mist/30 text-mist font-medium uppercase tracking-wider xs:tracking-widest px-3 xs:px-4 py-2 sm:px-7 sm:py-2.5 text-xs sm:text-sm transition-all duration-300 hover:border-ember hover:text-ember hover:bg-ember/10 cursor-pointer text-center"
             >
               <span>Case Study</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -322,12 +323,12 @@ function StickyProjectCard({
               <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-rose-500/80 inline-block" />
               <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-amber-500/80 inline-block" />
               <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-emerald-500/80 inline-block" />
-              <span className="ml-2 text-white/60 truncate max-w-[180px] sm:max-w-xs md:max-w-md">
+              <span className="ml-2 text-white/60 truncate">
                 {project.liveUrl.replace(/^https?:\/\//, '')}
               </span>
             </div>
             <div className="flex items-center gap-1 shrink-0 whitespace-nowrap text-[10px] uppercase tracking-widest text-ember group-hover/mockup:translate-x-0.5 transition-transform font-bold">
-              <span>Open Live Site</span>
+              <span>Open<span className="hidden sm:inline"> Live Site</span></span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </div>
           </div>
@@ -341,7 +342,7 @@ function StickyProjectCard({
                   src={project.col1[0]}
                   alt={project.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover/mockup:scale-[1.03]"
-                  style={{ height: 'clamp(130px, 14vw, 200px)' }}
+                  style={{ height: 'clamp(110px, min(14vw, 17vh), 200px)' }}
                 />
               </div>
               <div className="relative w-1/2 md:w-full overflow-hidden rounded-[14px] sm:rounded-[18px] border border-mist/10">
@@ -349,7 +350,7 @@ function StickyProjectCard({
                   src={project.col1[1]}
                   alt={project.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover/mockup:scale-[1.03]"
-                  style={{ height: 'clamp(140px, 17vw, 250px)' }}
+                  style={{ height: 'clamp(120px, min(17vw, 21vh), 250px)' }}
                 />
               </div>
             </div>
@@ -360,7 +361,7 @@ function StickyProjectCard({
                 src={project.col2}
                 alt={project.name}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover/mockup:scale-[1.02]"
-                style={{ maxHeight: '460px', minHeight: 'clamp(200px, 32vw, 460px)' }}
+                style={{ maxHeight: '460px', minHeight: 'clamp(200px, min(32vw, 38vh), 460px)' }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] font-mono uppercase tracking-widest text-white/90 flex items-center gap-1.5 shadow-lg">
@@ -477,11 +478,11 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
         <div
           onPointerEnter={() => setAutoAdvance(false)}
           onFocus={() => setAutoAdvance(false)}
-          className="max-w-7xl mx-auto w-full px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center"
+          className="max-w-7xl mx-auto w-full px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
         >
           
           {/* Left Large Photo with Blur Fade Transition */}
-          <div className="md:col-span-5 relative aspect-[4/3] rounded-3xl overflow-hidden bg-black/60 border border-mist/15 shadow-2xl">
+          <div className="lg:col-span-5 relative aspect-[4/3] rounded-3xl overflow-hidden bg-black/60 border border-mist/15 shadow-2xl">
             <AnimatePresence mode="wait">
               <motion.div
                 key={PROJECTS[activeChapter].id}
@@ -500,7 +501,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                 />
               </motion.div>
             </AnimatePresence>
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 via-35% to-transparent to-65% pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 via-45% lg:via-35% to-transparent to-75% lg:to-65% pointer-events-none" />
             <div className="absolute bottom-6 left-6 right-6">
               <span className="text-ember font-mono text-[10px] uppercase tracking-widest block mb-1">
                 {PROJECTS[activeChapter].category}
@@ -523,7 +524,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
           </div>
 
           {/* Right Chapter List */}
-          <div className="md:col-span-7 flex flex-col">
+          <div className="lg:col-span-7 flex flex-col">
             <div className="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-mist/65 pb-4 border-b border-mist/10 mb-2">
               <span>Chapter {String(activeChapter + 1).padStart(2, '0')}</span>
               <span>{String(activeChapter + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}</span>
