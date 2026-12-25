@@ -64,8 +64,8 @@ export default function TechMarquee() {
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
-  const row1X = useTransform(scrollYProgress, [0, 1], ['0vw', '-35vw']);
-  const row2X = useTransform(scrollYProgress, [0, 1], ['-35vw', '0vw']);
+  const row1X = useTransform(scrollYProgress, [0, 1], ['0vw', '-8vw']);
+  const row2X = useTransform(scrollYProgress, [0, 1], ['-8vw', '0vw']);
 
   return (
     <section ref={sectionRef} className="bg-ink pt-16 sm:pt-28 md:pt-36 pb-8 sm:pb-10 overflow-hidden relative z-0">

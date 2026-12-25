@@ -79,8 +79,8 @@ export default function JourneyTimeline() {
 
   // Heading lines slide in from opposite sides and lock together
   const { scrollYProgress: headingProgress } = useScroll({ target: headingRef, offset: ['start end', 'center center'] });
-  const topLineX = useTransform(headingProgress, [0, 0.9], ['-25vw', '0vw']);
-  const bottomLineX = useTransform(headingProgress, [0, 0.9], ['25vw', '0vw']);
+  const topLineX = useTransform(headingProgress, [0, 0.9], ['-5vw', '0vw']);
+  const bottomLineX = useTransform(headingProgress, [0, 0.9], ['5vw', '0vw']);
 
   // The line between the milestone cards draws itself as they are read
   const { scrollYProgress: lineProgress } = useScroll({ target: gridRef, offset: ['start 0.7', 'end 0.6'] });

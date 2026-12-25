@@ -78,9 +78,9 @@ export default function Hero() {
   const reduceMotion = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const codeX = useTransform(scrollYProgress, [0, 0.4], ['0vw', '-22vw']);
-  const filmX = useTransform(scrollYProgress, [0, 0.4], ['0vw', '22vw']);
-  const headlineOpacity = useTransform(scrollYProgress, [0.1, 0.4], [1, 0.15]);
+  const codeX = useTransform(scrollYProgress, [0, 0.4], ['0vw', '-5vw']);
+  const filmX = useTransform(scrollYProgress, [0, 0.4], ['0vw', '5vw']);
+  const headlineOpacity = useTransform(scrollYProgress, [0.1, 0.4], [1, 0.5]);
 
   const awardDialogRef = useModal(awardModalOpen, () => setAwardModalOpen(false));
 
