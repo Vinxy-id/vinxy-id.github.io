@@ -22,7 +22,7 @@ interface Milestone {
 const MILESTONES: Milestone[] = [
   {
     year: '2026',
-    role: 'Top 4 Finalist',
+    role: '4th Place',
     organization: 'National Business Case BMNC (FEB UNAIR)',
     location: 'Surabaya, Indonesia',
     badge: 'National Finalist',
@@ -32,11 +32,11 @@ const MILESTONES: Milestone[] = [
   },
   {
     year: '2026',
-    role: 'Lead Architect & Researcher',
-    organization: 'SI-MUKTI Project (Research Innovation)',
+    role: 'Team Member, Concept & Prototype',
+    organization: 'SI-MUKTI (LKTIN 2026, four-person team)',
     location: 'Tulungagung / Kebumen',
     badge: 'Spatial & GIS',
-    description: 'Designed and engineered an integrated multi-stakeholder supply chain platform combining Leaflet Web-GIS geospatial tracing, AI volumetric measurement, and smart contracts for traditional tile & marble industries.',
+    description: 'Worked in a four-person team on a student paper and prototype: a supply chain platform concept combining Leaflet Web-GIS mapping, AI volumetric measurement, and QR traceability for traditional tile & marble industries.',
     highlights: ['Web-GIS Geospatial Analytics', 'Volumetric AI Pipeline', 'PostGIS 16+ DDL & Spatials', 'Smart Contract QR Traceability'],
     icon: Sparkles,
   },
@@ -61,12 +61,12 @@ const MILESTONES: Milestone[] = [
     icon: Award,
   },
   {
-    year: '2024 — Present',
-    role: 'Undergraduate Informatics Student & Teaching Assistant',
-    organization: 'Computer Science & Software Systems Research',
+    year: '2025 — Present',
+    role: 'Informatics Student & Research Assistant',
+    organization: 'Universitas Bhinneka PGRI',
     location: 'East Java, Indonesia',
     badge: 'Academics & Research',
-    description: 'Focusing on core computing foundations: algorithms, geospatial information systems (GIS), and distributed systems. Served as a student assistant on E-SCM research, developing Laravel 11 and FastAPI microservices.',
+    description: 'Focusing on core computing foundations: algorithms, geospatial information systems (GIS), and distributed systems. Student research assistant on the E-SCM project (Aug to Sep 2026), working with Laravel 11 and FastAPI.',
     highlights: ['Algorithm & Data Structures', 'Relational & Spatial Databases', 'FastAPI & Statsmodels Microservices', 'Midtrans Payment Integration'],
     icon: GraduationCap,
   },
@@ -105,13 +105,13 @@ export default function JourneyTimeline() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-t border-mist/10 pt-8">
           <p className="lg:col-span-8 font-sans text-base sm:text-lg md:text-xl text-mist/80 leading-relaxed font-normal">
-            I’m <strong className="text-mist font-semibold">Alvin Widiantara</strong>, an Informatics Engineering student, web developer, and short filmmaker. I work on <strong className="text-mist font-semibold">web apps</strong>, <strong className="text-mist font-semibold">interactive Web-GIS maps</strong>, and <strong className="text-mist font-semibold">short film editing</strong>. Recognized as <strong className="text-ember font-semibold">Top 4 Finalist in National Business Case BMNC (FEB UNAIR)</strong> alongside several short film awards.
+            I’m <strong className="text-mist font-semibold">Alvin Widiantara</strong>, an Informatics student, web developer, and short filmmaker. I work on <strong className="text-mist font-semibold">web apps</strong>, <strong className="text-mist font-semibold">interactive Web-GIS maps</strong>, and <strong className="text-mist font-semibold">short film editing</strong>. I placed <strong className="text-ember font-semibold">4th in the BMNC 2026 National Business Case Competition (FEB UNAIR)</strong> with my team, and have won awards for short films.
           </p>
 
           <div className="lg:col-span-4 flex flex-col gap-3">
             <div className="p-4 rounded-2xl bg-ink-soft border border-mist/10 flex items-center justify-between">
               <span className="font-mono text-xs text-mist/50 uppercase tracking-wider">BMNC 2026 Case</span>
-              <span className="font-editorial text-xl font-black text-amber-400">Top 4 Finalist</span>
+              <span className="font-editorial text-xl font-black text-amber-400">4th Place</span>
             </div>
           </div>
         </div>
