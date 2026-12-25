@@ -4,84 +4,11 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate, useReducedMotion, type MotionValue } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate, type MotionValue } from 'motion/react';
 import { PROJECTS } from '../constants';
 import { Project } from '../types';
 import { useModal } from '../hooks/useModal';
 import { X, ExternalLink, Code2, Layout, Zap, ChevronDown, Cpu, ArrowUpRight, User, Wrench } from 'lucide-react';
-
-/** Project picture; projects with a video play it as a silent loop, like a GIF */
-function ProjectMedia({ project, className }: { project: Project; className: string }) {
-  const reducedMotion = useReducedMotion();
-
-  if (project.video && !reducedMotion) {
-    return (
-      <video
-        src={project.video}
-        poster={project.image}
-        aria-label={`${project.title}, animated preview`}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className={className}
-      />
-    );
-  }
-  return <img src={project.image} alt={project.title} loading="lazy" decoding="async" className={className} />;
-}
-
-/** A silent loop that downloads and plays only while it is in view */
-function LoopClip({ src, poster, label }: { src: string; poster: string; label: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || reducedMotion) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [reducedMotion]);
-
-  return (
-    <video
-      ref={videoRef}
-      src={src}
-      poster={poster}
-      aria-label={label}
-      preload="none"
-      loop
-      muted
-      playsInline
-      className="w-full aspect-video object-cover rounded-xl sm:rounded-2xl border border-mist/15 bg-black/40"
-    />
-  );
-}
-
-function ClipGallery({ clips }: { clips: NonNullable<Project['clips']> }) {
-  return (
-    <ul className="grid grid-cols-2 sm:grid-cols-6 gap-x-3 gap-y-5 sm:gap-x-4">
-      {clips.map((clip) => (
-        <li key={clip.name} className={clip.featured ? 'col-span-2 sm:col-span-3' : 'sm:col-span-2'}>
-          <LoopClip
-            src={`./assets/motion/${clip.name}.mp4`}
-            poster={`./assets/motion/${clip.name}.webp`}
-            label={`${clip.title}, animated bumper`}
-          />
-          <p className={`mt-2.5 font-medium leading-snug text-mist ${clip.featured ? 'text-base' : 'text-sm'}`}>{clip.title}</p>
-          <p className="text-xs text-mist/65">{clip.event}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 function Collapsible({
   title,
@@ -564,10 +491,12 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 className="w-full h-full"
               >
-                {/* The loop keeps its full width, so its titles are not cut off */}
-                <ProjectMedia
-                  project={PROJECTS[activeChapter]}
-                  className={`w-full h-full object-top ${PROJECTS[activeChapter].video ? 'object-contain' : 'object-cover'}`}
+                <img
+                  src={PROJECTS[activeChapter].image}
+                  alt={PROJECTS[activeChapter].title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top"
                 />
               </motion.div>
             </AnimatePresence>
@@ -680,13 +609,15 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                 </div>
 
                 {/* Hero Image */}
-                {selectedProject.clips ? (
-                  <ClipGallery clips={selectedProject.clips} />
-                ) : (
-                  <div className="rounded-2xl overflow-hidden border border-mist/15 bg-black/40 aspect-video max-h-[380px]">
-                    <ProjectMedia project={selectedProject} className="w-full h-full object-cover object-top" />
-                  </div>
-                )}
+                <div className="rounded-2xl overflow-hidden border border-mist/15 bg-black/40 aspect-video max-h-[380px]">
+                  <img
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
 
                 {/* Structured Breakdown Accordions */}
                 <div className="flex flex-col">

@@ -42,7 +42,7 @@ Live Website: **[https://vinxy-id.github.io/](https://vinxy-id.github.io/)**
 3. **AQUALUX Platform**: Client website for a swimming course in Malang, with program comparison and sign-up through WhatsApp.
 4. **Digital Frontier: The Logic Escape**: Interactive case-study web minigame designed for freshmen informatics orientation (Adhigana 2026).
 5. **Web SCM Marmer Tulungagung**: Supply chain system for marble and onyx workshops in Laravel & MySQL, made for a lecturer's BIMA research project.
-6. **Cinematic & Motion Visuals**: Commercial video teasers, kinetic typography, and motion graphics.
+6. **Event Motion Graphics**: Animated opening bumpers and stage screens for campus events.
 
 ---
 
