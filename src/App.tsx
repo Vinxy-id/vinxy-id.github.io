@@ -10,6 +10,7 @@ import TechMarquee from './components/TechMarquee';
 import AboutSection from './components/AboutSection';
 import ServicesSection from './components/ServicesSection';
 import ProjectGrid from './components/ProjectGrid';
+import FilmsSection from './components/FilmsSection';
 import JourneyTimeline from './components/JourneyTimeline';
 import SkillGalaxy from './components/SkillGalaxy';
 import ContactSection from './components/ContactSection';
@@ -64,7 +65,7 @@ export default function App() {
     };
 
     const observer = new IntersectionObserver(handleIntersect, observerOptions);
-    const sections = ['hero', 'about', 'services', 'projects', 'journey', 'skills', 'contact'];
+    const sections = ['hero', 'about', 'services', 'projects', 'films', 'journey', 'skills', 'contact'];
     sections.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
@@ -93,6 +94,7 @@ export default function App() {
     { href: '#about', label: 'About' },
     { href: '#services', label: 'Services' },
     { href: '#projects', label: 'Work' },
+    { href: '#films', label: 'Films' },
     { href: '#journey', label: 'Journey' },
     { href: '#contact', label: 'Contact' },
   ];
@@ -127,7 +129,7 @@ export default function App() {
 
         {/* Right Navigation & Integrated Theme Switcher */}
         <div className="flex items-center gap-4 sm:gap-6 md:gap-8">
-          <nav className="hidden md:flex items-center gap-6 sm:gap-8">
+          <nav className="hidden lg:flex items-center gap-6 sm:gap-8">
             {navLinks.map((item) => (
               <a
                 key={item.label}
@@ -147,7 +149,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="md:hidden w-10 h-10 rounded-full border border-mist/20 bg-ink-soft flex items-center justify-center text-mist hover:border-ember/60 transition-colors cursor-pointer"
+            className="lg:hidden w-10 h-10 rounded-full border border-mist/20 bg-ink-soft flex items-center justify-center text-mist hover:border-ember/60 transition-colors cursor-pointer"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -161,7 +163,7 @@ export default function App() {
           <nav
             id="mobile-menu"
             aria-label="Mobile"
-            className="md:hidden absolute top-full inset-x-0 max-h-[calc(100dvh-5rem)] overflow-y-auto bg-ink border-b border-mist/10 px-5 sm:px-8 pb-4 shadow-2xl"
+            className="lg:hidden absolute top-full inset-x-0 max-h-[calc(100dvh-5rem)] overflow-y-auto bg-ink border-b border-mist/10 px-5 sm:px-8 pb-4 shadow-2xl"
           >
             {navLinks.map((item) => (
               <a
@@ -194,17 +196,20 @@ export default function App() {
       {/* 5. Projects Section (Codecuy Sticky Stacking Cards + Interactive Chapter Switcher) */}
       <ProjectGrid />
 
-      {/* 6. Career & Academic Journey */}
+      {/* 6. Short Films (featured poster + film strip) */}
+      <FilmsSection />
+
+      {/* 7. Career & Academic Journey */}
       <SectionReveal>
         <JourneyTimeline />
       </SectionReveal>
 
-      {/* 7. Competency Architecture / Logical Matrix */}
+      {/* 8. Competency Architecture / Logical Matrix */}
       <SectionReveal>
         <SkillGalaxy />
       </SectionReveal>
 
-      {/* 8. Let's Connect / Collaboration */}
+      {/* 9. Let's Connect / Collaboration */}
       <SectionReveal>
         <ContactSection />
       </SectionReveal>
