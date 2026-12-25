@@ -115,10 +115,10 @@ export default function Hero() {
       {/* Top Editorial Metadata (Codecuy Style) */}
       <div className="flex justify-between items-center px-5 sm:px-8 md:px-12 z-20 w-full">
         <span className="text-mist/50 text-[10px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.12em] sm:tracking-[0.25em] truncate">
-          Based in Tulungagung, working worldwide
+          Tulungagung, East Java
         </span>
         <span className="hidden sm:inline text-mist/50 text-xs sm:text-sm font-medium uppercase tracking-[0.25em]">
-          Portfolio / Vol. 26
+          Code &times; Short Film
         </span>
       </div>
 
@@ -146,13 +146,13 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="font-black uppercase tracking-tight leading-none text-center text-[12.5vw] sm:text-[11vw] md:text-[11.5vw] lg:text-[12.5vw] select-none"
         >
-          <span className="hero-heading">Hi, i'm </span>
-          <span className="heading-ember">alvin</span>
+          <span className="hero-heading">I code. </span>
+          <span className="heading-ember">I film.</span>
         </motion.h1>
 
         <div className="text-center mt-3 sm:mt-4">
           <span className="text-mist/70 font-mono text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.14em] sm:tracking-[0.28em] font-medium inline-block max-w-[95vw]">
-            Creative Technologist &bull; UI/UX Architect
+            Alvin Widiantara &bull; Informatics Student
           </span>
         </div>
       </div>
@@ -161,7 +161,7 @@ export default function Hero() {
       <div className="relative z-20 flex flex-col md:flex-row justify-between items-center md:items-end px-5 sm:px-8 md:px-12 gap-6 sm:gap-8">
         {/* Left Subhead */}
         <p className="text-mist/80 font-light uppercase tracking-wide leading-relaxed max-w-[320px] sm:max-w-[340px] text-xs sm:text-sm md:text-base text-center md:text-left">
-          turning ideas into fast, accessible, and polished web interfaces that refuse to blend in.
+          I build web apps and interactive maps, and tell stories through award-winning short films.
         </p>
 
         {/* Center Scroll Indicator */}

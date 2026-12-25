@@ -115,16 +115,14 @@ export default function App() {
           onClick={handleLogoClick}
           className="font-black text-xl tracking-tight text-mist flex items-center gap-1 group font-editorial uppercase transition-colors cursor-pointer"
         >
-          <span>ALVIN</span>
-          <span className="text-ember text-sm font-mono group-hover:rotate-45 transition-transform duration-300">
-            &deg;
-          </span>
+          <span>VINXY</span>
+          <span className="text-ember">ID</span>
         </a>
 
         {/* Center Pill Badge */}
         <div className="hidden xl:inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ink-soft border border-mist/15 text-[11px] font-mono uppercase tracking-widest text-mist/80 transition-colors">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span>Frontend Developer &bull; Creative Technologist</span>
+          <span>Web Developer &bull; Short Filmmaker</span>
         </div>
 
         {/* Right Navigation & Integrated Theme Switcher */}
