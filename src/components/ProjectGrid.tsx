@@ -88,7 +88,7 @@ const STICKY_PROJECTS = [
     id: 'web-scm',
     name: 'E-SCM Marmer Tulungagung',
     category: 'Enterprise SCM & Cloud',
-    year: '2024 - 2026',
+    year: '2026',
     tags: ['Laravel 11', 'MySQL', 'Python ARIMA', 'Live: onyxtulungagung.id'],
     col1: [
       './assets/projects/scm-dashboard-kpi.webp',
