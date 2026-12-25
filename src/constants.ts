@@ -137,16 +137,16 @@ export const PROJECTS: Project[] = [
   {
     id: 'web-scm',
     title: 'E-SCM Marmer Tulungagung',
-    description: 'Sistem informasi rantai pasok digital terpadu klaster IKM Marmer & Onyx Tulungagung dengan integrasi forecasting ARIMA, katalog multi-filter, dan manajemen SPK produksi.',
+    description: 'Integrated digital supply chain system for marble and onyx workshops in Tulungagung, with ARIMA demand forecasting, a multi-filter catalog, and production work order management.',
     category: 'Enterprise SCM & Cloud',
     tags: ['Laravel 11', 'PostgreSQL', 'Python ARIMA', 'Live VPS'],
     image: './assets/projects/scm-live-hero.webp',
     link: 'https://onyxtulungagung.id',
     vibe: 'Industrial E-Supply Chain',
     details: {
-      problem: 'Sentra IKM Marmer & Onix Campurdarat menghadapi ketidakpastian stok bahan baku, pencatatan SPK manual, limbah residu yang tidak terukur, dan fluktuasi permintaan musiman tanpa prediksi analitik.',
-      solution: 'Membangun arsitektur E-SCM berbasis Laravel 11, integrasi REST API microservice Python ARIMA untuk peramalan permintaan, pelacakan WIP SPK Kanban, dan katalog e-commerce publik.',
-      impact: 'Diterapkan secara nyata di sentra IKM Tulungagung (UD Cahaya Onix & UD Putra Abadi); live di VPS DomaiNesia dengan sertifikasi SSL HTTPS di https://onyxtulungagung.id.',
+      problem: 'Marble and onyx workshops in Campurdarat face uncertain raw material stock, handwritten work orders, unmeasured residual waste, and seasonal demand swings with no way to forecast them.',
+      solution: 'Built the E-SCM on Laravel 11, connected a Python ARIMA microservice over REST for demand forecasting, and added Kanban tracking for work in progress plus a public e-commerce catalog.',
+      impact: 'In use at two Tulungagung workshops, UD Cahaya Onix and UD Putra Abadi; live on a DomaiNesia VPS over HTTPS at https://onyxtulungagung.id.',
       tech: ['Laravel 11', 'PostgreSQL', 'Python FastAPI', 'ARIMA AI', 'Nginx VPS', 'Tailwind CSS'],
     }
   },
@@ -198,9 +198,9 @@ export const SKILLS: Skill[] = [
 ];
 
 export const RESUME_CONTEXT = `
-Alvin Widiantara (Vinxy-ID) is an Informatics student, Creative Technologist, and UI/UX Architect based in Tulungagung, Indonesia.
-He won 2nd Place (Juara 2) in the Short Film category at Creative Visual Competition II (UBAYA, 2025).
-His superpower is the intersection of high-fidelity aesthetic sensation and deep technical engineering logic.
+Alvin Widiantara (Vinxy-ID) is an Informatics student, web developer, and short filmmaker based in Tulungagung, Indonesia.
+As editor of the short film Pantese, Alvin won 1st Place at Embun Theater Festival 2024 and 2nd Place at Creative Visual Competition II (UBAYA, 2025).
+Alvin builds web apps and interactive maps, and edits short films.
 
 Key Featured Projects:
 1. SI-MUKTI Rantai Pasok: Multi-stakeholder supply chain platform combining Web-GIS geospatial mapping, AI volumetric analysis, and smart contracts for traditional industries (LKTIN UNIMED 2026).
