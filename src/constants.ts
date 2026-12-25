@@ -107,16 +107,18 @@ export const PROJECTS: Project[] = [
   {
     id: 'aqualux',
     title: 'AQUALUX Platform',
-    description: 'Responsive web platform and enrollment flow for an athletic swimming academy with interactive curriculum selectors and direct WhatsApp registration.',
-    category: 'Production Web',
+    description: 'Client website for a swimming course in Malang, where visitors can compare programs, prices, and pool locations, then sign up through WhatsApp.',
+    category: 'Client Website',
     tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'WhatsApp Enrollment'],
     image: './assets/projects/aqualux-live-hero.webp',
     link: 'https://aqualux-delta.vercel.app',
     vibe: 'Fluid Conversion',
     details: {
-      problem: 'Athletic training academies face low digital conversions due to cluttered registration forms and poor mobile responsive layouts.',
-      solution: 'Designed and implemented a high-performance landing experience with interactive program selectors, seamless WhatsApp direct lead routing, and audited SEO tags.',
-      impact: 'Live on Vercel; visitors can compare swimming programs and continue straight to WhatsApp to ask or enroll.',
+      problem: 'The course has private and regular classes, several age groups, and three hotel pools. Visitors needed one clear place to compare them before asking on WhatsApp.',
+      role: 'A client project that I handled alone: talking with the client, design, coding, and putting the site online.',
+      solution: 'A responsive one-page site with program choices by age, a price list, a map for each pool, and an FAQ. Its sign-up buttons lead to WhatsApp, so there is no long form to fill in.',
+      challenge: 'Working alone meant every stage was a challenge: understanding what the client wanted, collecting photos and prices, making it work well on phones, building the path from choosing a program to WhatsApp, and getting the site online.',
+      impact: 'The site is live and the client shares it with people interested in the course. I do not have sign-up numbers yet.',
       tech: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Vite', 'Framer Motion', 'Vercel'],
     }
   },
@@ -209,7 +211,7 @@ Alvin builds web apps and interactive maps, and edits short films.
 Key Featured Projects:
 1. SI-MUKTI Rantai Pasok: Multi-stakeholder supply chain platform combining Web-GIS geospatial mapping, AI volumetric analysis, and smart contracts for traditional industries (LKTIN UNIMED 2026).
 2. PANTRIX Smart Assistant: Gamified pantry & meal planning assistant app with expiry alerts and recipe suggestions, built in Flutter.
-3. AQUALUX Platform: Premier swimming academy web app with interactive program selectors and direct WhatsApp enrollment.
+3. AQUALUX: Client website for a swimming course in Malang. Alvin handled it alone, from talking with the client to design, coding, and launch. Visitors compare programs and sign up through WhatsApp.
 4. Digital Frontier: The Logic Escape: Interactive puzzle minigame designed for new informatics students' orientation (Adhigana 2026).
 5. Web SCM Marmer Tulungagung: Supply chain system for marble and onyx workshops, made for a lecturer's BIMA research project. Alvin worked mainly on the front end with a teammate on the back end. The site is live, but the workshops are not using it yet.
 6. Cinematic & Motion Visuals: Commercial teasers, short-form reels, and brand identity showreels.
