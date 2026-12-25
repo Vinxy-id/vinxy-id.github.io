@@ -10,6 +10,7 @@ export default function CustomCursor() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
 
   const springConfig = { damping: 25, stiffness: 200 };
   const cursorX = useSpring(0, springConfig);
@@ -30,6 +31,8 @@ export default function CustomCursor() {
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
+      // Elements with their own pointer effect ask for no ring
+      setIsMuted(target.dataset.cursor === 'none');
       if (
         target.tagName === 'A' || 
         target.tagName === 'BUTTON' || 
@@ -72,6 +75,7 @@ export default function CustomCursor() {
         }}
         animate={{
           scale: isHovering ? 2.5 : 1,
+          opacity: isMuted ? 0 : 1,
           backgroundColor: isHovering ? 'rgba(255, 90, 31, 0.15)' : 'rgba(255, 90, 31, 0)',
         }}
         transition={{ type: 'spring', damping: 20, stiffness: 150 }}

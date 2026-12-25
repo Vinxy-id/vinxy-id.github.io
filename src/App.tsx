@@ -15,6 +15,7 @@ import ProjectGrid from './components/ProjectGrid';
 import FilmsSection from './components/FilmsSection';
 import DesignSection from './components/DesignSection';
 import JourneyTimeline from './components/JourneyTimeline';
+import CertificatesSection from './components/CertificatesSection';
 import SkillGalaxy from './components/SkillGalaxy';
 import ContactSection from './components/ContactSection';
 import ContactAgent from './components/ContactAgent';
@@ -69,7 +70,7 @@ export default function App() {
     };
 
     const observer = new IntersectionObserver(handleIntersect, observerOptions);
-    const sections = ['hero', 'about', 'services', 'projects', 'films', 'design', 'journey', 'skills', 'contact'];
+    const sections = ['hero', 'about', 'services', 'projects', 'films', 'design', 'journey', 'certificates', 'skills', 'contact'];
     sections.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
@@ -212,6 +213,9 @@ export default function App() {
         <SectionReveal>
           <JourneyTimeline />
         </SectionReveal>
+
+        {/* Certificates */}
+        <CertificatesSection />
 
         {/* 8. Competency Architecture / Logical Matrix */}
         <SectionReveal>
