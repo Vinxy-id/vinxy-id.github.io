@@ -26,7 +26,7 @@ export default function SkillGalaxy({ onOpenProject }: { onOpenProject: (id: str
     <section id="skills" className="py-28 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto transition-colors duration-300">
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-mist/50 mb-3">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-mist/65 mb-3">
             <Cpu className="w-3.5 h-3.5 text-ember" />
             <span>[ 04 ] Competency Architecture</span>
           </div>
@@ -63,7 +63,7 @@ export default function SkillGalaxy({ onOpenProject }: { onOpenProject: (id: str
                         {category}
                       </h3>
                     </div>
-                    <span className="font-mono text-[10px] text-mist/50 uppercase tracking-widest font-semibold">
+                    <span className="font-mono text-[10px] text-mist/65 uppercase tracking-widest font-semibold">
                       {skillsInCategory.length} skills
                     </span>
                   </div>

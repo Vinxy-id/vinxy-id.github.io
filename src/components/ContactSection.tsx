@@ -72,7 +72,7 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-mist/10 pb-8">
           <div ref={headingRef}>
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-mist/50 mb-3">
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-mist/65 mb-3">
               <Sparkles className="w-3.5 h-3.5 text-ember" />
               <span>[ 05 ] Initiate Collaboration</span>
             </div>
@@ -93,7 +93,7 @@ export default function ContactSection() {
           {/* Left Column: Direct Info & Social Cards */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
             <SpotlightCard className="p-8 bg-ink-soft border border-mist/10 rounded-3xl">
-              <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 mb-4">
+              <div className="flex items-center gap-2 text-xs font-mono text-positive-ink mb-4">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block" />
                 <span>Available for New Ventures & Projects</span>
               </div>
@@ -120,11 +120,11 @@ export default function ContactSection() {
                   <Mail className="w-4 h-4 text-ember" />
                   <span>alvinwdntr@gmail.com</span>
                 </div>
-                <div className="flex items-center gap-1 text-ember text-[11px]">
+                <div className="flex items-center gap-1 text-ember-ink text-[11px]">
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Copied!</span>
+                      <Check className="w-3.5 h-3.5 text-positive-ink" />
+                      <span className="text-positive-ink">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -150,11 +150,11 @@ export default function ContactSection() {
                   >
                     <div className="flex items-center justify-between mb-3">
                       <Icon className={`w-5 h-5 text-mist/70 ${social.color} transition-colors`} />
-                      <ArrowUpRight className="w-3.5 h-3.5 text-mist/40 group-hover:text-mist group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-mist/65 group-hover:text-mist group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                     </div>
                     <div>
                       <div className="text-sm font-editorial font-bold text-mist uppercase">{social.name}</div>
-                      <div className="text-[11px] font-mono text-mist/50 truncate">{social.handle}</div>
+                      <div className="text-[11px] font-mono text-mist/65 truncate">{social.handle}</div>
                     </div>
                   </a>
                 );
@@ -175,7 +175,7 @@ export default function ContactSection() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-name" className="block text-xs font-mono uppercase tracking-wider text-mist/50 mb-1.5">
+                    <label htmlFor="contact-name" className="block text-xs font-mono uppercase tracking-wider text-mist/65 mb-1.5">
                       Your Name
                     </label>
                     <input
@@ -187,11 +187,11 @@ export default function ContactSection() {
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                       placeholder="e.g. Alex Pratama"
-                      className="w-full bg-ink/70 border border-mist/15 rounded-xl px-4 py-3 text-sm text-mist placeholder:text-mist/30 focus:outline-none focus:border-ember/60 transition-colors"
+                      className="w-full bg-ink/70 border border-mist/15 rounded-xl px-4 py-3 text-sm text-mist placeholder:text-mist/60 focus:outline-none focus:border-ember/60 transition-colors"
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact-email" className="block text-xs font-mono uppercase tracking-wider text-mist/50 mb-1.5">
+                    <label htmlFor="contact-email" className="block text-xs font-mono uppercase tracking-wider text-mist/65 mb-1.5">
                       Your Email
                     </label>
                     <input
@@ -203,13 +203,13 @@ export default function ContactSection() {
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                       placeholder="alex@domain.com"
-                      className="w-full bg-ink/70 border border-mist/15 rounded-xl px-4 py-3 text-sm text-mist placeholder:text-mist/30 focus:outline-none focus:border-ember/60 transition-colors"
+                      className="w-full bg-ink/70 border border-mist/15 rounded-xl px-4 py-3 text-sm text-mist placeholder:text-mist/60 focus:outline-none focus:border-ember/60 transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="contact-subject" className="block text-xs font-mono uppercase tracking-wider text-mist/50 mb-1.5">
+                  <label htmlFor="contact-subject" className="block text-xs font-mono uppercase tracking-wider text-mist/65 mb-1.5">
                     Subject / Topic
                   </label>
                   <input
@@ -220,12 +220,12 @@ export default function ContactSection() {
                     value={formState.subject}
                     onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
                     placeholder="e.g. Web-GIS Architecture Collaboration"
-                    className="w-full bg-ink/70 border border-mist/15 rounded-xl px-4 py-3 text-sm text-mist placeholder:text-mist/30 focus:outline-none focus:border-ember/60 transition-colors"
+                    className="w-full bg-ink/70 border border-mist/15 rounded-xl px-4 py-3 text-sm text-mist placeholder:text-mist/60 focus:outline-none focus:border-ember/60 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="block text-xs font-mono uppercase tracking-wider text-mist/50 mb-1.5">
+                  <label htmlFor="contact-message" className="block text-xs font-mono uppercase tracking-wider text-mist/65 mb-1.5">
                     Project Brief or Message
                   </label>
                   <textarea
@@ -236,7 +236,7 @@ export default function ContactSection() {
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     placeholder="Tell me about what you are looking to create or collaborate on..."
-                    className="w-full bg-ink/70 border border-mist/15 rounded-xl px-4 py-3 text-sm text-mist placeholder:text-mist/30 focus:outline-none focus:border-ember/60 transition-colors resize-none"
+                    className="w-full bg-ink/70 border border-mist/15 rounded-xl px-4 py-3 text-sm text-mist placeholder:text-mist/60 focus:outline-none focus:border-ember/60 transition-colors resize-none"
                   />
                 </div>
 
@@ -251,7 +251,7 @@ export default function ContactSection() {
                 </motion.button>
 
                 {submitted && (
-                  <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono text-center">
+                  <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-positive-ink text-xs font-mono text-center">
                     Opening your default mail client with prefilled details...
                   </div>
                 )}

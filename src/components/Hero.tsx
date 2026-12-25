@@ -123,10 +123,10 @@ export default function Hero() {
     >
       {/* Top Editorial Metadata (Codecuy Style) */}
       <div className="flex justify-between items-center px-5 sm:px-8 md:px-12 z-20 w-full">
-        <span className="text-mist/50 text-[10px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.12em] sm:tracking-[0.25em] truncate">
+        <span className="text-mist/65 text-[10px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.12em] sm:tracking-[0.25em] truncate">
           Tulungagung, East Java
         </span>
-        <span className="hidden sm:inline text-mist/50 text-xs sm:text-sm font-medium uppercase tracking-[0.25em]">
+        <span className="hidden sm:inline text-mist/65 text-xs sm:text-sm font-medium uppercase tracking-[0.25em]">
           Code &times; Short Film
         </span>
       </div>
@@ -184,7 +184,7 @@ export default function Hero() {
         </p>
 
         {/* Center Scroll Indicator */}
-        <div className="hidden lg:flex flex-col items-center gap-2 text-mist/40 self-end mb-2">
+        <div className="hidden lg:flex flex-col items-center gap-2 text-mist/65 self-end mb-2">
           <span className="text-[0.65rem] uppercase tracking-[0.3em]">Scroll</span>
           <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
         </div>
@@ -221,8 +221,8 @@ export default function Hero() {
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="text-emerald-400">Copied!</span>
+                  <Check className="w-3.5 h-3.5 text-positive-ink" />
+                  <span className="text-positive-ink">Copied!</span>
                 </>
               ) : (
                 <>
@@ -262,11 +262,11 @@ export default function Hero() {
             >
               <div className="min-w-0 pr-2 sm:pr-0 lg:pr-2">
                 <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mb-0.5">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-mist/40">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-mist/65">
                     {stat.label}
                   </span>
                   {stat.clickable && (
-                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-ember/15 text-ember whitespace-nowrap">
+                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-ember/15 text-ember-ink whitespace-nowrap">
                       View all (4)
                     </span>
                   )}
@@ -315,7 +315,7 @@ export default function Hero() {
                     <h3 id="awards-modal-title" className="font-editorial text-lg sm:text-xl font-bold uppercase tracking-tight text-mist">
                       Honors & Awards
                     </h3>
-                    <p className="font-mono text-[10px] sm:text-[11px] text-mist/50 uppercase tracking-wider">
+                    <p className="font-mono text-[10px] sm:text-[11px] text-mist/65 uppercase tracking-wider">
                       Verified from Official CV
                     </p>
                   </div>
@@ -337,7 +337,7 @@ export default function Hero() {
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-0.5">
-                        <span className="font-editorial text-sm sm:text-base font-bold text-ember">
+                        <span className="font-editorial text-sm sm:text-base font-bold text-ember-ink">
                           {aw.rank}
                         </span>
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-mist/10 text-mist/70">
@@ -351,7 +351,7 @@ export default function Hero() {
                         {aw.organizer}
                       </p>
                     </div>
-                    <span className="text-[9px] sm:text-[10px] font-mono text-mist/40 whitespace-nowrap self-start mt-1 hidden xs:inline">
+                    <span className="text-[9px] sm:text-[10px] font-mono text-mist/65 whitespace-nowrap self-start mt-1 hidden xs:inline">
                       {aw.tag}
                     </span>
                   </div>
@@ -359,7 +359,7 @@ export default function Hero() {
               </div>
 
               <div className="mt-5 pt-3.5 border-t border-mist/10 flex justify-between items-center text-xs">
-                <span className="text-mist/50 font-mono text-[10px] sm:text-[11px]">
+                <span className="text-mist/65 font-mono text-[10px] sm:text-[11px]">
                   Total 4 competitive honors
                 </span>
                 <button

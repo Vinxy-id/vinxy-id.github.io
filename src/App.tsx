@@ -175,7 +175,7 @@ export default function App() {
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
                   className={`block py-4 border-b border-mist/10 last:border-b-0 font-mono text-sm uppercase tracking-widest transition-colors ${
-                    activeSection === item.href.slice(1) ? 'text-ember' : 'text-mist/80 hover:text-mist'
+                    activeSection === item.href.slice(1) ? 'text-ember-ink' : 'text-mist/80 hover:text-mist'
                   }`}
                 >
                   {item.label}
@@ -229,7 +229,7 @@ export default function App() {
               Precision in Logic. Clarity in Design.
             </h3>
 
-            <p className="text-mist/50 font-mono text-[11px] md:text-xs uppercase tracking-widest max-w-lg mx-auto leading-loose px-4 mb-8">
+            <p className="text-mist/65 font-mono text-[11px] md:text-xs uppercase tracking-widest max-w-lg mx-auto leading-loose px-4 mb-8">
               Designed & Engineered by Alvin Widiantara<br />
               Creative Visual Competition II, 2nd Place Short Film &bull; Informatics
             </p>
@@ -248,14 +248,14 @@ export default function App() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist/50 hover:text-ember transition-colors"
+                  className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist/65 hover:text-ember transition-colors"
                 >
                   {link.name}
                 </a>
               ))}
             </div>
 
-            <div className="text-[10px] font-mono text-mist/40">
+            <div className="text-[10px] font-mono text-mist/65">
               &copy; {new Date().getFullYear()} Alvin Widiantara (Vinxy-ID). Crafted with React 19, Vite, Three.js, Tailwind CSS & Motion.
             </div>
           </div>

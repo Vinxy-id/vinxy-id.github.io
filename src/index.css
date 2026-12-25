@@ -13,6 +13,10 @@
   --ember: #ff5a1f;
   --ember-deep: #c2410c;
   --ember-glow: rgba(255, 90, 31, 0.45);
+  /* Small coloured text: darker in the light theme so it stays readable */
+  --ember-ink: #ff5a1f;
+  --positive-ink: #34d399;
+  --gold-ink: #fbbf24;
 
   --bg-color: #0c0c0c;
   --surface-color: #141416;
@@ -40,6 +44,9 @@
   --ember: #ff5a1f;
   --ember-deep: #c2410c;
   --ember-glow: rgba(255, 90, 31, 0.35);
+  --ember-ink: #b53a0a;
+  --positive-ink: #047857;
+  --gold-ink: #a14a05;
 
   --bg-color: #f6f4ee;
   --surface-color: #ffffff;
@@ -71,6 +78,9 @@
   --color-ember: var(--ember);
   --color-ember-deep: var(--ember-deep);
   --color-ember-glow: var(--ember-glow);
+  --color-ember-ink: var(--ember-ink);
+  --color-positive-ink: var(--positive-ink);
+  --color-gold-ink: var(--gold-ink);
 
   --color-brand-primary: #ff5a1f;
   --color-brand-secondary: #ff8a4c;
