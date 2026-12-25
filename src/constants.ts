@@ -111,7 +111,7 @@ export const PROJECTS: Project[] = [
     category: 'Client Website',
     tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'WhatsApp Enrollment'],
     image: './assets/projects/aqualux-live-hero.webp',
-    link: 'https://aqualux-delta.vercel.app',
+    link: 'https://aqualux.my.id',
     vibe: 'Fluid Conversion',
     details: {
       problem: 'The course has private and regular classes, several age groups, and three hotel pools. Visitors needed one clear place to compare them before asking on WhatsApp.',
