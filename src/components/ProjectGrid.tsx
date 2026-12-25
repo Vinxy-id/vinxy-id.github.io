@@ -72,7 +72,7 @@ const STICKY_PROJECTS = [
     name: 'WattPulse AI Energy SaaS',
     category: 'Energy AI & B2B SaaS',
     year: '2026',
-    tags: ['Next.js 15', 'Gemini 3.8 Flash', 'B2B SaaS', 'Live on Vercel'],
+    tags: ['Next.js 14', 'Gemini API', 'SENO Hackathon ITS', 'Live demo'],
     col1: [
       './assets/projects/wattpulse-schedule.webp',
       './assets/projects/wattpulse-ocr.webp',
