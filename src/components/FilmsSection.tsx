@@ -17,7 +17,7 @@ interface Film {
   platform: string;
 }
 
-// Roles follow the credits printed on each poster. Netra's poster has none, so it follows the portfolio PDF.
+// Roles follow the credits printed on each poster. Netra's poster has none, so it follows the portfolio PDF. Poster design on Kelakon is not in the printed credits.
 const FEATURED = {
   title: 'Pantese',
   subtitle: 'Pantese dadi Uwong',
@@ -36,7 +36,7 @@ const FILMS: Film[] = [
     title: 'Kelakon',
     event: 'RFF 2023',
     award: 'Winner, Best Student Film & Best Student Poster',
-    role: 'Assistant Camera',
+    role: 'Assistant Camera & Poster Designer',
     poster: '/assets/films/kelakon.webp',
     url: 'https://youtu.be/VHaKE2KAmcY',
     platform: 'YouTube',
