@@ -39,7 +39,7 @@ Live Website: **[https://vinxy-id.github.io/](https://vinxy-id.github.io/)**
 
 1. **SI-MUKTI Rantai Pasok**: Integrated supply chain platform with Web-GIS mapping, volumetric AI analysis, and smart contracts for Kebumen & Tulungagung traditional industries (LKTIN UNIMED 2026).
 2. **PANTRIX Smart Assistant**: Gamified kitchen pantry & meal assistant mobile app in Flutter.
-3. **AQUALUX Platform**: Modern high-conversion web platform for a premier swimming academy with 98+ Lighthouse score.
+3. **AQUALUX Platform**: Responsive web platform for a swimming academy with interactive program selectors and direct WhatsApp enrollment.
 4. **Digital Frontier: The Logic Escape**: Interactive case-study web minigame designed for freshmen informatics orientation (Adhigana 2026).
 5. **Web SCM Marmer Tulungagung**: End-to-end industrial supply chain and quarrying inventory system in Laravel & PostgreSQL.
 6. **Cinematic & Motion Visuals**: Commercial video teasers, kinetic typography, and motion graphics.

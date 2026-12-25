@@ -16,9 +16,9 @@ export const PROJECTS: Project[] = [
     link: 'https://wattpulse-ai.vercel.app',
     vibe: 'Industrial Decarbonization',
     details: {
-      problem: 'Indonesian heavy manufacturing, cold storage, and metal workshops suffer from massive kVARh penalty surcharges (up to Rp 48M+/mo) and 1.5x WBP peak-hour electricity tariffs without automated schedule optimization.',
+      problem: 'Indonesian heavy manufacturing, cold storage, and metal workshops face kVARh penalty surcharges and higher WBP peak-hour electricity tariffs without automated schedule optimization.',
       solution: 'Engineered WattPulse AI with Gemini 3.8 Flash multimodal OCR bill ingestion, 24-hour load shifting simulation, and automated capacitor bank ROI payback modeling.',
-      impact: 'Production SaaS deployed on Vercel; successfully models 15-25% electricity bill reductions and 100% compliance with Permen ESDM No. 28/2016.',
+      impact: 'Live on Vercel; users can scan a bill, simulate shifting load away from peak hours, and check tariffs against Permen ESDM No. 28/2016.',
       tech: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Gemini 3.8 Flash', 'Chart.js', 'Vercel'],
     }
   },
@@ -34,7 +34,7 @@ export const PROJECTS: Project[] = [
     details: {
       problem: 'Traditional wood-fired pottery kilns in Tiudan, Tulungagung produce heavy particulate emissions (PM2.5/PM10) that exceed national ambient air standards and degrade local air quality.',
       solution: 'Developed an innovative eco-kiln integrated with a Venturi wet scrubber, a 3D Digital Twin exploded CAD assembly, and a real-time DLH geospatial emission telemetry dashboard.',
-      impact: 'Authored for LKTIN Bamedan 2026; validated 65%+ particulate reduction efficiency and automated real-time emission compliance for traditional artisans.',
+      impact: 'Authored for LKTIN Bamedan 2026; the live demo presents the 3D kiln assembly alongside an emission monitoring dashboard.',
       tech: ['Three.js 3D', 'Digital Twin', 'IoT ESP32', 'React SCADA', 'Tailwind CSS'],
     }
   },
@@ -50,7 +50,7 @@ export const PROJECTS: Project[] = [
     details: {
       problem: 'In the Kebumen & Tulungagung traditional tile and marble industries, supply chain transactions were opaque, quality control lacked digital certification, and logistics tracking was entirely manual.',
       solution: 'Architected an integrated platform combining Leaflet Web-GIS spatial monitoring, volumetric AI raw-material analysis, and blockchain-inspired smart contract certification with QR traceability.',
-      impact: 'Created for LKTIN UNIMED 2026; established end-to-end transparent supply chain tracking and reduced manual verification overhead by 45%.',
+      impact: 'Created for LKTIN UNIMED 2026; the live platform brings the supply chain map, material analysis, and QR traceability into one place.',
       tech: ['React 19', 'Leaflet Web-GIS', 'PostgreSQL PostGIS', 'Python AI', 'Tailwind CSS'],
     }
   },
@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
     details: {
       problem: 'Computer science students face insurmountable deadlocks during late-night off-class debugging, where asynchronous communication lacks context and immediate mentoring is unavailable.',
       solution: 'Engineered PeerStack for STACK 2026 Hackathon (GDGOC ITB), featuring interactive code-diff annotations, live syntax diagnostic triage, and peer-mentoring scheduling.',
-      impact: 'Submitted for STACK 2026 Case 1 (Smarter Campus and Learning); streamlined student debugging turnaround by over 60%.',
+      impact: 'Submitted for STACK 2026 Case 1 (Smarter Campus and Learning); combines code-diff annotations with peer-mentoring scheduling in one workflow.',
       tech: ['React', 'TypeScript', 'Node.js', 'Monaco Editor', 'Tailwind CSS'],
     }
   },
@@ -98,23 +98,23 @@ export const PROJECTS: Project[] = [
     details: {
       problem: 'Educational institutions struggle with fragmented academic reporting and delayed intervention for at-risk students across vocational and university programs.',
       solution: 'Created EduBoard AI for INOVEST 2026, delivering unified cohort analytics, proactive academic anomaly alerts, and dynamic modular assessments.',
-      impact: 'Presented at INOVEST 2026; validated multi-tenant classroom orchestration and reduced administrative reporting latency by 70%.',
+      impact: 'Presented at INOVEST 2026; brings cohort analytics, academic anomaly alerts, and modular assessments into one dashboard.',
       tech: ['React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'Chart.js'],
     }
   },
   {
     id: 'aqualux',
     title: 'AQUALUX Platform',
-    description: 'High-conversion responsive web platform and enrollment system for premier athletic swimming academy with interactive curriculum selectors and 98+ Google Lighthouse score.',
+    description: 'Responsive web platform and enrollment flow for an athletic swimming academy with interactive curriculum selectors and direct WhatsApp registration.',
     category: 'Production Web',
-    tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Lighthouse 98+'],
+    tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'WhatsApp Enrollment'],
     image: './assets/projects/aqualux-live-hero.webp',
     link: 'https://aqualux-delta.vercel.app',
     vibe: 'Fluid Conversion',
     details: {
       problem: 'Athletic training academies face low digital conversions due to cluttered registration forms and poor mobile responsive layouts.',
       solution: 'Designed and implemented a high-performance landing experience with interactive program selectors, seamless WhatsApp direct lead routing, and audited SEO tags.',
-      impact: 'Achieved a 98+ Lighthouse performance score, deployed to Vercel production, and boosted lead inquiries by 60%.',
+      impact: 'Live on Vercel; visitors can compare swimming programs and continue straight to WhatsApp to ask or enroll.',
       tech: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Vite', 'Framer Motion', 'Vercel'],
     }
   },
@@ -130,7 +130,7 @@ export const PROJECTS: Project[] = [
     details: {
       problem: 'Traditional collegiate orientations convey core computational logic through passive slides, resulting in low comprehension and student fatigue.',
       solution: 'Created an interactive 4-stage logic puzzle minigame where teams decipher algorithmic clues and simulated security gates in real time.',
-      impact: 'Successfully onboarded 200+ freshmen with over 94% puzzle completion rate and stellar engagement feedback.',
+      impact: 'Built for the Adhigana 2026 freshmen orientation; teams work through four puzzle stages by decoding algorithmic clues.',
       tech: ['JavaScript ES6+', 'HTML5 Canvas', 'CSS Glassmorphism'],
     }
   },
@@ -161,7 +161,7 @@ export const PROJECTS: Project[] = [
     details: {
       problem: 'Digital content needs immediate visual impact within seconds to maintain viewer retention in high-velocity social environments.',
       solution: 'Produced fast-paced video edits with synced sound design, custom kinetic typography, and calibrated LUTs for commercial and community campaigns.',
-      impact: 'Generated tens of thousands of views and reinforced brand recognition for creative and academic events.',
+      impact: 'Produced for creative and academic events, covering editing, sound sync, kinetic typography, and color grading.',
       tech: ['Adobe Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Illustrator'],
     }
   }
@@ -193,8 +193,8 @@ His superpower is the intersection of high-fidelity aesthetic sensation and deep
 
 Key Featured Projects:
 1. SI-MUKTI Rantai Pasok: Multi-stakeholder supply chain platform combining Web-GIS geospatial mapping, AI volumetric analysis, and smart contracts for traditional industries (LKTIN UNIMED 2026).
-2. PANTRIX Smart Assistant: Gamified pantry & meal planning assistant app with sub-60ms interaction speed, built in Flutter.
-3. AQUALUX Platform: Premier swimming academy web app with responsive booking flows, modern design, and 98+ Lighthouse SEO.
+2. PANTRIX Smart Assistant: Gamified pantry & meal planning assistant app with expiry alerts and recipe suggestions, built in Flutter.
+3. AQUALUX Platform: Premier swimming academy web app with interactive program selectors and direct WhatsApp enrollment.
 4. Digital Frontier: The Logic Escape: Interactive puzzle minigame designed for new informatics students' orientation (Adhigana 2026).
 5. Web SCM Marmer Tulungagung: Full-scale supply chain management system with real-time inventory tracking for marble quarrying.
 6. Cinematic & Motion Visuals: Commercial teasers, short-form reels, and brand identity showreels.
