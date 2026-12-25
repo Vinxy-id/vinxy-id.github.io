@@ -145,8 +145,10 @@ export const PROJECTS: Project[] = [
     vibe: 'Industrial E-Supply Chain',
     details: {
       problem: 'Marble and onyx workshops in Campurdarat face uncertain raw material stock, handwritten work orders, unmeasured residual waste, and seasonal demand swings with no way to forecast them.',
-      solution: 'Built the E-SCM on Laravel 11, connected a Python ARIMA microservice over REST for demand forecasting, and added Kanban tracking for work in progress plus a public e-commerce catalog.',
-      impact: 'In use at two Tulungagung workshops, UD Cahaya Onix and UD Putra Abadi; live on a DomaiNesia VPS over HTTPS at https://onyxtulungagung.id.',
+      role: 'A lecturer’s BIMA research project that I joined as a student research assistant. I worked mainly on the front end and a teammate mainly on the back end, and we helped each other on both sides.',
+      solution: 'The system runs on Laravel 11, with a Python ARIMA microservice connected over REST for demand forecasting, Kanban tracking for work in progress, and a public e-commerce catalog.',
+      challenge: 'Routing was the hardest part: some pages returned 404 and some links led to the wrong place. My teammate and I tracked the problems down and fixed them together.',
+      impact: 'The site is live at https://onyxtulungagung.id. The next step is presenting it to two Tulungagung workshops, UD Cahaya Onix and UD Putra Abadi; they are not using it yet.',
       tech: ['Laravel 11', 'PostgreSQL', 'Python FastAPI', 'ARIMA AI', 'Nginx VPS', 'Tailwind CSS'],
     }
   },
@@ -207,7 +209,7 @@ Key Featured Projects:
 2. PANTRIX Smart Assistant: Gamified pantry & meal planning assistant app with expiry alerts and recipe suggestions, built in Flutter.
 3. AQUALUX Platform: Premier swimming academy web app with interactive program selectors and direct WhatsApp enrollment.
 4. Digital Frontier: The Logic Escape: Interactive puzzle minigame designed for new informatics students' orientation (Adhigana 2026).
-5. Web SCM Marmer Tulungagung: Full-scale supply chain management system with real-time inventory tracking for marble quarrying.
+5. Web SCM Marmer Tulungagung: Supply chain system for marble and onyx workshops, made for a lecturer's BIMA research project. Alvin worked mainly on the front end with a teammate on the back end. The site is live, but the workshops are not using it yet.
 6. Cinematic & Motion Visuals: Commercial teasers, short-form reels, and brand identity showreels.
 
 Skills:

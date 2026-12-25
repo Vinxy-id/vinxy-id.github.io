@@ -8,7 +8,7 @@ import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate, ty
 import { PROJECTS } from '../constants';
 import { Project } from '../types';
 import { useModal } from '../hooks/useModal';
-import { X, ExternalLink, Code2, Layout, Zap, ChevronDown, Cpu, ArrowUpRight } from 'lucide-react';
+import { X, ExternalLink, Code2, Layout, Zap, ChevronDown, Cpu, ArrowUpRight, User, Wrench } from 'lucide-react';
 
 function Collapsible({
   title,
@@ -626,6 +626,17 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                     {selectedProject.details.problem}
                   </Collapsible>
 
+                  {selectedProject.details.role && (
+                    <Collapsible
+                      title="My Role"
+                      icon={<User className="w-4 h-4" />}
+                      isOpen={openSection === 'role'}
+                      onToggle={() => setOpenSection(openSection === 'role' ? null : 'role')}
+                    >
+                      {selectedProject.details.role}
+                    </Collapsible>
+                  )}
+
                   <Collapsible
                     title="Architectural Solution"
                     icon={<Layout className="w-4 h-4" />}
@@ -634,6 +645,17 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                   >
                     {selectedProject.details.solution}
                   </Collapsible>
+
+                  {selectedProject.details.challenge && (
+                    <Collapsible
+                      title="Hardest Part"
+                      icon={<Wrench className="w-4 h-4" />}
+                      isOpen={openSection === 'challenge'}
+                      onToggle={() => setOpenSection(openSection === 'challenge' ? null : 'challenge')}
+                    >
+                      {selectedProject.details.challenge}
+                    </Collapsible>
+                  )}
 
                   <Collapsible
                     title="Project Outcome"
