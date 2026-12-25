@@ -37,14 +37,14 @@ const AWARDS_LIST = [
     title: 'Embun Theater Festival 2024',
     organizer: 'Universitas Bhinneka PGRI',
     year: '2024',
-    tag: 'Juara 1 Film Pendek',
+    tag: 'Short Film',
   },
   {
     rank: '2nd Place Winner',
     title: 'Creative Visual Competition II 2025',
     organizer: 'Universitas Surabaya (UBAYA)',
     year: '2025',
-    tag: 'Juara 2 Film Pendek',
+    tag: 'Short Film',
   },
   {
     rank: 'Best Actor & Script',

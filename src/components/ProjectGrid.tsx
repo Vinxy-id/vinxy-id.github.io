@@ -314,20 +314,20 @@ function StickyProjectCard({
           target="_blank"
           rel="noopener noreferrer"
           className="group/mockup block relative overflow-hidden rounded-[20px] sm:rounded-[26px] md:rounded-[30px] border border-mist/20 bg-black/60 shadow-2xl transition-all duration-300 hover:border-ember/60 hover:shadow-[0_10px_40px_rgba(255,90,31,0.25)] cursor-pointer"
-          title={`Buka live preview ${project.name} langsung di tab baru`}
+          title={`Open the live ${project.name} site in a new tab`}
         >
           {/* Mac-Style Window Chrome Bar with Live Domain */}
-          <div className="flex items-center justify-between px-4 py-2 sm:py-2.5 bg-[#101014] border-b border-mist/15 text-[11px] font-mono">
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block" />
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
-              <span className="ml-2 text-mist/60 truncate max-w-[180px] sm:max-w-xs md:max-w-md">
+          <div className="flex items-center justify-between gap-3 px-4 py-2 sm:py-2.5 bg-[#101014] border-b border-mist/15 text-[11px] font-mono">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-rose-500/80 inline-block" />
+              <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-amber-500/80 inline-block" />
+              <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-emerald-500/80 inline-block" />
+              <span className="ml-2 text-white/60 truncate max-w-[180px] sm:max-w-xs md:max-w-md">
                 {project.liveUrl.replace(/^https?:\/\//, '')}
               </span>
             </div>
-            <div className="flex items-center gap-1 text-[10px] uppercase tracking-widest text-ember group-hover/mockup:translate-x-0.5 transition-transform font-bold">
-              <span>Buka Web Asli</span>
+            <div className="flex items-center gap-1 shrink-0 whitespace-nowrap text-[10px] uppercase tracking-widest text-ember group-hover/mockup:translate-x-0.5 transition-transform font-bold">
+              <span>Open Live Site</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </div>
           </div>
