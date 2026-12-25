@@ -113,7 +113,7 @@ const STICKY_PROJECTS = [
     ],
     col2: './assets/projects/aqualux-live-hero.webp',
     projectRef: PROJECTS.find((p) => p.id === 'aqualux') || PROJECTS[0],
-    liveUrl: 'https://aqualux-delta.vercel.app',
+    liveUrl: 'https://aqualux.my.id',
     isLive: true,
     liveLabel: 'Web',
   },
