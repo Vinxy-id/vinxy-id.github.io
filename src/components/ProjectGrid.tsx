@@ -376,21 +376,27 @@ function StickyProjectCard({
   );
 }
 
-export default function ProjectGrid() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+interface ProjectGridProps {
+  selectedProject: Project | null;
+  onSelectProject: (project: Project | null) => void;
+}
+
+export default function ProjectGrid({ selectedProject, onSelectProject: setSelectedProject }: ProjectGridProps) {
   const projectDialogRef = useModal(selectedProject !== null, () => setSelectedProject(null));
   const [openSection, setOpenSection] = useState<string | null>('problem');
 
   // Chapter Switcher State
   const [activeChapter, setActiveChapter] = useState(0);
+  const [autoAdvance, setAutoAdvance] = useState(true);
 
-  // Auto-advance chapter switcher every 4s
+  // Auto-advance chapter switcher every 4s until the visitor takes over
   useEffect(() => {
+    if (!autoAdvance) return;
     const timer = setInterval(() => {
       setActiveChapter((prev) => (prev + 1) % PROJECTS.length);
     }, 4000);
     return () => clearInterval(timer);
-  }, []);
+  }, [autoAdvance]);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -468,7 +474,11 @@ export default function ProjectGrid() {
         <div className="w-full h-px bg-mist/15 mb-8" />
 
         {/* 2-Column Interactive Chapter Browser */}
-        <div className="max-w-7xl mx-auto w-full px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+        <div
+          onPointerEnter={() => setAutoAdvance(false)}
+          onFocus={() => setAutoAdvance(false)}
+          className="max-w-7xl mx-auto w-full px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center"
+        >
           
           {/* Left Large Photo with Blur Fade Transition */}
           <div className="md:col-span-5 relative aspect-[4/3] rounded-3xl overflow-hidden bg-black/60 border border-mist/15 shadow-2xl">
@@ -494,6 +504,17 @@ export default function ProjectGrid() {
               <h4 className="font-editorial text-2xl font-bold uppercase text-white">
                 {PROJECTS[activeChapter].title}
               </h4>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedProject(PROJECTS[activeChapter]);
+                  setAutoAdvance(false);
+                }}
+                className="mt-3 inline-flex items-center gap-2 rounded-full bg-ember hover:bg-ember-deep text-white font-medium uppercase tracking-widest px-5 py-2.5 text-xs transition-colors cursor-pointer"
+              >
+                <span>View case study</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
 
@@ -511,7 +532,10 @@ export default function ProjectGrid() {
                   <li key={c.id}>
                     <button
                       type="button"
-                      onClick={() => setActiveChapter(i)}
+                      onClick={() => {
+                        setActiveChapter(i);
+                        setAutoAdvance(false);
+                      }}
                       className={`group flex w-full items-center justify-between py-5 sm:py-6 text-left transition-colors cursor-pointer ${
                         isOn ? 'text-mist' : 'text-[#555] hover:text-[#999]'
                       }`}
