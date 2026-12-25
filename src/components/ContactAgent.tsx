@@ -23,7 +23,7 @@ export default function ContactAgent() {
 
   const suggestedPrompts = [
     'Tell me about SI-MUKTI',
-    'How did Alvin win CVC II?',
+    'What did Alvin win at CVC II?',
     'What tech stack does Alvin use?',
     'How can I contact Alvin?',
   ];

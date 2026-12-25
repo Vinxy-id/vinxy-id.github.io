@@ -28,8 +28,12 @@ function getOfflineAnswer(query: string): string {
     return "SI-MUKTI is an integrated multi-stakeholder supply chain platform engineered for the Kebumen tile & Tulungagung marble industries. It integrates Web-GIS geospatial tracking (Leaflet), volumetric AI raw-material analysis, and blockchain-inspired smart contract certification with QR traceability. Built for LKTIN UNIMED 2026!";
   }
 
-  if (q.includes("pantrix") || q.includes("lomba") || q.includes("competition") || q.includes("winner") || q.includes("juara")) {
-    return "PANTRIX is a gamified kitchen inventory & meal assistant app built in Flutter. It won 1st Place in Creative Visual Competition II for its fluid interaction design, procedural recipe generation, and sub-60ms response system!";
+  if (q.includes("cvc") || q.includes("award") || q.includes("lomba") || q.includes("competition") || q.includes("winner") || q.includes("juara")) {
+    return "Alvin's awards: Top 4 Finalist at National Business Case BMNC 2026 (FEB UNAIR), 2nd Place Short Film at Creative Visual Competition II 2025 (UBAYA), 1st Place Short Film at Embun Theater Festival 2024, and Best Actor & Best Script at Inhum Dhipotion Showcase 2024.";
+  }
+
+  if (q.includes("pantrix")) {
+    return "PANTRIX is a gamified kitchen inventory & meal assistant app built in Flutter. It features fluid interaction design, expiry alerts, and procedural recipe generation.";
   }
 
   if (q.includes("aqualux") || q.includes("renang") || q.includes("swim") || q.includes("landing")) {
@@ -49,7 +53,7 @@ function getOfflineAnswer(query: string): string {
   }
 
   if (q.includes("who") || q.includes("siapa") || q.includes("about") || q.includes("tentang") || q.includes("alvin")) {
-    return "Alvin Widiantara (Vinxy-ID) is an Informatics student and Creative Technologist based in Tulungagung, Indonesia. He is the winner of Creative Visual Competition II, dedicated to blending deep computational logic with high-fidelity visual aesthetics.";
+    return "Alvin Widiantara (Vinxy-ID) is an Informatics student and Creative Technologist based in Tulungagung, Indonesia. He won 2nd Place in Short Film at Creative Visual Competition II and is dedicated to blending deep computational logic with high-fidelity visual aesthetics.";
   }
 
   return "I'm Alvin's virtual collaborator! I can share details on Alvin's featured projects (SI-MUKTI, PANTRIX, AQUALUX, Digital Frontier), his technical stack (React, Flutter, PostGIS, UI/UX), or connect you directly with him. What would you like to know?";

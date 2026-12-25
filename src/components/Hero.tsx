@@ -36,7 +36,7 @@ const AWARDS_LIST = [
   },
   {
     rank: '2nd Place Winner',
-    title: 'Creative Visual Competition 2025',
+    title: 'Creative Visual Competition II 2025',
     organizer: 'Universitas Surabaya (UBAYA)',
     year: '2025',
     tag: 'Juara 2 Film Pendek',
