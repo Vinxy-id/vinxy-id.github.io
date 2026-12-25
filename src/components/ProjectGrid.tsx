@@ -154,7 +154,7 @@ const STICKY_PROJECTS = [
     number: '06',
     id: 'pantrix',
     name: 'PANTRIX Smart Kitchen Assistant',
-    category: 'Winner Juara 2 CVC II',
+    category: 'Gamified Mobile UX',
     year: '2025',
     tags: ['Flutter', 'Dart', 'Gamification', 'Live Web Demo'],
     col1: [

@@ -41,12 +41,12 @@ const MILESTONES: Milestone[] = [
   },
   {
     year: '2025',
-    role: '2nd Place Winner & Lead Designer',
-    organization: 'Creative Visual Competition (UBAYA) / PANTRIX',
+    role: '2nd Place Winner (Juara 2 Film Pendek)',
+    organization: 'Creative Visual Competition II (UBAYA)',
     location: 'Surabaya / National',
     badge: 'Silver Award',
-    description: 'Awarded 2nd Place in Creative Visual Competition by Universitas Surabaya (UBAYA). Also engineered PANTRIX — a gamified meal planning and smart pantry Flutter assistant with sub-60ms responsive interactions.',
-    highlights: ['Cinematic Visual Storytelling', 'Flutter & Dart Architecture', 'Sub-60ms Interaction Speed', 'Design System Architecture'],
+    description: 'Awarded 2nd Place in Short Film at Creative Visual Competition II, held by Universitas Surabaya (UBAYA).',
+    highlights: ['2nd Place Short Film', 'Cinematic Visual Storytelling'],
     icon: Award,
   },
   {

@@ -177,7 +177,7 @@ export default function App() {
 
           <p className="text-mist/50 font-mono text-[11px] md:text-xs uppercase tracking-widest max-w-lg mx-auto leading-loose px-4 mb-8">
             Designed & Engineered by Alvin Widiantara<br />
-            Creative Visual Competition II Winner &bull; Informatics Engineering
+            Creative Visual Competition II, 2nd Place Short Film &bull; Informatics Engineering
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 sm:gap-8 px-4 mb-8">
