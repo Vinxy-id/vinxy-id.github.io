@@ -8,7 +8,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 
 const ABOUT_TEXT =
-  "I'm Alvin Widiantara, an Informatics student, web developer, designer, and short filmmaker. I build web apps, interactive maps, and small games with React, TypeScript, Flutter, and PostGIS, and I edit short films. I work best with teams shipping products that need to feel as good as they look. 4th Place in the BMNC 2026 National Business Case Competition (FEB UNAIR) and 1st Place, Short Film, at Embun Theater Festival 2024.";
+  "I'm Alvin Widiantara, an Informatics student, web developer, designer, and short filmmaker. I build web apps, interactive maps, and small games with React, TypeScript, Flutter, and PostGIS, and I edit short films. I am looking for a front-end internship where I can learn from a team and help build things people use.";
 
 function WordSpan({
   word,
@@ -45,7 +45,7 @@ export default function AboutSection() {
     <section
       id="about"
       ref={containerRef}
-      className="relative min-h-screen flex flex-col items-center justify-center px-5 sm:px-8 md:px-12 py-20 sm:py-32 bg-ink text-mist overflow-hidden z-10"
+      className="relative lg:min-h-screen flex flex-col items-center justify-center px-5 sm:px-8 md:px-12 py-20 sm:py-32 bg-ink text-mist overflow-hidden z-10"
     >
       <div className="relative z-10 flex flex-col items-center gap-12 sm:gap-20 md:gap-24 max-w-4xl mx-auto w-full">
         <div className="flex flex-col items-center gap-8 sm:gap-14 md:gap-16 text-center">
@@ -73,17 +73,8 @@ export default function AboutSection() {
             ))}
           </p>
 
-          {/* 3 Giant Metric Numbers in .heading-ember */}
+          {/* Giant Metric Numbers in .heading-ember */}
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-6 sm:gap-x-16">
-            <div className="flex flex-col items-center">
-              <span className="heading-ember font-black leading-none" style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)' }}>
-                4th
-              </span>
-              <span className="mt-1 text-mist/65 text-[11px] sm:text-sm font-medium uppercase tracking-widest text-center">
-                Place, BMNC 2026
-              </span>
-            </div>
-
             <div className="flex flex-col items-center">
               <span className="heading-ember font-black leading-none" style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)' }}>
                 6
@@ -98,7 +89,7 @@ export default function AboutSection() {
                 6+
               </span>
               <span className="mt-1 text-mist/65 text-[11px] sm:text-sm font-medium uppercase tracking-widest text-center">
-                Shipped Systems
+                Projects Online
               </span>
             </div>
           </div>

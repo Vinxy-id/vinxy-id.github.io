@@ -22,7 +22,7 @@ export default function ContactAgent() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const suggestedPrompts = [
-    'Tell me about SI-MUKTI',
+    'Is Alvin open to internships?',
     'What did Alvin win at CVC II?',
     'What tech stack does Alvin use?',
     'How can I contact Alvin?',

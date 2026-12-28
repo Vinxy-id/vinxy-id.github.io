@@ -85,10 +85,10 @@ function Caption({ title, note }: { title: string; note: string }) {
 
 export default function DesignSection() {
   return (
-    <section id="design" className="bg-ink text-mist py-20 sm:py-24 md:py-32 relative z-10 scroll-mt-16">
+    <section id="design" className="bg-ink text-mist py-14 sm:py-24 md:py-32 relative z-10 scroll-mt-16">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12">
         <h2
-          className="hero-heading font-black uppercase leading-none mb-12 sm:mb-16"
+          className="hero-heading font-black uppercase leading-none mb-8 sm:mb-16"
           style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
         >
           Design
@@ -115,7 +115,7 @@ export default function DesignSection() {
           </div>
         </div>
 
-        <ul className="mt-14 sm:mt-20 grid sm:grid-cols-3 gap-10 sm:gap-6 lg:gap-10">
+        <ul className="no-scrollbar max-sm:flex max-sm:overflow-x-auto max-sm:snap-x max-sm:snap-mandatory max-sm:-mx-5 max-sm:px-5 max-sm:scroll-px-5 max-sm:[&>*]:w-[78%] max-sm:[&>*]:shrink-0 max-sm:[&>*]:snap-start mt-10 sm:mt-20 sm:grid sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-10">
           {WORKS.map((work) => (
             <li key={work.title}>
               <Artwork image={work.image} />
@@ -124,7 +124,7 @@ export default function DesignSection() {
           ))}
         </ul>
 
-        <div className="mt-14 sm:mt-20 grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 items-center">
+        <div className="mt-10 sm:mt-20 grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 items-center">
           <div className="order-last md:order-first">
             <Caption title="Seminar recap" note="Instagram feed for the IT Entrepreneurship 2026 seminar, made for the informatics student association" />
           </div>
