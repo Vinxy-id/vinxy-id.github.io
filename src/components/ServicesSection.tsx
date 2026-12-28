@@ -10,28 +10,28 @@ import { ArrowUpRight } from 'lucide-react';
 const SERVICES = [
   {
     number: '01',
-    name: 'Frontend Development',
-    description: 'Building production-grade interfaces with React, Next.js and TypeScript, component-driven, type-safe and maintainable at scale.',
+    name: 'Front-End Development',
+    description: 'Responsive websites with React, Next.js, TypeScript, and Tailwind CSS. My client website, AQUALUX, is built this way.',
   },
   {
     number: '02',
-    name: 'Web-GIS & Spatial Architecture',
-    description: 'Architecting interactive spatial mapping dashboards with Leaflet, Mapbox, PostGIS, and real-time volumetric calculation pipelines.',
+    name: 'Interactive Maps',
+    description: 'Maps you can filter and click through, using Leaflet and PostGIS. I used them in the SI-MUKTI prototype.',
   },
   {
     number: '03',
-    name: 'UI/UX & Design Systems',
-    description: 'Translating designs into pixel-perfect, responsive layouts with clean, semantic and accessible markup that holds up everywhere.',
+    name: 'UI Design',
+    description: 'Screens planned in Figma, then turned into pages that work well on phones and laptops.',
   },
   {
     number: '04',
-    name: 'Cross-Platform Mobile (Flutter)',
-    description: 'Engineering native mobile experiences with responsive interactions, gamified inventories, and offline-first SQLite architectures.',
+    name: 'Mobile Apps',
+    description: 'App interfaces in Flutter, like PANTRIX, which tracks what is in your kitchen and what expires soon.',
   },
   {
     number: '05',
-    name: 'Motion Design & Interaction',
-    description: 'Adding purposeful animation and kinetic typography with Framer Motion, Three.js and Premiere/After Effects to bring interfaces to life without hurting performance.',
+    name: 'Motion & Video',
+    description: 'Event bumpers, short film editing, and small animations that make a page easier to follow.',
   },
 ];
 
@@ -45,7 +45,7 @@ function ServiceRow({ service }: { service: (typeof SERVICES)[number]; key?: str
   return (
     <div
       ref={rowRef}
-      className="group relative flex items-start gap-5 sm:gap-8 md:gap-12 py-8 sm:py-10 md:py-12 cursor-default transition-all duration-300"
+      className="group relative flex items-start gap-5 sm:gap-8 md:gap-12 py-6 sm:py-8 md:py-9 cursor-default transition-all duration-300"
       style={{ borderTop: '1px solid rgba(26,23,20,0.15)' }}
     >
       {/* Massive Number */}
@@ -99,7 +99,7 @@ export default function ServicesSection() {
       </div>
 
       <h2
-        className="font-black uppercase text-center mb-16 sm:mb-20 md:mb-28 leading-none"
+        className="font-black uppercase text-center mb-12 sm:mb-14 md:mb-16 leading-none"
         style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
       >
         Services

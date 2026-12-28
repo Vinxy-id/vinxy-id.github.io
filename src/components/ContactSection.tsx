@@ -67,14 +67,14 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative z-30 bg-ink text-mist rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-14 px-5 sm:px-8 md:px-12 pt-24 sm:pt-28 md:pt-36 pb-32 shadow-[0_-20px_50px_rgba(0,0,0,0.8)] border-t border-mist/10 transition-colors duration-300"
+      className="relative z-30 bg-ink text-mist rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-14 px-5 sm:px-8 md:px-12 pt-16 sm:pt-28 md:pt-36 pb-16 sm:pb-32 shadow-[0_-20px_50px_rgba(0,0,0,0.8)] border-t border-mist/10 transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-mist/10 pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-16 gap-4 sm:gap-6 border-b border-mist/10 pb-8">
           <div ref={headingRef}>
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-mist/65 mb-3">
               <Sparkles className="w-3.5 h-3.5 text-ember" />
-              <span>[ 05 ] Initiate Collaboration</span>
+              <span>Contact</span>
             </div>
             <motion.h2
               style={reduceMotion ? undefined : { scale: headingScale }}
@@ -83,8 +83,8 @@ export default function ContactSection() {
               Let's Connect.
             </motion.h2>
           </div>
-          <p className="text-mist/60 max-w-md font-sans text-xs sm:text-sm leading-relaxed">
-            Open for full-stack engineering, high-fidelity UI/UX architectures, or collaborative research. Let's build something extraordinary together.
+          <p className="text-mist/80 max-w-md font-sans text-base sm:text-lg leading-relaxed">
+            I'm looking for a <strong className="font-semibold text-ember-ink">front-end internship</strong>. I build with React, TypeScript, and Tailwind CSS.
           </p>
         </div>
 
@@ -92,10 +92,10 @@ export default function ContactSection() {
           
           {/* Left Column: Direct Info & Social Cards */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
-            <SpotlightCard className="p-8 bg-ink-soft border border-mist/10 rounded-3xl">
+            <SpotlightCard className="p-6 sm:p-8 bg-ink-soft border border-mist/10 rounded-3xl">
               <div className="flex items-center gap-2 text-xs font-mono text-positive-ink mb-4">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block" />
-                <span>Available for New Ventures & Projects</span>
+                <span>Open to front-end internships</span>
               </div>
 
               <h3 className="text-2xl font-editorial font-black uppercase text-mist mb-3">
@@ -103,7 +103,7 @@ export default function ContactSection() {
               </h3>
               
               <p className="text-sm text-mist/70 leading-relaxed mb-6 font-normal">
-                Based in Tulungagung, East Java, collaborating across time zones. Prefer asynchronous communication or direct email.
+                Have an internship opening, or a question about one of my projects? Send me an email or a message on LinkedIn.
               </p>
 
               <div className="flex items-center gap-2 text-xs text-mist/60 font-mono mb-8">
@@ -164,7 +164,7 @@ export default function ContactSection() {
 
           {/* Right Column: Interactive Direct Inquiry Form */}
           <div className="lg:col-span-7">
-            <SpotlightCard className="p-8 md:p-10 bg-ink-soft border border-mist/10 rounded-3xl">
+            <SpotlightCard className="p-6 sm:p-8 md:p-10 bg-ink-soft border border-mist/10 rounded-3xl">
               <h3 className="text-2xl font-editorial font-black uppercase text-mist mb-2">
                 Send a Message
               </h3>
@@ -219,7 +219,7 @@ export default function ContactSection() {
                     required
                     value={formState.subject}
                     onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
-                    placeholder="e.g. Web-GIS Architecture Collaboration"
+                    placeholder="e.g. Front-end internship"
                     className="w-full bg-ink/70 border border-mist/15 rounded-xl px-4 py-3 text-sm text-mist placeholder:text-mist/60 focus:outline-none focus:border-ember/60 transition-colors"
                   />
                 </div>
@@ -235,7 +235,7 @@ export default function ContactSection() {
                     required
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    placeholder="Tell me about what you are looking to create or collaborate on..."
+                    placeholder="Tell me about the role, the team, or your question."
                     className="w-full bg-ink/70 border border-mist/15 rounded-xl px-4 py-3 text-sm text-mist placeholder:text-mist/60 focus:outline-none focus:border-ember/60 transition-colors resize-none"
                   />
                 </div>
