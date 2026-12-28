@@ -27,7 +27,7 @@ function getOfflineAnswer(query: string): string {
   const q = query.toLowerCase();
 
   if (q.includes("si-mukti") || q.includes("mukti") || q.includes("gis") || q.includes("genteng") || q.includes("rantai pasok")) {
-    return "SI-MUKTI is an integrated multi-stakeholder supply chain platform engineered for the Kebumen tile & Tulungagung marble industries. It integrates Web-GIS geospatial tracking (Leaflet), volumetric AI raw-material analysis, and blockchain-inspired smart contract certification with QR traceability. Built for LKTIN UNIMED 2026!";
+    return "SI-MUKTI is a prototype of a supply chain platform for marble and tile makers in Tulungagung and Kebumen. It has an interactive map made with Leaflet and certificates that can be checked with a QR code. Alvin made it in a team of four for LKTIN UNIMED 2026.";
   }
 
   if (q.includes("cvc") || q.includes("award") || q.includes("lomba") || q.includes("competition") || q.includes("winner") || q.includes("juara")) {
@@ -47,7 +47,11 @@ function getOfflineAnswer(query: string): string {
   }
 
   if (q.includes("skill") || q.includes("kemampuan") || q.includes("stack") || q.includes("tech")) {
-    return "Alvin operates at the sweet spot of design and engineering: UI/UX & Prototyping (Figma, Design Systems), Frontend (React, Next.js, Flutter, TypeScript, Tailwind), Backend (Java, PHP/Laravel, PostgreSQL/PostGIS), and Multimedia (Premiere Pro, After Effects, Motion Graphics).";
+    return "Alvin mainly works on the front end with React, Next.js, TypeScript, and Tailwind CSS. Alvin has also used Flutter, PHP/Laravel, Java, and PostgreSQL/PostGIS, designs in Figma, and edits video.";
+  }
+
+  if (q.includes("intern") || q.includes("magang")) {
+    return "Yes, Alvin is looking for a front-end internship. Alvin builds with React, Next.js, TypeScript, and Tailwind CSS; the client website AQUALUX is a good example. To talk about an opening, email alvinwdntr@gmail.com.";
   }
 
   if (q.includes("contact") || q.includes("hubungi") || q.includes("hire") || q.includes("email") || q.includes("cv")) {
@@ -55,7 +59,7 @@ function getOfflineAnswer(query: string): string {
   }
 
   if (q.includes("who") || q.includes("siapa") || q.includes("about") || q.includes("tentang") || q.includes("alvin")) {
-    return "Alvin Widiantara (Vinxy-ID) is an Informatics student, web developer, designer, and short filmmaker based in Tulungagung, Indonesia. Alvin builds web apps and interactive maps, and edited Pantese, a short film that won 1st Place at Embun Theater Festival 2024 and 2nd Place at Creative Visual Competition II 2025.";
+    return "Alvin Widiantara (Vinxy-ID) is an Informatics student, web developer, designer, and short filmmaker based in Tulungagung, Indonesia, and is looking for a front-end internship. Alvin builds web apps and interactive maps, and edited Pantese, a short film that won 1st Place at Embun Theater Festival 2024 and 2nd Place at Creative Visual Competition II 2025.";
   }
 
   return "I'm Alvin's virtual collaborator! I can share details on Alvin's featured projects (SI-MUKTI, PANTRIX, AQUALUX, Digital Frontier), his technical stack (React, Flutter, PostGIS, UI/UX), or connect you directly with him. What would you like to know?";

@@ -132,7 +132,7 @@ export default function App() {
           {/* Center Pill Badge */}
           <div className="hidden xl:inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ink-soft border border-mist/15 text-[11px] font-mono uppercase tracking-widest text-mist/80 transition-colors">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Web Developer &bull; Designer &bull; Filmmaker</span>
+            <span>Open to front-end internships</span>
           </div>
 
           {/* Right Navigation & Integrated Theme Switcher */}
@@ -221,7 +221,7 @@ export default function App() {
         {/* Certificates */}
         <CertificatesSection />
 
-        {/* 8. Competency Architecture / Logical Matrix */}
+        {/* 8. Skills */}
         <SectionReveal>
           <SkillGalaxy onOpenProject={(id) => setCaseStudy(PROJECTS.find((p) => p.id === id) ?? null)} />
         </SectionReveal>
@@ -243,8 +243,7 @@ export default function App() {
             </h3>
 
             <p className="text-mist/65 font-mono text-[11px] md:text-xs uppercase tracking-widest max-w-lg mx-auto leading-loose px-4 mb-8">
-              Designed & Engineered by Alvin Widiantara<br />
-              Creative Visual Competition II, 2nd Place Short Film &bull; Informatics
+              Designed and built by Alvin Widiantara
             </p>
 
             <div className="flex flex-wrap justify-center gap-4 sm:gap-8 px-4 mb-8">

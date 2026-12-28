@@ -114,22 +114,22 @@ function CertificateCard({ certificate, sizes }: { certificate: Certificate; siz
 
 export default function CertificatesSection() {
   return (
-    <section id="certificates" className="bg-ink text-mist py-20 sm:py-24 md:py-32 relative z-10 scroll-mt-16">
+    <section id="certificates" className="bg-ink text-mist py-14 sm:py-24 md:py-32 relative z-10 scroll-mt-16">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12">
         <h2
-          className="hero-heading font-black uppercase leading-none mb-12 sm:mb-16"
+          className="hero-heading font-black uppercase leading-none mb-8 sm:mb-16"
           style={{ fontSize: 'clamp(2.25rem, 10vw, 140px)' }}
         >
           Certificates
         </h2>
 
-        <ul className="grid sm:grid-cols-2 gap-10 sm:gap-6 lg:gap-10">
+        <ul className="no-scrollbar max-sm:flex max-sm:overflow-x-auto max-sm:snap-x max-sm:snap-mandatory max-sm:-mx-5 max-sm:px-5 max-sm:scroll-px-5 max-sm:[&>*]:w-[78%] max-sm:[&>*]:shrink-0 max-sm:[&>*]:snap-start sm:grid sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-10">
           {ACHIEVEMENTS.map((certificate) => (
             <CertificateCard key={certificate.file} certificate={certificate} sizes="(min-width: 640px) 46vw, 90vw" />
           ))}
         </ul>
 
-        <ul className="mt-14 sm:mt-20 grid sm:grid-cols-3 gap-10 sm:gap-6 lg:gap-10">
+        <ul className="no-scrollbar max-sm:flex max-sm:overflow-x-auto max-sm:snap-x max-sm:snap-mandatory max-sm:-mx-5 max-sm:px-5 max-sm:scroll-px-5 max-sm:[&>*]:w-[78%] max-sm:[&>*]:shrink-0 max-sm:[&>*]:snap-start mt-10 sm:mt-20 sm:grid sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-10">
           {PARTICIPATION.map((certificate) => (
             <CertificateCard key={certificate.file} certificate={certificate} sizes="(min-width: 640px) 30vw, 90vw" />
           ))}

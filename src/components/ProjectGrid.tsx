@@ -64,13 +64,47 @@ function Collapsible({
   );
 }
 
-// 6 Flagship Projects with live web screenshots & authentic assets
+// The four projects shown as big cards, strongest first
 const STICKY_PROJECTS = [
   {
     number: '01',
+    id: 'aqualux',
+    name: 'AQUALUX Swimming Course',
+    category: 'Client Website',
+    year: '2026',
+    tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Solo project'],
+    col1: [
+      './assets/projects/aqualux-live-programs.webp',
+      './assets/projects/aqualux-live-cta.webp',
+    ],
+    col2: './assets/projects/aqualux-live-hero.webp',
+    projectRef: PROJECTS.find((p) => p.id === 'aqualux') || PROJECTS[0],
+    liveUrl: 'https://aqualux.my.id',
+    isLive: true,
+    liveLabel: 'Web',
+  },
+  {
+    number: '02',
+    id: 'web-scm',
+    name: 'E-SCM Marmer Tulungagung',
+    category: 'Research Project',
+    year: '2026',
+    tags: ['Laravel 11', 'MySQL', 'Python ARIMA', 'Two-person team'],
+    col1: [
+      './assets/projects/scm-dashboard-kpi.webp',
+      './assets/projects/scm-live-katalog-page.webp',
+    ],
+    col2: './assets/projects/scm-live-hero.webp',
+    projectRef: PROJECTS.find((p) => p.id === 'web-scm') || PROJECTS[0],
+    liveUrl: 'https://onyxtulungagung.id',
+    isLive: true,
+    liveLabel: 'Web',
+  },
+  {
+    number: '03',
     id: 'wattpulse',
-    name: 'WattPulse AI Energy SaaS',
-    category: 'Energy AI & B2B SaaS',
+    name: 'WattPulse AI',
+    category: 'Hackathon Prototype',
     year: '2026',
     tags: ['Next.js 14', 'Gemini API', 'SENO Hackathon ITS', 'Live demo'],
     col1: [
@@ -84,63 +118,12 @@ const STICKY_PROJECTS = [
     liveLabel: 'App',
   },
   {
-    number: '02',
-    id: 'web-scm',
-    name: 'E-SCM Marmer Tulungagung',
-    category: 'Enterprise SCM & Cloud',
-    year: '2026',
-    tags: ['Laravel 11', 'MySQL', 'Python ARIMA', 'Live: onyxtulungagung.id'],
-    col1: [
-      './assets/projects/scm-dashboard-kpi.webp',
-      './assets/projects/scm-live-katalog-page.webp',
-    ],
-    col2: './assets/projects/scm-live-hero.webp',
-    projectRef: PROJECTS.find((p) => p.id === 'web-scm') || PROJECTS[0],
-    liveUrl: 'https://onyxtulungagung.id',
-    isLive: true,
-    liveLabel: 'Web',
-  },
-  {
-    number: '03',
-    id: 'aqualux',
-    name: 'AQUALUX Swimming Platform',
-    category: 'Client Website',
-    year: '2026',
-    tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Live on Vercel'],
-    col1: [
-      './assets/projects/aqualux-live-programs.webp',
-      './assets/projects/aqualux-live-cta.webp',
-    ],
-    col2: './assets/projects/aqualux-live-hero.webp',
-    projectRef: PROJECTS.find((p) => p.id === 'aqualux') || PROJECTS[0],
-    liveUrl: 'https://aqualux.my.id',
-    isLive: true,
-    liveLabel: 'Web',
-  },
-  {
     number: '04',
-    id: 'ecokiln',
-    name: 'EcoKiln Venturi 3D SCADA',
-    category: 'Digital Twin & CleanTech',
-    year: '2026',
-    tags: ['Three.js 3D', 'IoT Telemetry', 'CleanTech', 'LKTIN 2026'],
-    col1: [
-      './assets/projects/ecokiln-live-3d.webp',
-      './assets/projects/ecokiln-live-portal.webp',
-    ],
-    col2: './assets/projects/ecokiln-live-hero.webp',
-    projectRef: PROJECTS.find((p) => p.id === 'ecokiln') || PROJECTS[1],
-    liveUrl: 'https://eco-kiln-web3d.vercel.app',
-    isLive: true,
-    liveLabel: '3D SCADA',
-  },
-  {
-    number: '05',
     id: 'si-mukti',
-    name: 'SI-MUKTI Rantai Pasok',
-    category: 'Spatial Logistics & Web-GIS',
+    name: 'SI-MUKTI',
+    category: 'Prototype',
     year: '2026',
-    tags: ['React 19', 'Leaflet Web-GIS', 'PostGIS', 'Smart Contract'],
+    tags: ['Next.js 14', 'Leaflet', 'PostGIS', 'LKTIN 2026'],
     col1: [
       './assets/projects/simukti-live-hero.webp',
       './assets/projects/simukti-live-dashboard.webp',
@@ -149,26 +132,12 @@ const STICKY_PROJECTS = [
     projectRef: PROJECTS.find((p) => p.id === 'si-mukti') || PROJECTS[2],
     liveUrl: 'https://si-mukti.vercel.app',
     isLive: true,
-    liveLabel: 'GIS Web',
-  },
-  {
-    number: '06',
-    id: 'pantrix',
-    name: 'PANTRIX Smart Kitchen Assistant',
-    category: 'Gamified Mobile UX',
-    year: '2025',
-    tags: ['Flutter', 'Dart', 'Gamification', 'Live Web Demo'],
-    col1: [
-      './assets/projects/pantrix-live-mobile.webp',
-      './assets/projects/pantrix-live-features.webp',
-    ],
-    col2: './assets/projects/pantrix-live-hero.webp',
-    projectRef: PROJECTS.find((p) => p.id === 'pantrix') || PROJECTS[3],
-    liveUrl: 'https://vinxy-id.github.io/Pantrix/',
-    isLive: true,
-    liveLabel: 'Demo',
+    liveLabel: 'Prototype',
   },
 ];
+
+// Everything else goes in the list below the cards, so no project appears twice
+const MORE_PROJECTS = PROJECTS.filter((p) => !STICKY_PROJECTS.some((s) => s.id === p.id));
 
 function ProjectImage({
   src,
@@ -394,7 +363,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
   useEffect(() => {
     if (!autoAdvance) return;
     const timer = setInterval(() => {
-      setActiveChapter((prev) => (prev + 1) % PROJECTS.length);
+      setActiveChapter((prev) => (prev + 1) % MORE_PROJECTS.length);
     }, 4000);
     return () => clearInterval(timer);
   }, [autoAdvance]);
@@ -412,7 +381,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
       {/* SECTION 4: STICKY STACKING CARDS (Codecuy Signature) */}
       <section
         id="projects"
-        className="relative z-20 bg-ink rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 px-5 sm:px-8 md:px-12 pt-20 sm:pt-24 md:pt-32 pb-32"
+        className="relative z-20 bg-ink rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 px-5 sm:px-8 md:px-12 pt-20 sm:pt-24 md:pt-32 pb-20"
       >
         <div className="flex items-center justify-center gap-3 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-ember" />
@@ -445,30 +414,13 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
       </section>
 
       {/* SECTION 7: CHAPTER SWITCHER / COLLECTION (Codecuy Signature) */}
-      <section id="collection" className="relative w-full bg-ink text-mist flex flex-col z-30 pt-20 pb-32 border-t border-mist/10">
-        <div className="max-w-7xl mx-auto w-full px-6 md:px-12 mb-14 flex flex-col xl:flex-row justify-between items-start xl:items-end gap-8">
+      <section id="collection" className="relative w-full bg-ink text-mist flex flex-col z-30 pt-16 pb-24 border-t border-mist/10">
+        <div className="max-w-7xl mx-auto w-full px-6 md:px-12 mb-10">
           <h2
             className="text-[1.8rem] md:text-[3rem] lg:text-[3.8rem] leading-[1.1] font-medium tracking-tight text-mist max-w-3xl font-editorial uppercase"
           >
-            Shipped from years of curiosity & code.
+            More projects
           </h2>
-
-          <div className="xl:text-right">
-            <p className="text-[10px] md:text-[11px] tracking-widest text-mist/65 uppercase mb-4 leading-relaxed font-mono">
-              We don't just ship features<br />we craft experiences worth remembering
-            </p>
-            <div className="flex flex-wrap xl:justify-end gap-2">
-              <span className="rounded-full border border-mist/20 px-4 py-1.5 text-[10px] tracking-widest uppercase text-mist/70 font-mono">
-                Fast
-              </span>
-              <span className="rounded-full border border-mist/20 px-4 py-1.5 text-[10px] tracking-widest uppercase text-mist/70 font-mono">
-                Accessible
-              </span>
-              <span className="rounded-full border border-mist/20 px-4 py-1.5 text-[10px] tracking-widest uppercase text-mist/70 font-mono">
-                Polished
-              </span>
-            </div>
-          </div>
         </div>
 
         {/* Horizontal Divider */}
@@ -485,7 +437,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
           <div className="lg:col-span-5 relative aspect-[4/3] rounded-3xl overflow-hidden bg-black/60 border border-mist/15 shadow-2xl">
             <AnimatePresence mode="wait">
               <motion.div
-                key={PROJECTS[activeChapter].id}
+                key={MORE_PROJECTS[activeChapter].id}
                 initial={{ opacity: 0, scale: 1.03 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 1.03 }}
@@ -493,8 +445,8 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                 className="w-full h-full"
               >
                 <img
-                  src={PROJECTS[activeChapter].image}
-                  alt={PROJECTS[activeChapter].title}
+                  src={MORE_PROJECTS[activeChapter].image}
+                  alt={MORE_PROJECTS[activeChapter].title}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover object-top"
@@ -504,15 +456,15 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 via-45% lg:via-35% to-transparent to-75% lg:to-65% pointer-events-none" />
             <div className="absolute bottom-6 left-6 right-6">
               <span className="text-ember font-mono text-[10px] uppercase tracking-widest block mb-1">
-                {PROJECTS[activeChapter].category}
+                {MORE_PROJECTS[activeChapter].category}
               </span>
               <h4 className="font-editorial text-2xl font-bold uppercase text-white">
-                {PROJECTS[activeChapter].title}
+                {MORE_PROJECTS[activeChapter].title}
               </h4>
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedProject(PROJECTS[activeChapter]);
+                  setSelectedProject(MORE_PROJECTS[activeChapter]);
                   setAutoAdvance(false);
                 }}
                 className="mt-3 inline-flex items-center gap-2 rounded-full bg-ember hover:bg-ember-deep text-white font-medium uppercase tracking-widest px-5 py-2.5 text-xs transition-colors cursor-pointer"
@@ -526,12 +478,12 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
           {/* Right Chapter List */}
           <div className="lg:col-span-7 flex flex-col">
             <div className="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-mist/65 pb-4 border-b border-mist/10 mb-2">
-              <span>Chapter {String(activeChapter + 1).padStart(2, '0')}</span>
-              <span>{String(activeChapter + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}</span>
+              <span>Project</span>
+              <span>{String(activeChapter + 1).padStart(2, '0')} / {String(MORE_PROJECTS.length).padStart(2, '0')}</span>
             </div>
 
             <ul className="flex flex-col divide-y divide-mist/10">
-              {PROJECTS.map((c, i) => {
+              {MORE_PROJECTS.map((c, i) => {
                 const isOn = activeChapter === i;
                 return (
                   <li key={c.id}>
@@ -542,7 +494,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                         setAutoAdvance(false);
                       }}
                       className={`group flex w-full items-center justify-between py-5 sm:py-6 text-left transition-colors cursor-pointer ${
-                        isOn ? 'text-mist' : 'text-mist/50 hover:text-mist/75'
+                        isOn ? 'text-mist' : 'text-mist/65 hover:text-mist/85'
                       }`}
                     >
                       <span className="text-lg sm:text-xl md:text-[1.6rem] font-medium tracking-tight font-editorial uppercase">
@@ -596,10 +548,6 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                     <span className="text-ember-ink font-mono text-xs uppercase tracking-widest">
                       {selectedProject.category}
                     </span>
-                    <span className="text-mist/30">&bull;</span>
-                    <span className="text-mist/65 font-mono text-xs">
-                      {selectedProject.vibe}
-                    </span>
                   </div>
                   <h3 id="project-modal-title" className="pr-12 font-editorial text-3xl md:text-4xl font-bold uppercase text-mist tracking-tight">
                     {selectedProject.title}
@@ -623,7 +571,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                 {/* Structured Breakdown Accordions */}
                 <div className="flex flex-col">
                   <Collapsible
-                    title="The Core Problem"
+                    title="The Problem"
                     icon={<Zap className="w-4 h-4" />}
                     isOpen={openSection === 'problem'}
                     onToggle={() => setOpenSection(openSection === 'problem' ? null : 'problem')}
@@ -643,7 +591,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                   )}
 
                   <Collapsible
-                    title="Architectural Solution"
+                    title="The Solution"
                     icon={<Layout className="w-4 h-4" />}
                     isOpen={openSection === 'solution'}
                     onToggle={() => setOpenSection(openSection === 'solution' ? null : 'solution')}
@@ -675,7 +623,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                 {/* Tech Stack Pills */}
                 <div>
                   <h5 className="font-mono text-xs uppercase tracking-widest text-mist/65 mb-3">
-                    Technologies Deployed
+                    Built with
                   </h5>
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.details.tech.map((t) => (
@@ -698,7 +646,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-full bg-ember text-white font-medium uppercase tracking-widest px-6 py-3 text-xs transition-transform duration-200 hover:scale-105 shadow-lg shadow-ember/30"
                     >
-                      <span>Explore Repository / App</span>
+                      <span>Open project</span>
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   )}

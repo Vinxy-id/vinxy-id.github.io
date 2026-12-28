@@ -116,16 +116,16 @@ export default function Hero() {
       clickable: true,
     },
     {
-      label: 'Core Engineering',
+      label: 'Studying',
       value: 'Informatics',
-      desc: 'Web-GIS & Software Systems',
+      desc: 'Universitas Bhinneka PGRI',
       icon: Code2,
       clickable: false,
     },
     {
-      label: 'Built Solutions',
+      label: 'Projects Online',
       value: '6+ Live',
-      desc: 'Web-GIS, Flutter, SCM & Games',
+      desc: 'Websites, maps, apps & a game',
       icon: Cpu,
       clickable: false,
     },
@@ -208,7 +208,7 @@ export default function Hero() {
             Alvin Widiantara &bull; Informatics Student
           </span>
           <p className="text-mist/80 font-light uppercase tracking-wide leading-relaxed text-xs sm:text-sm md:text-base lg:text-sm xl:text-base">
-            I build web apps and interactive maps, and tell stories through award-winning short films.
+            Looking for a front-end internship. I build web apps and interactive maps, and edit award-winning short films.
           </p>
         </div>
 

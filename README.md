@@ -1,7 +1,7 @@
-# Alvin Widiantara — Creative Technologist & UI/UX Architect
+# Alvin Widiantara: Web Developer, Designer & Filmmaker
 
 Modern, interactive portfolio website for **Alvin Widiantara (Vinxy-ID)**.  
-2nd Place Short Film at **Creative Visual Competition II**, Informatics student, and UI/UX Architect.
+Informatics student looking for a front-end internship.
 
 Live Website: **[https://vinxy-id.github.io/](https://vinxy-id.github.io/)**
 
@@ -37,7 +37,7 @@ Live Website: **[https://vinxy-id.github.io/](https://vinxy-id.github.io/)**
 
 ## 📁 Featured Projects
 
-1. **SI-MUKTI Rantai Pasok**: Integrated supply chain platform with Web-GIS mapping, volumetric AI analysis, and smart contracts for Kebumen & Tulungagung traditional industries (LKTIN UNIMED 2026).
+1. **SI-MUKTI**: Prototype of a supply chain platform for marble and tile makers, with an interactive map and QR certificates (LKTIN UNIMED 2026).
 2. **PANTRIX Smart Assistant**: Gamified kitchen pantry & meal assistant mobile app in Flutter.
 3. **AQUALUX Platform**: Client website for a swimming course in Malang, with program comparison and sign-up through WhatsApp.
 4. **Digital Frontier: The Logic Escape**: Interactive case-study web minigame designed for freshmen informatics orientation (Adhigana 2026).

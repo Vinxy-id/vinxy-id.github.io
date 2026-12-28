@@ -14,7 +14,6 @@ const ROW_1 = [
   { name: 'Tailwind CSS', slug: 'tailwindcss', isMono: false },
   { name: 'PostgreSQL', slug: 'postgresql', isMono: false },
   { name: 'Node.js', slug: 'nodedotjs', isMono: false },
-  { name: 'GraphQL', slug: 'graphql', isMono: false },
   { name: 'Vite', slug: 'vite', isMono: false },
   { name: 'HTML5', slug: 'html5', isMono: false },
   { name: 'CSS3', slug: 'css', isMono: false },
@@ -29,7 +28,6 @@ const ROW_2 = [
   { name: 'Laravel', slug: 'laravel', isMono: false },
   { name: 'Python', slug: 'python', isMono: false },
   { name: 'Leaflet', slug: 'leaflet', isMono: false },
-  { name: 'Blender 3D', slug: 'blender', isMono: false },
   { name: 'DaVinci Resolve', slug: 'davinciresolve', isMono: false },
   { name: 'Vercel', slug: 'vercel', isMono: true },
 ];
@@ -71,10 +69,7 @@ export default function TechMarquee() {
     <section ref={sectionRef} className="bg-ink pt-16 sm:pt-28 md:pt-36 pb-8 sm:pb-10 overflow-hidden relative z-0">
       <div className="flex items-center justify-between gap-4 px-5 sm:px-8 md:px-12 mb-6 sm:mb-12">
         <span className="text-mist/65 text-[10px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.2em] sm:tracking-[0.3em]">
-          Selected frontend work & tools
-        </span>
-        <span className="text-mist/65 text-[10px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.2em] sm:tracking-[0.3em]">
-          2021 to 2026
+          Tools I use
         </span>
       </div>
 
