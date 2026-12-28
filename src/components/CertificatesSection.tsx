@@ -35,9 +35,34 @@ const ACHIEVEMENTS: Certificate[] = [
     issuer: 'Google Developer Group on Campus ITB',
     date: 'December 2026',
   },
+  {
+    file: 'cvc-2025',
+    height: 990,
+    result: '2nd Place',
+    title: 'Short Film, Creative Visual Competition II',
+    issuer: 'Universitas Surabaya (UBAYA)',
+    date: 'February 2025',
+  },
+  {
+    file: 'rff-2023',
+    height: 990,
+    result: 'Nominee, Best Student Film',
+    title: 'Kelakon, Ratu Film Festival 2023',
+    issuer: 'Jawa Pos Radar Tulungagung',
+    date: 'December 2023',
+  },
 ];
 
 const PARTICIPATION: Certificate[] = [
+  {
+    file: 'ui-design-bootcamp',
+    height: 990,
+    result: 'Bootcamp graduate',
+    title: 'UI Design',
+    issuer: 'Special Skill Indonesia',
+    date: 'November 2025',
+    verifyUrl: 'https://sertifikat.specialskill.id/sertifikat/view/SSB29G005',
+  },
   {
     file: 'nextjs-ai-workshop',
     height: 990,
@@ -46,6 +71,15 @@ const PARTICIPATION: Certificate[] = [
     issuer: 'Dunia Coding',
     date: 'June 2026',
     verifyUrl: 'https://duniacoding.id/certificate/E-WO107-0010',
+  },
+  {
+    file: 'python-bootcamp',
+    height: 990,
+    result: 'Bootcamp graduate',
+    title: 'Python Programming',
+    issuer: 'Special Skill Indonesia',
+    date: 'December 2025',
+    verifyUrl: 'https://sertifikat.specialskill.id/sertifikat/view/SSB31G007',
   },
   {
     file: 'ai-cademy',
