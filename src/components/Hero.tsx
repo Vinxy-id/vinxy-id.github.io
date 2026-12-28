@@ -99,6 +99,12 @@ export default function Hero() {
   const filmX = useTransform(scrollYProgress, [0, 0.4], ['0vw', '5vw']);
   const headlineOpacity = useTransform(scrollYProgress, [0.1, 0.4], [1, 0.5]);
 
+  // Parallax: the further back a layer sits, the more it lags behind the page.
+  // All of them drift down, so the cut edge of the portrait stays behind the cards.
+  const wavesY = useTransform(scrollYProgress, [0, 1], [0, 150]);
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, 64]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 22]);
+
   const awardDialogRef = useModal(awardModalOpen, () => setAwardModalOpen(false));
 
   const copyEmail = () => {
@@ -156,6 +162,7 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8 }}
+              style={reduceMotion ? undefined : { y: wavesY }}
               className="w-full h-full"
             >
               <ThreeCanvas className="w-full h-full" />
@@ -175,23 +182,25 @@ export default function Hero() {
           className="font-black uppercase tracking-tight leading-none text-center text-[12.5vw] sm:text-[11vw] md:text-[11.5vw] lg:text-[9.6vw] lg:flex lg:justify-center lg:gap-[21vw] select-none"
         >
           <motion.span
-            style={reduceMotion ? undefined : { x: codeX, opacity: headlineOpacity }}
+            style={reduceMotion ? undefined : { x: codeX, y: headlineY, opacity: headlineOpacity }}
             className="hero-heading inline-block"
           >
             I code.
           </motion.span>{' '}
           <motion.span
-            style={reduceMotion ? undefined : { x: filmX, opacity: headlineOpacity }}
+            style={reduceMotion ? undefined : { x: filmX, y: headlineY, opacity: headlineOpacity }}
             className="heading-ember inline-block"
           >
             I film.
           </motion.span>
         </motion.h1>
 
-        <HeroPortrait
-          loadAlternate={canvasReady}
+        <motion.div
+          style={reduceMotion ? undefined : { y: portraitY }}
           className="relative mx-auto -mt-3 w-[min(78vw,20rem)] lg:absolute lg:mt-0 lg:left-1/2 lg:-translate-x-1/2 lg:-bottom-14 lg:w-[min(38vw,66vh)]"
-        />
+        >
+          <HeroPortrait loadAlternate={canvasReady} className="relative w-full" />
+        </motion.div>
 
         <div className="relative text-center -mt-4 lg:hidden">
           <span className="text-mist/70 font-mono text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.14em] sm:tracking-[0.28em] font-medium inline-block max-w-[95vw]">
