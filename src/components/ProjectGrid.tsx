@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate, type MotionValue } from 'motion/react';
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate, useMotionValueEvent, useReducedMotion, type MotionValue } from 'motion/react';
 import { PROJECTS } from '../constants';
 import { Project } from '../types';
 import { useModal } from '../hooks/useModal';
@@ -357,16 +357,18 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
 
   // Chapter Switcher State
   const [activeChapter, setActiveChapter] = useState(0);
-  const [autoAdvance, setAutoAdvance] = useState(true);
+  const [followScroll, setFollowScroll] = useState(true);
+  const reduceMotion = useReducedMotion();
 
-  // Auto-advance chapter switcher every 4s until the visitor takes over
-  useEffect(() => {
-    if (!autoAdvance) return;
-    const timer = setInterval(() => {
-      setActiveChapter((prev) => (prev + 1) % MORE_PROJECTS.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, [autoAdvance]);
+  // The active project follows the scroll until the visitor picks one
+  const listRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: listProgress } = useScroll({ target: listRef, offset: ['start 0.85', 'end 0.85'] });
+  useMotionValueEvent(listProgress, 'change', (progress) => {
+    if (!followScroll || reduceMotion) return;
+    const last = MORE_PROJECTS.length - 1;
+    setActiveChapter(Math.min(last, Math.floor(progress * MORE_PROJECTS.length)));
+  });
+  const pictureY = useTransform(listProgress, [0, 1], ['0%', '-7%']);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -428,31 +430,28 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
 
         {/* 2-Column Interactive Chapter Browser */}
         <div
-          onPointerEnter={() => setAutoAdvance(false)}
-          onFocus={() => setAutoAdvance(false)}
+          ref={listRef}
+          onFocus={() => setFollowScroll(false)}
           className="max-w-7xl mx-auto w-full px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
         >
           
           {/* Left Large Photo with Blur Fade Transition */}
           <div className="lg:col-span-5 relative aspect-[4/3] rounded-3xl overflow-hidden bg-black/60 border border-mist/15 shadow-2xl">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={MORE_PROJECTS[activeChapter].id}
-                initial={{ opacity: 0, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.03 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full h-full"
-              >
+            {/* Taller than its frame, so it can drift a little while scrolling */}
+            <motion.div style={reduceMotion ? undefined : { y: pictureY }} className="absolute inset-x-0 top-0 h-[108%]">
+              {MORE_PROJECTS.map((project, i) => (
                 <img
-                  src={MORE_PROJECTS[activeChapter].image}
-                  alt={MORE_PROJECTS[activeChapter].title}
+                  key={project.id}
+                  src={project.image}
+                  alt={activeChapter === i ? project.title : ''}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-top"
+                  className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500 ${
+                    activeChapter === i ? 'opacity-100' : 'opacity-0'
+                  }`}
                 />
-              </motion.div>
-            </AnimatePresence>
+              ))}
+            </motion.div>
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 via-45% lg:via-35% to-transparent to-75% lg:to-65% pointer-events-none" />
             <div className="absolute bottom-6 left-6 right-6">
               <span className="text-ember font-mono text-[10px] uppercase tracking-widest block mb-1">
@@ -465,7 +464,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                 type="button"
                 onClick={() => {
                   setSelectedProject(MORE_PROJECTS[activeChapter]);
-                  setAutoAdvance(false);
+                  setFollowScroll(false);
                 }}
                 className="mt-3 inline-flex items-center gap-2 rounded-full bg-ember hover:bg-ember-deep text-white font-medium uppercase tracking-widest px-5 py-2.5 text-xs transition-colors cursor-pointer"
               >
@@ -491,7 +490,7 @@ export default function ProjectGrid({ selectedProject, onSelectProject: setSelec
                       type="button"
                       onClick={() => {
                         setActiveChapter(i);
-                        setAutoAdvance(false);
+                        setFollowScroll(false);
                       }}
                       className={`group flex w-full items-center justify-between py-5 sm:py-6 text-left transition-colors cursor-pointer ${
                         isOn ? 'text-mist' : 'text-mist/65 hover:text-mist/85'
