@@ -113,7 +113,7 @@ export default function FilmsSection() {
   const holesX = useTransform(stripProgress, [0, 1], ['0%', '-12%']);
 
   return (
-    <section id="films" className="bg-ink text-mist py-20 sm:py-24 md:py-32 relative z-10 scroll-mt-16">
+    <section id="films" className="bg-ink text-mist py-14 sm:py-24 md:py-32 relative z-10 scroll-mt-16">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12">
         <div className="flex items-center gap-3 mb-5">
           <span className="w-1.5 h-1.5 rounded-full bg-ember" />
@@ -122,7 +122,7 @@ export default function FilmsSection() {
           </span>
         </div>
         <h2
-          className="hero-heading font-black uppercase leading-none mb-12 sm:mb-16"
+          className="hero-heading font-black uppercase leading-none mb-8 sm:mb-16"
           style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
         >
           Films
@@ -205,7 +205,7 @@ export default function FilmsSection() {
       </div>
 
       {/* Film strip: swipe sideways on phones, three frames side by side from tablet up */}
-      <div ref={stripRef} className="film-strip relative overflow-hidden mt-16 sm:mt-24 text-[#e8e2d5]">
+      <div ref={stripRef} className="film-strip relative overflow-hidden mt-12 sm:mt-24 text-[#e8e2d5]">
         <motion.div aria-hidden="true" style={reduceMotion ? undefined : { x: holesX }} className="film-holes top-3.5" />
         <motion.div aria-hidden="true" style={reduceMotion ? undefined : { x: holesX }} className="film-holes bottom-3.5" />
         <motion.ul style={reduceMotion ? undefined : { x: framesX }} className="no-scrollbar flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 px-5 sm:px-8 sm:scroll-px-8 md:px-12 max-w-7xl mx-auto">
@@ -248,9 +248,9 @@ export default function FilmsSection() {
       </div>
 
       {/* Event coverage: recap videos, then photos */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 mt-16 sm:mt-24">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 mt-12 sm:mt-24">
         <h3 className="font-black uppercase leading-none text-4xl sm:text-5xl lg:text-6xl">Event coverage</h3>
-        <ul className="mt-8 sm:mt-10 grid sm:grid-cols-3 gap-8 sm:gap-5">
+        <ul className="no-scrollbar max-sm:flex max-sm:overflow-x-auto max-sm:snap-x max-sm:snap-mandatory max-sm:-mx-5 max-sm:px-5 max-sm:scroll-px-5 max-sm:[&>*]:w-[78%] max-sm:[&>*]:shrink-0 max-sm:[&>*]:snap-start mt-6 sm:mt-10 sm:grid sm:grid-cols-3 gap-4 sm:gap-5">
           {EVENT_VIDEOS.map((video) => (
             <li key={video.title}>
               <a
@@ -283,7 +283,7 @@ export default function FilmsSection() {
           ))}
         </ul>
 
-        <div className="mt-12 grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4">
+        <div className="no-scrollbar max-sm:flex max-sm:overflow-x-auto max-sm:snap-x max-sm:snap-mandatory max-sm:-mx-5 max-sm:px-5 max-sm:scroll-px-5 max-sm:[&>*]:w-[70%] max-sm:[&>*]:shrink-0 max-sm:[&>*]:snap-start mt-8 sm:mt-12 sm:grid sm:grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4">
           {EVENT_PHOTOS.map((photo) => (
             <img
               key={photo.src}
