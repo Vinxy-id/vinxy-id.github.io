@@ -1,9 +1,23 @@
+[![Home page of the portfolio on a laptop browser and a phone: "I code. I film." around a portrait of Alvin Widiantara](docs/readme/banner.png)](https://vinxy-id.github.io/)
+
 # Alvin Widiantara: Web Developer, Designer & Filmmaker
 
 Modern, interactive portfolio website for **Alvin Widiantara (Vinxy-ID)**.  
 Informatics student looking for a front-end internship.
 
 Live Website: **[https://vinxy-id.github.io/](https://vinxy-id.github.io/)**
+
+---
+
+## 🖼️ Preview
+
+**Projects**, in the dark theme: cards stack as you scroll, each with a live link and a case study.
+
+![Projects section on desktop and phone, showing the AQUALUX Swimming Course card with its Live Web and Case Study buttons](docs/readme/projects.png)
+
+**Films and design**, in the light theme: award-winning short films and event identities.
+
+![Design section on a phone with the Adhigana Informatika 2026 event identity, next to the Films section on desktop with the short film Pantese and its two awards](docs/readme/films-design.png)
 
 ---
 
@@ -61,6 +75,16 @@ npm run build
 # Preview production build
 npm run preview
 ```
+
+### Updating the README images
+
+The images above are real screenshots of the site. After a visual change, render them again (needs Google Chrome, an internet connection for the fonts, and port 4101 free):
+
+```bash
+node scripts/readme/render.mjs
+```
+
+The script starts the site itself and writes the PNGs to `docs/readme/`.
 
 ---
 
